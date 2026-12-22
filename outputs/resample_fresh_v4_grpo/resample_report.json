@@ -1,0 +1,68 @@
+{
+  "model_id": "google/gemma-4-E4B-it",
+  "adapter_dir": "/content/work/outputs/gemma4-e4b-it-msn-v4-grpo",
+  "baseline_label": "it_msn_v4_grpo",
+  "temperature": 0.6,
+  "max_retries": 4,
+  "elapsed_sec": 505.2,
+  "failed_greedy_count": 22,
+  "recovered_syntax_count": 12,
+  "extra_samples_total": 62,
+  "avg_samples_per_prompt": 1.517,
+  "before_greedy": {
+    "overall": {
+      "n": 120,
+      "exact_acc_pct": 56.67,
+      "head_noun_acc_pct": 57.5,
+      "valid_msn_pct": 81.67,
+      "closed_thought_pct": 100.0,
+      "faithfulness_pct": 98.29
+    },
+    "buckets": {
+      "exploretom_fresh_naturalistic": {
+        "n": 60,
+        "exact_acc_pct": 53.33,
+        "head_noun_acc_pct": 55.0,
+        "valid_msn_pct": 71.67,
+        "closed_thought_pct": 100.0,
+        "faithfulness_pct": 96.49
+      },
+      "exploretom_fresh_structured": {
+        "n": 60,
+        "exact_acc_pct": 60.0,
+        "head_noun_acc_pct": 60.0,
+        "valid_msn_pct": 91.67,
+        "closed_thought_pct": 100.0,
+        "faithfulness_pct": 100.0
+      }
+    }
+  },
+  "after_reject_resample": {
+    "overall": {
+      "n": 120,
+      "exact_acc_pct": 54.17,
+      "head_noun_acc_pct": 55.83,
+      "valid_msn_pct": 91.67,
+      "closed_thought_pct": 100.0,
+      "faithfulness_pct": 97.41
+    },
+    "buckets": {
+      "exploretom_fresh_naturalistic": {
+        "n": 60,
+        "exact_acc_pct": 50.0,
+        "head_noun_acc_pct": 53.33,
+        "valid_msn_pct": 85.0,
+        "closed_thought_pct": 100.0,
+        "faithfulness_pct": 94.74
+      },
+      "exploretom_fresh_structured": {
+        "n": 60,
+        "exact_acc_pct": 58.33,
+        "head_noun_acc_pct": 58.33,
+        "valid_msn_pct": 98.33,
+        "closed_thought_pct": 100.0,
+        "faithfulness_pct": 100.0
+      }
+    }
+  }
+}

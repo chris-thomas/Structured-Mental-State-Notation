@@ -1,0 +1,68 @@
+{
+  "model_id": "Qwen/Qwen3.5-4B",
+  "prompt_version": "v5.1",
+  "enable_thinking": true,
+  "max_new_tokens": 512,
+  "think_budget": 640,
+  "parse_budget": 512,
+  "benchmarks": {
+    "holdout2": {
+      "benchmark": "holdout2",
+      "elapsed_sec": 661.1,
+      "overall": {
+        "total": 120,
+        "greedy_parse_rate": 85.0,
+        "greedy_acc": 62.5,
+        "greedy_exact_acc": 62.5,
+        "retry_parse_rate": 95.0,
+        "retry_acc": 69.2,
+        "retry_exact_acc": 69.2,
+        "acc_given_parsed": 72.8
+      },
+      "by_bucket": {
+        "exploretom_holdout2_naturalistic": {
+          "total": 60,
+          "greedy_parse_rate": 81.7,
+          "greedy_acc": 50.0,
+          "greedy_exact_acc": 50.0,
+          "retry_parse_rate": 93.3,
+          "retry_acc": 58.3,
+          "retry_exact_acc": 58.3,
+          "acc_given_parsed": 62.5
+        },
+        "exploretom_holdout2_structured": {
+          "total": 60,
+          "greedy_parse_rate": 88.3,
+          "greedy_acc": 75.0,
+          "greedy_exact_acc": 75.0,
+          "retry_parse_rate": 96.7,
+          "retry_acc": 80.0,
+          "retry_exact_acc": 80.0,
+          "acc_given_parsed": 82.8
+        }
+      },
+      "by_order": {
+        "order_1": {
+          "total": 60,
+          "greedy_parse_rate": 95.0,
+          "greedy_acc": 71.7,
+          "greedy_exact_acc": 71.7,
+          "retry_parse_rate": 100.0,
+          "retry_acc": 73.3,
+          "retry_exact_acc": 73.3,
+          "acc_given_parsed": 73.3
+        },
+        "order_2": {
+          "total": 60,
+          "greedy_parse_rate": 75.0,
+          "greedy_acc": 53.3,
+          "greedy_exact_acc": 53.3,
+          "retry_parse_rate": 90.0,
+          "retry_acc": 65.0,
+          "retry_exact_acc": 65.0,
+          "acc_given_parsed": 72.2
+        }
+      }
+    }
+  }
+}

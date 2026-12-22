@@ -1,0 +1,63 @@
+{
+  "it_msn_v3_qlora": {
+    "model": "it_msn_v3_qlora",
+    "elapsed_sec": 1743.0,
+    "buckets": {
+      "hitom_order_1": {
+        "n": 15,
+        "closed_thought_pct": 100.0,
+        "accuracy_pct": 66.67,
+        "msn_syntax_valid_pct": 80.0,
+        "faithfulness_pct": 100.0,
+        "literal_traps": 0
+      },
+      "hitom_order_2": {
+        "n": 15,
+        "closed_thought_pct": 86.67,
+        "accuracy_pct": 40.0,
+        "msn_syntax_valid_pct": 53.33,
+        "faithfulness_pct": 100.0,
+        "literal_traps": 0
+      },
+      "hitom_order_3": {
+        "n": 15,
+        "closed_thought_pct": 100.0,
+        "accuracy_pct": 46.67,
+        "msn_syntax_valid_pct": 66.67,
+        "faithfulness_pct": 100.0,
+        "literal_traps": 0
+      },
+      "hitom_order_4": {
+        "n": 15,
+        "closed_thought_pct": 80.0,
+        "accuracy_pct": 60.0,
+        "msn_syntax_valid_pct": 60.0,
+        "faithfulness_pct": 100.0,
+        "literal_traps": 0
+      },
+      "exploretom_structured": {
+        "n": 60,
+        "closed_thought_pct": 100.0,
+        "accuracy_pct": 46.67,
+        "msn_syntax_valid_pct": 70.0,
+        "faithfulness_pct": 29.41,
+        "literal_traps": 0
+      },
+      "exploretom_naturalistic": {
+        "n": 60,
+        "closed_thought_pct": 100.0,
+        "accuracy_pct": 28.33,
+        "msn_syntax_valid_pct": 73.33,
+        "faithfulness_pct": 46.15,
+        "literal_traps": 0
+      }
+    },
+    "overall": {
+      "n": 180,
+      "closed_thought_pct": 97.22,
+      "accuracy_pct": 42.78,
+      "msn_syntax_valid_pct": 69.44,
+      "faithfulness_pct": 59.24
+    }
+  }
+}

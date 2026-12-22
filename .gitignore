@@ -1,0 +1,47 @@
+# Python & environments
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Local tools & vendored third-party repos
+.tools/
+third_party/
+
+# ToMi benchmark data & traces (kept out of public repo per Sclar et al.)
+data/tomi/
+data/eval_tomi*.jsonl
+outputs/eval_tomi/
+
+# Secrets & credentials
+.env
+*oauth-token*.json
+*oauth-client*.json
+
+# Raw training logs & local scratch notes
+logs/
+scratchpad.txt
+related_work.md
+
+# Large model weights (keep non-ToMi generations.jsonl, JSON reports & metrics auditable!)
+outputs/**/*.safetensors
+outputs/**/*.bin
+outputs/**/*.pt
+outputs/**/*.pth
+outputs/**/tokenizer*
+outputs/**/chat_template*
+outputs/**/special_tokens_map.json
+outputs/**/README.md
+outputs/**/checkpoint-*/
+outputs/grpo-smoke/
+outputs/eval_v5_1_smoke*/
+outputs/v1_archive/
+
+# LaTeX build intermediates (keep main.tex, main.pdf, paper.md, references.bib, figures/)
+paper/*.log
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk

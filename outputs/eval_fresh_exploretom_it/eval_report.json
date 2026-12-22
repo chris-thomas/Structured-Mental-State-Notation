@@ -1,0 +1,118 @@
+{
+  "base": {
+    "model": "base",
+    "elapsed_sec": 980.6,
+    "buckets": {
+      "exploretom_fresh_structured": {
+        "n": 60,
+        "closed_thought_pct": 0.0,
+        "accuracy_pct": 95.0,
+        "msn_syntax_valid_pct": 0.0,
+        "faithfulness_pct": null,
+        "literal_traps": 0
+      },
+      "exploretom_fresh_naturalistic": {
+        "n": 60,
+        "closed_thought_pct": 0.0,
+        "accuracy_pct": 95.0,
+        "msn_syntax_valid_pct": 0.0,
+        "faithfulness_pct": null,
+        "literal_traps": 0
+      }
+    },
+    "overall": {
+      "n": 120,
+      "closed_thought_pct": 0.0,
+      "accuracy_pct": 95.0,
+      "msn_syntax_valid_pct": 0.0,
+      "faithfulness_pct": null
+    }
+  },
+  "it_msn_v3_qlora": {
+    "model": "it_msn_v3_qlora",
+    "elapsed_sec": 1143.7,
+    "buckets": {
+      "exploretom_fresh_structured": {
+        "n": 60,
+        "closed_thought_pct": 100.0,
+        "accuracy_pct": 75.0,
+        "msn_syntax_valid_pct": 75.0,
+        "faithfulness_pct": 11.67,
+        "literal_traps": 0
+      },
+      "exploretom_fresh_naturalistic": {
+        "n": 60,
+        "closed_thought_pct": 93.33,
+        "accuracy_pct": 58.33,
+        "msn_syntax_valid_pct": 68.33,
+        "faithfulness_pct": 11.32,
+        "literal_traps": 0
+      }
+    },
+    "overall": {
+      "n": 120,
+      "closed_thought_pct": 96.67,
+      "accuracy_pct": 66.67,
+      "msn_syntax_valid_pct": 71.67,
+      "faithfulness_pct": 11.5
+    }
+  },
+  "it_msn_v4_sft": {
+    "model": "it_msn_v4_sft",
+    "elapsed_sec": 697.0,
+    "buckets": {
+      "exploretom_fresh_structured": {
+        "n": 60,
+        "closed_thought_pct": 100.0,
+        "accuracy_pct": 58.33,
+        "msn_syntax_valid_pct": 95.0,
+        "faithfulness_pct": 96.67,
+        "literal_traps": 0
+      },
+      "exploretom_fresh_naturalistic": {
+        "n": 60,
+        "closed_thought_pct": 100.0,
+        "accuracy_pct": 56.67,
+        "msn_syntax_valid_pct": 81.67,
+        "faithfulness_pct": 94.64,
+        "literal_traps": 0
+      }
+    },
+    "overall": {
+      "n": 120,
+      "closed_thought_pct": 100.0,
+      "accuracy_pct": 57.5,
+      "msn_syntax_valid_pct": 88.33,
+      "faithfulness_pct": 95.69
+    }
+  },
+  "it_msn_v4_grpo": {
+    "model": "it_msn_v4_grpo",
+    "elapsed_sec": 691.7,
+    "buckets": {
+      "exploretom_fresh_structured": {
+        "n": 60,
+        "closed_thought_pct": 100.0,
+        "accuracy_pct": 60.0,
+        "msn_syntax_valid_pct": 91.67,
+        "faithfulness_pct": 100.0,
+        "literal_traps": 0
+      },
+      "exploretom_fresh_naturalistic": {
+        "n": 60,
+        "closed_thought_pct": 100.0,
+        "accuracy_pct": 53.33,
+        "msn_syntax_valid_pct": 71.67,
+        "faithfulness_pct": 96.49,
+        "literal_traps": 0
+      }
+    },
+    "overall": {
+      "n": 120,
+      "closed_thought_pct": 100.0,
+      "accuracy_pct": 56.67,
+      "msn_syntax_valid_pct": 81.67,
+      "faithfulness_pct": 98.29
+    }
+  }
+}

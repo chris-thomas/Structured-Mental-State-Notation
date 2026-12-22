@@ -1,0 +1,274 @@
+{
+  "model_id": "google/gemma-4-E4B-it",
+  "prompt_version": "v5.1",
+  "enable_thinking": true,
+  "max_new_tokens": 512,
+  "think_budget": 640,
+  "parse_budget": 512,
+  "benchmarks": {
+    "internal": {
+      "benchmark": "internal",
+      "elapsed_sec": 1171.4,
+      "overall": {
+        "total": 140,
+        "greedy_parse_rate": 99.3,
+        "greedy_acc": 92.9,
+        "greedy_exact_acc": 92.9,
+        "retry_parse_rate": 100.0,
+        "retry_acc": 93.6,
+        "retry_exact_acc": 93.6,
+        "acc_given_parsed": 93.6
+      },
+      "by_bucket": {
+        "id_2nd_3rd_order": {
+          "total": 70,
+          "greedy_parse_rate": 98.6,
+          "greedy_acc": 91.4,
+          "greedy_exact_acc": 91.4,
+          "retry_parse_rate": 100.0,
+          "retry_acc": 92.9,
+          "retry_exact_acc": 92.9,
+          "acc_given_parsed": 92.9
+        },
+        "ood_deep_order": {
+          "total": 70,
+          "greedy_parse_rate": 100.0,
+          "greedy_acc": 94.3,
+          "greedy_exact_acc": 94.3,
+          "retry_parse_rate": 100.0,
+          "retry_acc": 94.3,
+          "retry_exact_acc": 94.3,
+          "acc_given_parsed": 94.3
+        }
+      },
+      "by_order": {
+        "order_2": {
+          "total": 35,
+          "greedy_parse_rate": 97.1,
+          "greedy_acc": 85.7,
+          "greedy_exact_acc": 85.7,
+          "retry_parse_rate": 100.0,
+          "retry_acc": 88.6,
+          "retry_exact_acc": 88.6,
+          "acc_given_parsed": 88.6
+        },
+        "order_3": {
+          "total": 35,
+          "greedy_parse_rate": 100.0,
+          "greedy_acc": 97.1,
+          "greedy_exact_acc": 97.1,
+          "retry_parse_rate": 100.0,
+          "retry_acc": 97.1,
+          "retry_exact_acc": 97.1,
+          "acc_given_parsed": 97.1
+        },
+        "order_4": {
+          "total": 35,
+          "greedy_parse_rate": 100.0,
+          "greedy_acc": 94.3,
+          "greedy_exact_acc": 94.3,
+          "retry_parse_rate": 100.0,
+          "retry_acc": 94.3,
+          "retry_exact_acc": 94.3,
+          "acc_given_parsed": 94.3
+        },
+        "order_5": {
+          "total": 35,
+          "greedy_parse_rate": 100.0,
+          "greedy_acc": 94.3,
+          "greedy_exact_acc": 94.3,
+          "retry_parse_rate": 100.0,
+          "retry_acc": 94.3,
+          "retry_exact_acc": 94.3,
+          "acc_given_parsed": 94.3
+        }
+      }
+    },
+    "external": {
+      "benchmark": "external",
+      "elapsed_sec": 1915.4,
+      "overall": {
+        "total": 180,
+        "greedy_parse_rate": 81.1,
+        "greedy_acc": 66.1,
+        "greedy_exact_acc": 66.1,
+        "retry_parse_rate": 89.4,
+        "retry_acc": 72.8,
+        "retry_exact_acc": 72.8,
+        "acc_given_parsed": 81.4
+      },
+      "by_bucket": {
+        "exploretom_naturalistic": {
+          "total": 60,
+          "greedy_parse_rate": 85.0,
+          "greedy_acc": 76.7,
+          "greedy_exact_acc": 76.7,
+          "retry_parse_rate": 93.3,
+          "retry_acc": 85.0,
+          "retry_exact_acc": 85.0,
+          "acc_given_parsed": 91.1
+        },
+        "exploretom_structured": {
+          "total": 60,
+          "greedy_parse_rate": 80.0,
+          "greedy_acc": 75.0,
+          "greedy_exact_acc": 75.0,
+          "retry_parse_rate": 86.7,
+          "retry_acc": 81.7,
+          "retry_exact_acc": 81.7,
+          "acc_given_parsed": 94.2
+        },
+        "hitom_all": {
+          "total": 60,
+          "greedy_parse_rate": 78.3,
+          "greedy_acc": 46.7,
+          "greedy_exact_acc": 46.7,
+          "retry_parse_rate": 88.3,
+          "retry_acc": 51.7,
+          "retry_exact_acc": 51.7,
+          "acc_given_parsed": 58.5
+        },
+        "hitom_order_1": {
+          "total": 15,
+          "greedy_parse_rate": 73.3,
+          "greedy_acc": 46.7,
+          "greedy_exact_acc": 46.7,
+          "retry_parse_rate": 86.7,
+          "retry_acc": 53.3,
+          "retry_exact_acc": 53.3,
+          "acc_given_parsed": 61.5
+        },
+        "hitom_order_2": {
+          "total": 15,
+          "greedy_parse_rate": 86.7,
+          "greedy_acc": 40.0,
+          "greedy_exact_acc": 40.0,
+          "retry_parse_rate": 86.7,
+          "retry_acc": 40.0,
+          "retry_exact_acc": 40.0,
+          "acc_given_parsed": 46.2
+        },
+        "hitom_order_3": {
+          "total": 15,
+          "greedy_parse_rate": 66.7,
+          "greedy_acc": 40.0,
+          "greedy_exact_acc": 40.0,
+          "retry_parse_rate": 86.7,
+          "retry_acc": 53.3,
+          "retry_exact_acc": 53.3,
+          "acc_given_parsed": 61.5
+        },
+        "hitom_order_4": {
+          "total": 15,
+          "greedy_parse_rate": 86.7,
+          "greedy_acc": 60.0,
+          "greedy_exact_acc": 60.0,
+          "retry_parse_rate": 93.3,
+          "retry_acc": 60.0,
+          "retry_exact_acc": 60.0,
+          "acc_given_parsed": 64.3
+        }
+      },
+      "by_order": {
+        "order_1": {
+          "total": 75,
+          "greedy_parse_rate": 90.7,
+          "greedy_acc": 74.7,
+          "greedy_exact_acc": 74.7,
+          "retry_parse_rate": 96.0,
+          "retry_acc": 78.7,
+          "retry_exact_acc": 78.7,
+          "acc_given_parsed": 81.9
+        },
+        "order_2": {
+          "total": 75,
+          "greedy_parse_rate": 73.3,
+          "greedy_acc": 64.0,
+          "greedy_exact_acc": 64.0,
+          "retry_parse_rate": 82.7,
+          "retry_acc": 73.3,
+          "retry_exact_acc": 73.3,
+          "acc_given_parsed": 88.7
+        },
+        "order_3": {
+          "total": 15,
+          "greedy_parse_rate": 66.7,
+          "greedy_acc": 40.0,
+          "greedy_exact_acc": 40.0,
+          "retry_parse_rate": 86.7,
+          "retry_acc": 53.3,
+          "retry_exact_acc": 53.3,
+          "acc_given_parsed": 61.5
+        },
+        "order_4": {
+          "total": 15,
+          "greedy_parse_rate": 86.7,
+          "greedy_acc": 60.0,
+          "greedy_exact_acc": 60.0,
+          "retry_parse_rate": 93.3,
+          "retry_acc": 60.0,
+          "retry_exact_acc": 60.0,
+          "acc_given_parsed": 64.3
+        }
+      }
+    },
+    "fresh": {
+      "benchmark": "fresh",
+      "elapsed_sec": 1295.2,
+      "overall": {
+        "total": 120,
+        "greedy_parse_rate": 85.8,
+        "greedy_acc": 66.7,
+        "greedy_exact_acc": 66.7,
+        "retry_parse_rate": 93.3,
+        "retry_acc": 70.0,
+        "retry_exact_acc": 70.0,
+        "acc_given_parsed": 75.0
+      },
+      "by_bucket": {
+        "exploretom_fresh_naturalistic": {
+          "total": 60,
+          "greedy_parse_rate": 83.3,
+          "greedy_acc": 58.3,
+          "greedy_exact_acc": 58.3,
+          "retry_parse_rate": 93.3,
+          "retry_acc": 61.7,
+          "retry_exact_acc": 61.7,
+          "acc_given_parsed": 66.1
+        },
+        "exploretom_fresh_structured": {
+          "total": 60,
+          "greedy_parse_rate": 88.3,
+          "greedy_acc": 75.0,
+          "greedy_exact_acc": 75.0,
+          "retry_parse_rate": 93.3,
+          "retry_acc": 78.3,
+          "retry_exact_acc": 78.3,
+          "acc_given_parsed": 83.9
+        }
+      },
+      "by_order": {
+        "order_1": {
+          "total": 60,
+          "greedy_parse_rate": 93.3,
+          "greedy_acc": 71.7,
+          "greedy_exact_acc": 71.7,
+          "retry_parse_rate": 100.0,
+          "retry_acc": 75.0,
+          "retry_exact_acc": 75.0,
+          "acc_given_parsed": 75.0
+        },
+        "order_2": {
+          "total": 60,
+          "greedy_parse_rate": 78.3,
+          "greedy_acc": 61.7,
+          "greedy_exact_acc": 61.7,
+          "retry_parse_rate": 86.7,
+          "retry_acc": 65.0,
+          "retry_exact_acc": 65.0,
+          "acc_given_parsed": 75.0
+        }
+      }
+    }
+  }
+}

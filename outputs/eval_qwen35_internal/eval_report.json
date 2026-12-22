@@ -1,0 +1,113 @@
+{
+  "base": {
+    "model": "base",
+    "elapsed_sec": 750.0,
+    "buckets": {
+      "id_2nd_3rd_order": {
+        "n": 70,
+        "closed_thought_pct": 0.0,
+        "accuracy_pct": 100.0,
+        "msn_syntax_valid_pct": 0.0,
+        "faithfulness_pct": null,
+        "literal_traps": 0
+      },
+      "ood_deep_order": {
+        "n": 70,
+        "closed_thought_pct": 0.0,
+        "accuracy_pct": 95.71,
+        "msn_syntax_valid_pct": 0.0,
+        "faithfulness_pct": null,
+        "literal_traps": 0
+      },
+      "figurative": {
+        "n": 70,
+        "closed_thought_pct": 0.0,
+        "accuracy_pct": 98.57,
+        "msn_syntax_valid_pct": 0.0,
+        "faithfulness_pct": null,
+        "literal_traps": 0
+      }
+    },
+    "overall": {
+      "n": 210,
+      "closed_thought_pct": 0.0,
+      "accuracy_pct": 98.1,
+      "msn_syntax_valid_pct": 0.0,
+      "faithfulness_pct": null
+    }
+  },
+  "qwen35_control": {
+    "model": "qwen35_control",
+    "elapsed_sec": 449.4,
+    "buckets": {
+      "id_2nd_3rd_order": {
+        "n": 70,
+        "closed_thought_pct": 100.0,
+        "accuracy_pct": 100.0,
+        "msn_syntax_valid_pct": 0.0,
+        "faithfulness_pct": null,
+        "literal_traps": 0
+      },
+      "ood_deep_order": {
+        "n": 70,
+        "closed_thought_pct": 100.0,
+        "accuracy_pct": 100.0,
+        "msn_syntax_valid_pct": 0.0,
+        "faithfulness_pct": null,
+        "literal_traps": 0
+      },
+      "figurative": {
+        "n": 70,
+        "closed_thought_pct": 100.0,
+        "accuracy_pct": 100.0,
+        "msn_syntax_valid_pct": 0.0,
+        "faithfulness_pct": null,
+        "literal_traps": 0
+      }
+    },
+    "overall": {
+      "n": 210,
+      "closed_thought_pct": 100.0,
+      "accuracy_pct": 100.0,
+      "msn_syntax_valid_pct": 0.0,
+      "faithfulness_pct": null
+    }
+  },
+  "qwen35_msn_v3": {
+    "model": "qwen35_msn_v3",
+    "elapsed_sec": 517.7,
+    "buckets": {
+      "id_2nd_3rd_order": {
+        "n": 70,
+        "closed_thought_pct": 100.0,
+        "accuracy_pct": 100.0,
+        "msn_syntax_valid_pct": 100.0,
+        "faithfulness_pct": 100.0,
+        "literal_traps": 0
+      },
+      "ood_deep_order": {
+        "n": 70,
+        "closed_thought_pct": 100.0,
+        "accuracy_pct": 98.57,
+        "msn_syntax_valid_pct": 100.0,
+        "faithfulness_pct": 100.0,
+        "literal_traps": 0
+      },
+      "figurative": {
+        "n": 70,
+        "closed_thought_pct": 100.0,
+        "accuracy_pct": 100.0,
+        "msn_syntax_valid_pct": 100.0,
+        "faithfulness_pct": 90.0,
+        "literal_traps": 0
+      }
+    },
+    "overall": {
+      "n": 210,
+      "closed_thought_pct": 100.0,
+      "accuracy_pct": 99.52,
+      "msn_syntax_valid_pct": 100.0,
+      "faithfulness_pct": 96.67
+    }
+  }
+}

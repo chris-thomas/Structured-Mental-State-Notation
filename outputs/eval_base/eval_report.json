@@ -1,0 +1,39 @@
+{
+  "base": {
+    "model": "base",
+    "elapsed_sec": 872.8,
+    "buckets": {
+      "id_2nd_3rd_order": {
+        "n": 70,
+        "closed_thought_pct": 0.0,
+        "accuracy_pct": 5.71,
+        "msn_syntax_valid_pct": 0.0,
+        "faithfulness_pct": null,
+        "literal_traps": 0
+      },
+      "ood_deep_order": {
+        "n": 70,
+        "closed_thought_pct": 0.0,
+        "accuracy_pct": 0.0,
+        "msn_syntax_valid_pct": 0.0,
+        "faithfulness_pct": null,
+        "literal_traps": 0
+      },
+      "figurative": {
+        "n": 70,
+        "closed_thought_pct": 0.0,
+        "accuracy_pct": 5.71,
+        "msn_syntax_valid_pct": 0.0,
+        "faithfulness_pct": null,
+        "literal_traps": 0
+      }
+    },
+    "overall": {
+      "n": 210,
+      "closed_thought_pct": 0.0,
+      "accuracy_pct": 3.81,
+      "msn_syntax_valid_pct": 0.0,
+      "faithfulness_pct": null
+    }
+  }
+}

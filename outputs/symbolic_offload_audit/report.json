@@ -1,0 +1,3359 @@
+[
+  {
+    "benchmark": "internal",
+    "model": "Gemma4 Base v2 MSN",
+    "overall": {
+      "total": 140,
+      "neural_correct": 106,
+      "exec_parsed": 116,
+      "exec_exact_correct": 85,
+      "exec_correct": 85,
+      "both_right": 82,
+      "reasoning_recovered": 3,
+      "grounding_error": 31,
+      "grounding_parse_fail": 4,
+      "grounding_wrong_world": 27,
+      "neural_only_right": 24,
+      "neural_only_parse_fail": 20,
+      "neural_only_exec_mismatch": 4,
+      "neural_acc": 75.7,
+      "exec_acc": 60.7,
+      "exec_exact_acc": 60.7,
+      "exec_parse_rate": 82.9,
+      "delta_pts": -15.0,
+      "hybrid_fallback_acc": 75.0,
+      "share_errors_reasoning": 8.8,
+      "share_errors_grounding": 91.2
+    },
+    "by_bucket": {
+      "id_2nd_3rd_order": {
+        "total": 70,
+        "neural_correct": 70,
+        "exec_parsed": 70,
+        "exec_exact_correct": 70,
+        "exec_correct": 70,
+        "both_right": 70,
+        "reasoning_recovered": 0,
+        "grounding_error": 0,
+        "grounding_parse_fail": 0,
+        "grounding_wrong_world": 0,
+        "neural_only_right": 0,
+        "neural_only_parse_fail": 0,
+        "neural_only_exec_mismatch": 0,
+        "neural_acc": 100.0,
+        "exec_acc": 100.0,
+        "exec_exact_acc": 100.0,
+        "exec_parse_rate": 100.0,
+        "delta_pts": 0.0,
+        "hybrid_fallback_acc": 100.0,
+        "share_errors_reasoning": 0.0,
+        "share_errors_grounding": 0.0
+      },
+      "ood_deep_order": {
+        "total": 70,
+        "neural_correct": 36,
+        "exec_parsed": 46,
+        "exec_exact_correct": 15,
+        "exec_correct": 15,
+        "both_right": 12,
+        "reasoning_recovered": 3,
+        "grounding_error": 31,
+        "grounding_parse_fail": 4,
+        "grounding_wrong_world": 27,
+        "neural_only_right": 24,
+        "neural_only_parse_fail": 20,
+        "neural_only_exec_mismatch": 4,
+        "neural_acc": 51.4,
+        "exec_acc": 21.4,
+        "exec_exact_acc": 21.4,
+        "exec_parse_rate": 65.7,
+        "delta_pts": -30.0,
+        "hybrid_fallback_acc": 50.0,
+        "share_errors_reasoning": 8.8,
+        "share_errors_grounding": 91.2
+      }
+    },
+    "examples": {
+      "reasoning_recovered": [
+        {
+          "id": "ood_deep_order_038",
+          "bucket": "ood_deep_order",
+          "gold": "shelf",
+          "exec_pred": "shelf",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 17,
+            "query_obj": "vial",
+            "query_chain": [
+              "Nora",
+              "Victor",
+              "Priya",
+              "Tara"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(vial, shelf) [certain]\n  OBSERVE({Owen, Tara, Yara, Priya, Victor, Nora}, loc(vial, shelf)) [certain]\n  leaves(Tara, sunroom) [certain]\n  OVERRIDE loc(vial, satchel) [certain]\n  OBSERVE({Owen, Yara, Priya, Victor, Nora}, loc(vial, satchel)) [certain]\n  NOT_OBSERVED({Tara}, loc(vial, satchel))\n  leaves(Yara, sunroom) [certain]\n  OVERRIDE loc(vial, wardrobe) [certain]\n  OBSERVE({Owen, Priya, Victor, Nora}, loc(vial, wardrobe)) [certain]\n  NOT_OBSERVED({Tara, Yara}, loc(vial, wardrobe))\n  leaves(Priya, sunroom) [certain]\n  OVERRIDE loc(vial, hamper) [certain]\n  OBSERVE({Owen, Victor, Nora}, loc(vial, hamper)) [certain]\n  NOT_OBSERVED({Tara, Yara, Priya}, loc(vial, ham"
+        },
+        {
+          "id": "ood_deep_order_041",
+          "bucket": "ood_deep_order",
+          "gold": "shelf",
+          "exec_pred": "shelf",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 17,
+            "query_obj": "vial",
+            "query_chain": [
+              "Yara",
+              "Nora",
+              "Victor",
+              "Owen"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(vial, shelf) [certain]\n  OBSERVE({Wendy, Owen, Victor, Nora, Tara, Yara}, loc(vial, shelf)) [certain]\n  leaves(Owen, gallery) [certain]\n  OVERRIDE loc(vial, backpack) [certain]\n  OBSERVE({Wendy, Victor, Nora, Tara, Yara}, loc(vial, backpack)) [certain]\n  NOT_OBSERVED({Owen}, loc(vial, backpack))\n  leaves(Victor, gallery) [certain]\n  OVERRIDE loc(vial, briefcase) [certain]\n  OBSERVE({Wendy, Nora, Tara, Yara}, loc(vial, briefcase)) [certain]\n  NOT_OBSERVED({Owen, Victor}, loc(vial, briefcase))\n  leaves(Nora, gallery) [certain]\n  OVERRIDE loc(vial, wardrobe) [certain]\n  OBSERVE({Wendy, Tara, Yara}, loc(vial, wardrobe)) [certain]\n  NOT_OBSERVED({Owen, Victor, Nora}, lo"
+        },
+        {
+          "id": "ood_deep_order_053",
+          "bucket": "ood_deep_order",
+          "gold": "satchel",
+          "exec_pred": "satchel",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 17,
+            "query_obj": "bracelet",
+            "query_chain": [
+              "Uma",
+              "Wendy",
+              "Zane",
+              "Owen"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(bracelet, satchel) [certain]\n  OBSERVE({Tara, Owen, Zane, Victor, Uma, Wendy}, loc(bracelet, satchel)) [certain]\n  leaves(Owen, conservatory) [certain]\n  OVERRIDE loc(bracelet, shelf) [certain]\n  OBSERVE({Tara, Zane, Victor, Uma, Wendy}, loc(bracelet, shelf)) [certain]\n  NOT_OBSERVED({Owen}, loc(bracelet, shelf))\n  leaves(Zane, conservatory) [certain]\n  OVERRIDE loc(bracelet, cubby) [certain]\n  OBSERVE({Tara, Victor, Uma, Wendy}, loc(bracelet, cubby)) [certain]\n  NOT_OBSERVED({Owen, Zane}, loc(bracelet, cubby))\n  leaves(Victor, conservatory) [certain]\n  OVERRIDE loc(bracelet, trunk) [certain]\n  OBSERVE({Tara, Uma, Wendy}, loc(bracelet, trunk)) [certain]\n  NOT_OBSER"
+        }
+      ],
+      "grounding_error": [
+        {
+          "id": "ood_deep_order_001",
+          "bucket": "ood_deep_order",
+          "gold": "cubby",
+          "exec_pred": "desk",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "bracelet",
+            "query_chain": [
+              "Priya",
+              "Zane",
+              "Sam"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(bracelet, cubby) [certain]\n  OBSERVE({Nora, Ruben, Sam, Zane, Priya}, loc(bracelet, cubby)) [certain]\n  leaves(Ruben, parlor) [certain]\n  OVERRIDE loc(bracelet, desk) [certain]\n  OBSERVE({Nora, Sam, Zane, Priya}, loc(bracelet, desk)) [certain]\n  NOT_OBSERVED({Ruben}, loc(bracelet, desk))\n  leaves(Sam, parlor) [certain]\n  OVERRIDE loc(bracelet, canister) [certain]\n  OBSERVE({Nora, Zane, Priya}, loc(bracelet, canister)) [certain]\n  NOT_OBSERVED({Ruben, Sam}, loc(bracelet, canister))\n  leaves(Zane, parlor) [certain]\n  OVERRIDE loc(bracelet, tray) [certain]\n  OBSERVE({Nora, Priya}, loc(bracelet, tray)) [certain]\n  NOT_OBSERVED({Ruben, Sam, Zane}, loc(bracelet, tray))\n "
+        },
+        {
+          "id": "ood_deep_order_005",
+          "bucket": "ood_deep_order",
+          "gold": "desk",
+          "exec_pred": "tray",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "postcard",
+            "query_chain": [
+              "Uma",
+              "Nora",
+              "Zane"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(postcard, desk) [certain]\n  OBSERVE({Priya, Owen, Zane, Nora, Uma}, loc(postcard, desk)) [certain]\n  leaves(Owen, gallery) [certain]\n  OVERRIDE loc(postcard, tray) [certain]\n  OBSERVE({Priya, Zane, Nora, Uma}, loc(postcard, tray)) [certain]\n  NOT_OBSERVED({Owen}, loc(postcard, tray))\n  leaves(Zane, gallery) [certain]\n  OVERRIDE loc(postcard, trunk) [certain]\n  OBSERVE({Priya, Nora, Uma}, loc(postcard, trunk)) [certain]\n  NOT_OBSERVED({Owen, Zane}, loc(postcard, trunk))\n  leaves(Nora, gallery) [certain]\n  OVERRIDE loc(postcard, cubby) [certain]\n  OBSERVE({Priya, Uma}, loc(postcard, cubby)) [certain]\n  NOT_OBSERVED({Owen, Zane, Nora}, loc(postcard, cubby))\n  leaves(U"
+        },
+        {
+          "id": "ood_deep_order_008",
+          "bucket": "ood_deep_order",
+          "gold": "wardrobe",
+          "exec_pred": "hamper",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "amulet",
+            "query_chain": [
+              "Priya",
+              "Nora",
+              "Tara"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(amulet, wardrobe) [certain]\n  OBSERVE({Yara, Ruben, Tara, Nora, Priya}, loc(amulet, wardrobe)) [certain]\n  leaves(Ruben, parlor) [certain]\n  OVERRIDE loc(amulet, hamper) [certain]\n  OBSERVE({Yara, Tara, Nora, Priya}, loc(amulet, hamper)) [certain]\n  NOT_OBSERVED({Ruben}, loc(amulet, hamper))\n  leaves(Tara, parlor) [certain]\n  OVERRIDE loc(amulet, cubby) [certain]\n  OBSERVE({Yara, Nora, Priya}, loc(amulet, cubby)) [certain]\n  NOT_OBSERVED({Ruben, Tara}, loc(amulet, cubby))\n  leaves(Nora, parlor) [certain]\n  OVERRIDE loc(amulet, canister) [certain]\n  OBSERVE({Yara, Priya}, loc(amulet, canister)) [certain]\n  NOT_OBSERVED({Ruben, Tara, Nora}, loc(amulet, canister))\n  l"
+        }
+      ],
+      "neural_only_right": [
+        {
+          "id": "ood_deep_order_000",
+          "bucket": "ood_deep_order",
+          "gold": "cubby",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": false,
+            "reason": "missing_world_or_query",
+            "n_world_lines": 18
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(amulet, cubby) [certain]\n  OBSERVE({Sam, Priya, Owen, Zane, Xavier}, loc(amulet, cubby)) [certain]\n  leaves(Priya, conservatory) [certain]\n  OVERRIDE loc(amulet, wardrobe) [certain]\n  OBSERVE({Sam, Owen, Zane, Xavier}, loc(amulet, wardrobe)) [certain]\n  NOT_OBSERVED({Priya}, loc(amulet, wardrobe))\n  leaves(Owen, conservatory) [certain]\n  OVERRIDE loc(amulet, shelf) [certain]\n  OBSERVE({Sam, Zane, Xavier}, loc(amulet, shelf)) [certain]\n  NOT_OBSERVED({Priya, Owen}, loc(amulet, shelf))\n  leaves(Zane, conservatory) [certain]\n  OVERRIDE loc(amulet, tray) [certain]\n  OBSERVE({Sam, Xavier}, loc(amulet, tray)) [certain]\n  NOT_OBSERVED({Priya, Owen, Zane}, loc(amulet, tray"
+        },
+        {
+          "id": "ood_deep_order_003",
+          "bucket": "ood_deep_order",
+          "gold": "briefcase",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": false,
+            "reason": "missing_world_or_query",
+            "n_world_lines": 18
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(earring, briefcase) [certain]\n  OBSERVE({Yara, Nora, Xavier, Sam, Owen}, loc(earring, briefcase)) [certain]\n  leaves(Nora, conservatory) [certain]\n  OVERRIDE loc(earring, cubby) [certain]\n  OBSERVE({Yara, Xavier, Sam, Owen}, loc(earring, cubby)) [certain]\n  NOT_OBSERVED({Nora}, loc(earring, cubby))\n  leaves(Xavier, conservatory) [certain]\n  OVERRIDE loc(earring, shelf) [certain]\n  OBSERVE({Yara, Sam, Owen}, loc(earring, shelf)) [certain]\n  NOT_OBSERVED({Nora, Xavier}, loc(earring, shelf))\n  leaves(Sam, conservatory) [certain]\n  OVERRIDE loc(earring, trunk) [certain]\n  OBSERVE({Yara, Owen}, loc(earring, trunk)) [certain]\n  NOT_OBSERVED({Nora, Xavier, Sam}, loc(earri"
+        },
+        {
+          "id": "ood_deep_order_004",
+          "bucket": "ood_deep_order",
+          "gold": "trunk",
+          "exec_pred": "canister",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "postcard",
+            "query_chain": [
+              "Owen",
+              "Uma",
+              "Tara"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(postcard, trunk) [certain]\n  OBSERVE({Yara, Ruben, Tara, Uma, Owen}, loc(postcard, trunk)) [certain]\n  leaves(Ruben, sunroom) [certain]\n  OVERRIDE loc(postcard, canister) [certain]\n  OBSERVE({Yara, Tara, Uma, Owen}, loc(postcard, canister)) [certain]\n  NOT_OBSERVED({Ruben}, loc(postcard, canister))\n  leaves(Tara, sunroom) [certain]\n  OVERRIDE loc(postcard, shelf) [certain]\n  OBSERVE({Yara, Uma, Owen}, loc(postcard, shelf)) [certain]\n  NOT_OBSERVED({Ruben, Tara}, loc(postcard, shelf))\n  leaves(Uma, sunroom) [certain]\n  OVERRIDE loc(postcard, desk) [certain]\n  OBSERVE({Yara, Owen}, loc(postcard, desk)) [certain]\n  NOT_OBSERVED({Ruben, Tara, Uma}, loc(postcard, desk))"
+        }
+      ]
+    }
+  },
+  {
+    "benchmark": "internal",
+    "model": "Gemma4 Base v3 QLoRA",
+    "overall": {
+      "total": 140,
+      "neural_correct": 134,
+      "exec_parsed": 140,
+      "exec_exact_correct": 128,
+      "exec_correct": 128,
+      "both_right": 125,
+      "reasoning_recovered": 3,
+      "grounding_error": 3,
+      "grounding_parse_fail": 0,
+      "grounding_wrong_world": 3,
+      "neural_only_right": 9,
+      "neural_only_parse_fail": 0,
+      "neural_only_exec_mismatch": 9,
+      "neural_acc": 95.7,
+      "exec_acc": 91.4,
+      "exec_exact_acc": 91.4,
+      "exec_parse_rate": 100.0,
+      "delta_pts": -4.3,
+      "hybrid_fallback_acc": 91.4,
+      "share_errors_reasoning": 50.0,
+      "share_errors_grounding": 50.0
+    },
+    "by_bucket": {
+      "id_2nd_3rd_order": {
+        "total": 70,
+        "neural_correct": 70,
+        "exec_parsed": 70,
+        "exec_exact_correct": 70,
+        "exec_correct": 70,
+        "both_right": 70,
+        "reasoning_recovered": 0,
+        "grounding_error": 0,
+        "grounding_parse_fail": 0,
+        "grounding_wrong_world": 0,
+        "neural_only_right": 0,
+        "neural_only_parse_fail": 0,
+        "neural_only_exec_mismatch": 0,
+        "neural_acc": 100.0,
+        "exec_acc": 100.0,
+        "exec_exact_acc": 100.0,
+        "exec_parse_rate": 100.0,
+        "delta_pts": 0.0,
+        "hybrid_fallback_acc": 100.0,
+        "share_errors_reasoning": 0.0,
+        "share_errors_grounding": 0.0
+      },
+      "ood_deep_order": {
+        "total": 70,
+        "neural_correct": 64,
+        "exec_parsed": 70,
+        "exec_exact_correct": 58,
+        "exec_correct": 58,
+        "both_right": 55,
+        "reasoning_recovered": 3,
+        "grounding_error": 3,
+        "grounding_parse_fail": 0,
+        "grounding_wrong_world": 3,
+        "neural_only_right": 9,
+        "neural_only_parse_fail": 0,
+        "neural_only_exec_mismatch": 9,
+        "neural_acc": 91.4,
+        "exec_acc": 82.9,
+        "exec_exact_acc": 82.9,
+        "exec_parse_rate": 100.0,
+        "delta_pts": -8.6,
+        "hybrid_fallback_acc": 82.9,
+        "share_errors_reasoning": 50.0,
+        "share_errors_grounding": 50.0
+      }
+    },
+    "examples": {
+      "reasoning_recovered": [
+        {
+          "id": "ood_deep_order_025",
+          "bucket": "ood_deep_order",
+          "gold": "desk",
+          "exec_pred": "desk",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "receipt",
+            "query_chain": [
+              "Xavier",
+              "Zane",
+              "Uma",
+              "Victor"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(receipt, desk) [certain]\n  OBSERVE({Nora, Victor, Uma, Zane, Xavier}, loc(receipt, desk)) [certain]\n  leaves(Victor, studio) [certain]\n  OVERRIDE loc(receipt, satchel) [certain]\n  OBSERVE({Nora, Uma, Zane, Xavier}, loc(receipt, satchel)) [certain]\n  NOT_OBSERVED({Victor}, loc(receipt, satchel))\n  leaves(Uma, studio) [certain]\n  OVERRIDE loc(receipt, tray) [certain]\n  OBSERVE({Nora, Zane, Xavier}, loc(receipt, tray)) [certain]\n  NOT_OBSERVED({Victor, Uma}, loc(receipt, tray))\n  leaves(Zane, studio) [certain]\n  OVERRIDE loc(receipt, trunk) [certain]\n  OBSERVE({Nora, Xavier}, loc(receipt, trunk)) [certain]\n  NOT_OBSERVED({Victor, Uma, Zane}, loc(receipt, trunk))\n  lea"
+        },
+        {
+          "id": "ood_deep_order_035",
+          "bucket": "ood_deep_order",
+          "gold": "satchel",
+          "exec_pred": "satchel",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 17,
+            "query_obj": "bracelet",
+            "query_chain": [
+              "Victor",
+              "Zane",
+              "Tara",
+              "Xavier",
+              "Uma"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(bracelet, satchel) [certain]\n  OBSERVE({Owen, Uma, Zane, Xavier, Tara, Victor}, loc(bracelet, satchel)) [certain]\n  leaves(Uma, studio) [certain]\n  OVERRIDE loc(bracelet, briefcase) [certain]\n  OBSERVE({Owen, Zane, Xavier, Tara, Victor}, loc(bracelet, briefcase)) [certain]\n  NOT_OBSERVED({Uma}, loc(bracelet, briefcase))\n  leaves(Zane, studio) [certain]\n  OVERRIDE loc(bracelet, desk) [certain]\n  OBSERVE({Owen, Xavier, Tara, Victor}, loc(bracelet, desk)) [certain]\n  NOT_OBSERVED({Uma, Zane}, loc(bracelet, desk))\n  leaves(Xavier, studio) [certain]\n  OVERRIDE loc(bracelet, wardrobe) [certain]\n  OBSERVE({Owen, Tara, Victor}, loc(bracelet, wardrobe)) [certain]\n  NOT_OBSE"
+        },
+        {
+          "id": "ood_deep_order_051",
+          "bucket": "ood_deep_order",
+          "gold": "cubby",
+          "exec_pred": "cubby",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 17,
+            "query_obj": "vial",
+            "query_chain": [
+              "Yara",
+              "Victor",
+              "Uma",
+              "Tara",
+              "Owen"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(vial, cubby) [certain]\n  OBSERVE({Ruben, Owen, Tara, Uma, Victor, Yara}, loc(vial, cubby)) [certain]\n  leaves(Owen, parlor) [certain]\n  OVERRIDE loc(vial, briefcase) [certain]\n  OBSERVE({Ruben, Tara, Uma, Victor, Yara}, loc(vial, briefcase)) [certain]\n  NOT_OBSERVED({Owen}, loc(vial, briefcase))\n  leaves(Tara, parlor) [certain]\n  OVERRIDE loc(vial, satchel) [certain]\n  OBSERVE({Ruben, Uma, Victor, Yara}, loc(vial, satchel)) [certain]\n  NOT_OBSERVED({Owen, Tara}, loc(vial, briefcase))\n  leaves(Uma, parlor) [certain]\n  OVERRIDE loc(vial, hamper) [certain]\n  OBSERVE({Ruben, Victor, Yara}, loc(vial, hamper)) [certain]\n  NOT_OBSERVED({Owen, Tara, Uma}, loc(vial, briefca"
+        }
+      ],
+      "grounding_error": [
+        {
+          "id": "ood_deep_order_054",
+          "bucket": "ood_deep_order",
+          "gold": "shelf",
+          "exec_pred": "canister",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 17,
+            "query_obj": "receipt",
+            "query_chain": [
+              "Ruben",
+              "Zane",
+              "Priya",
+              "Yara"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(receipt, shelf) [certain]\n  OBSERVE({Wendy, Nora, Yara, Priya, Zane, Ruben}, loc(receipt, shelf)) [certain]\n  leaves(Nora, veranda) [certain]\n  OVERRIDE loc(receipt, canister) [certain]\n  OBSERVE({Wendy, Yara, Priya, Zane, Ruben}, loc(receipt, canister)) [certain]\n  NOT_OBSERVED({Nora}, loc(receipt, canister))\n  leaves(Yara, veranda) [certain]\n  OVERRIDE loc(receipt, satchel) [certain]\n  OBSERVE({Wendy, Priya, Zane, Ruben}, loc(receipt, satchel)) [certain]\n  NOT_OBSERVED({Nora, Yara}, loc(receipt, satchel))\n  leaves(Priya, veranda) [certain]\n  OVERRIDE loc(receipt, cubby) [certain]\n  OBSERVE({Wendy, Zane, Ruben}, loc(receipt, cubby)) [certain]\n  NOT_OBSERVED({Nora,"
+        },
+        {
+          "id": "ood_deep_order_056",
+          "bucket": "ood_deep_order",
+          "gold": "cubby",
+          "exec_pred": "hamper",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 17,
+            "query_obj": "medallion",
+            "query_chain": [
+              "Ruben",
+              "Tara",
+              "Priya",
+              "Nora"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(medallion, cubby) [certain]\n  OBSERVE({Zane, Yara, Ruben, Tara, Priya, Nora}, loc(medallion, cubby)) [certain]\n  leaves(Yara, sunroom) [certain]\n  OVERRIDE loc(medallion, hamper) [certain]\n  OBSERVE({Zane, Ruben, Tara, Priya, Nora}, loc(medallion, hamper)) [certain]\n  NOT_OBSERVED({Yara}, loc(medallion, hamper))\n  leaves(Ruben, sunroom) [certain]\n  OVERRIDE loc(medallion, tray) [certain]\n  OBSERVE({Zane, Tara, Priya, Nora}, loc(medallion, tray)) [certain]\n  NOT_OBSERVED({Yara, Ruben}, loc(medallion, tray))\n  leaves(Tara, sunroom) [certain]\n  OVERRIDE loc(medallion, briefcase) [certain]\n  OBSERVE({Zane, Priya, Nora}, loc(medallion, briefcase)) [certain]\n  NOT_OBSERV"
+        },
+        {
+          "id": "ood_deep_order_066",
+          "bucket": "ood_deep_order",
+          "gold": "tray",
+          "exec_pred": "briefcase",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 17,
+            "query_obj": "diary",
+            "query_chain": [
+              "Xavier",
+              "Tara",
+              "Owen",
+              "Nora"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(diary, tray) [certain]\n  OBSERVE({Wendy, Priya, Xavier, Tara, Owen, Nora}, loc(diary, tray)) [certain]\n  leaves(Priya, veranda) [certain]\n  OVERRIDE loc(diary, briefcase) [certain]\n  OBSERVE({Wendy, Xavier, Tara, Owen, Nora}, loc(diary, briefcase)) [certain]\n  NOT_OBSERVED({Priya}, loc(diary, briefcase))\n  leaves(Xavier, veranda) [certain]\n  OVERRIDE loc(diary, desk) [certain]\n  OBSERVE({Wendy, Tara, Owen, Nora}, loc(diary, desk)) [certain]\n  NOT_OBSERVED({Priya, Xavier}, loc(diary, desk))\n  leaves(Tara, veranda) [certain]\n  OVERRIDE loc(diary, hamper) [certain]\n  OBSERVE({Wendy, Owen, Nora}, loc(diary, hamper)) [certain]\n  NOT_OBSERVED({Priya, Xavier, Tara}, loc(d"
+        }
+      ],
+      "neural_only_right": [
+        {
+          "id": "ood_deep_order_037",
+          "bucket": "ood_deep_order",
+          "gold": "briefcase",
+          "exec_pred": "satchel",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 17,
+            "query_obj": "postcard",
+            "query_chain": [
+              "Xavier",
+              "Priya",
+              "Nora",
+              "Owen"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(postcard, briefcase) [certain]\n  OBSERVE({Ruben, Uma, Owen, Nora, Priya, Xavier}, loc(postcard, briefcase)) [certain]\n  leaves(Uma, veranda) [certain]\n  OVERRIDE loc(postcard, satchel) [certain]\n  OBSERVE({Ruben, Owen, Nora, Priya, Xavier}, loc(postcard, satchel)) [certain]\n  NOT_OBSERVED({Uma}, loc(postcard, satchel))\n  leaves(Owen, veranda) [certain]\n  OVERRIDE loc(postcard, tray) [certain]\n  OBSERVE({Ruben, Nora, Priya, Xavier}, loc(postcard, tray)) [certain]\n  NOT_OBSERVED({Uma, Owen}, loc(postcard, tray))\n  leaves(Nora, veranda) [certain]\n  OVERRIDE loc(postcard, shelf) [certain]\n  OBSERVE({Ruben, Priya, Xavier}, loc(postcard, shelf)) [certain]\n  NOT_OBSERVED("
+        },
+        {
+          "id": "ood_deep_order_038",
+          "bucket": "ood_deep_order",
+          "gold": "shelf",
+          "exec_pred": "satchel",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 17,
+            "query_obj": "vial",
+            "query_chain": [
+              "Nora",
+              "Victor",
+              "Priya",
+              "Yara"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(vial, shelf) [certain]\n  OBSERVE({Owen, Tara, Yara, Priya, Victor, Nora}, loc(vial, shelf)) [certain]\n  leaves(Tara, sunroom) [certain]\n  OVERRIDE loc(vial, satchel) [certain]\n  OBSERVE({Owen, Yara, Priya, Victor, Nora}, loc(vial, satchel)) [certain]\n  NOT_OBSERVED({Tara}, loc(vial, satchel))\n  leaves(Yara, sunroom) [certain]\n  OVERRIDE loc(vial, wardrobe) [certain]\n  OBSERVE({Owen, Priya, Victor, Nora}, loc(vial, wardrobe)) [certain]\n  NOT_OBSERVED({Tara, Yara}, loc(vial, wardrobe))\n  leaves(Priya, sunroom) [certain]\n  OVERRIDE loc(vial, hamper) [certain]\n  OBSERVE({Owen, Victor, Nora}, loc(vial, hamper)) [certain]\n  NOT_OBSERVED({Tara, Yara, Priya}, loc(vial, ham"
+        },
+        {
+          "id": "ood_deep_order_045",
+          "bucket": "ood_deep_order",
+          "gold": "cubby",
+          "exec_pred": "wardrobe",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 17,
+            "query_obj": "diary",
+            "query_chain": [
+              "Victor",
+              "Ruben",
+              "Wendy",
+              "Nora"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(diary, cubby) [certain]\n  OBSERVE({Xavier, Yara, Nora, Wendy, Ruben, Victor}, loc(diary, cubby)) [certain]\n  leaves(Yara, conservatory) [certain]\n  OVERRIDE loc(diary, wardrobe) [certain]\n  OBSERVE({Xavier, Nora, Wendy, Ruben, Victor}, loc(diary, wardrobe)) [certain]\n  NOT_OBSERVED({Yara}, loc(diary, wardrobe))\n  leaves(Nora, conservatory) [certain]\n  OVERRIDE loc(diary, desk) [certain]\n  OBSERVE({Xavier, Wendy, Ruben, Victor}, loc(diary, desk)) [certain]\n  NOT_OBSERVED({Yara, Nora}, loc(diary, desk))\n  leaves(Wendy, conservatory) [certain]\n  OVERRIDE loc(diary, shelf) [certain]\n  OBSERVE({Xavier, Ruben, Victor}, loc(diary, shelf)) [certain]\n  NOT_OBSERVED({Yara, N"
+        }
+      ]
+    }
+  },
+  {
+    "benchmark": "internal",
+    "model": "Gemma4 Base v3 QDoRA",
+    "overall": {
+      "total": 140,
+      "neural_correct": 137,
+      "exec_parsed": 133,
+      "exec_exact_correct": 95,
+      "exec_correct": 95,
+      "both_right": 95,
+      "reasoning_recovered": 0,
+      "grounding_error": 3,
+      "grounding_parse_fail": 0,
+      "grounding_wrong_world": 3,
+      "neural_only_right": 42,
+      "neural_only_parse_fail": 7,
+      "neural_only_exec_mismatch": 35,
+      "neural_acc": 97.9,
+      "exec_acc": 67.9,
+      "exec_exact_acc": 67.9,
+      "exec_parse_rate": 95.0,
+      "delta_pts": -30.0,
+      "hybrid_fallback_acc": 72.9,
+      "share_errors_reasoning": 0.0,
+      "share_errors_grounding": 100.0
+    },
+    "by_bucket": {
+      "id_2nd_3rd_order": {
+        "total": 70,
+        "neural_correct": 70,
+        "exec_parsed": 63,
+        "exec_exact_correct": 62,
+        "exec_correct": 62,
+        "both_right": 62,
+        "reasoning_recovered": 0,
+        "grounding_error": 0,
+        "grounding_parse_fail": 0,
+        "grounding_wrong_world": 0,
+        "neural_only_right": 8,
+        "neural_only_parse_fail": 7,
+        "neural_only_exec_mismatch": 1,
+        "neural_acc": 100.0,
+        "exec_acc": 88.6,
+        "exec_exact_acc": 88.6,
+        "exec_parse_rate": 90.0,
+        "delta_pts": -11.4,
+        "hybrid_fallback_acc": 98.6,
+        "share_errors_reasoning": 0.0,
+        "share_errors_grounding": 0.0
+      },
+      "ood_deep_order": {
+        "total": 70,
+        "neural_correct": 67,
+        "exec_parsed": 70,
+        "exec_exact_correct": 33,
+        "exec_correct": 33,
+        "both_right": 33,
+        "reasoning_recovered": 0,
+        "grounding_error": 3,
+        "grounding_parse_fail": 0,
+        "grounding_wrong_world": 3,
+        "neural_only_right": 34,
+        "neural_only_parse_fail": 0,
+        "neural_only_exec_mismatch": 34,
+        "neural_acc": 95.7,
+        "exec_acc": 47.1,
+        "exec_exact_acc": 47.1,
+        "exec_parse_rate": 100.0,
+        "delta_pts": -48.6,
+        "hybrid_fallback_acc": 47.1,
+        "share_errors_reasoning": 0.0,
+        "share_errors_grounding": 100.0
+      }
+    },
+    "examples": {
+      "reasoning_recovered": [],
+      "grounding_error": [
+        {
+          "id": "ood_deep_order_035",
+          "bucket": "ood_deep_order",
+          "gold": "satchel",
+          "exec_pred": "shelf",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 17,
+            "query_obj": "bracelet",
+            "query_chain": [
+              "Victor"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(bracelet, satchel) [certain]\n  OBSERVE({Owen, Uma, Zane, Xavier, Tara, Victor}, loc(bracelet, satchel)) [certain]\n  leaves(Uma, studio) [certain]\n  OVERRIDE loc(bracelet, briefcase) [certain]\n  OBSERVE({Owen, Zane, Xavier, Tara, Victor}, loc(bracelet, briefcase)) [certain]\n  NOT_OBSERVED({Uma}, loc(bracelet, briefcase))\n  leaves(Zane, studio) [certain]\n  OVERRIDE loc(bracelet, desk) [certain]\n  OBSERVE({Owen, Xavier, Tara, Victor}, loc(bracelet, desk)) [certain]\n  NOT_OBSERVED({Uma, Zane}, loc(bracelet, desk))\n  leaves(Xavier, studio) [certain]\n  OVERRIDE loc(bracelet, wardrobe) [certain]\n  OBSERVE({Owen, Tara, Victor}, loc(bracelet, wardrobe)) [certain]\n  NOT_OBSE"
+        },
+        {
+          "id": "ood_deep_order_053",
+          "bucket": "ood_deep_order",
+          "gold": "satchel",
+          "exec_pred": "trunk",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 17,
+            "query_obj": "bracelet",
+            "query_chain": [
+              "Uma"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(bracelet, satchel) [certain]\n  OBSERVE({Tara, Owen, Zane, Victor, Uma, Wendy}, loc(bracelet, satchel)) [certain]\n  leaves(Owen, conservatory) [certain]\n  OVERRIDE loc(bracelet, shelf) [certain]\n  OBSERVE({Tara, Zane, Victor, Uma, Wendy}, loc(bracelet, shelf)) [certain]\n  NOT_OBSERVED({Owen}, loc(bracelet, shelf))\n  leaves(Zane, conservatory) [certain]\n  OVERRIDE loc(bracelet, cubby) [certain]\n  OBSERVE({Tara, Victor, Uma, Wendy}, loc(bracelet, cubby)) [certain]\n  NOT_OBSERVED({Owen, Zane}, loc(bracelet, cubby))\n  leaves(Victor, conservatory) [certain]\n  OVERRIDE loc(bracelet, trunk) [certain]\n  OBSERVE({Tara, Uma, Wendy}, loc(bracelet, trunk)) [certain]\n  NOT_OBSER"
+        },
+        {
+          "id": "ood_deep_order_056",
+          "bucket": "ood_deep_order",
+          "gold": "cubby",
+          "exec_pred": "hamper",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 17,
+            "query_obj": "medallion",
+            "query_chain": [
+              "Ruben",
+              "Tara",
+              "Priya",
+              "Nora"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(medallion, cubby) [certain]\n  OBSERVE({Zane, Yara, Ruben, Tara, Priya, Nora}, loc(medallion, cubby)) [certain]\n  leaves(Yara, sunroom) [certain]\n  OVERRIDE loc(medallion, hamper) [certain]\n  OBSERVE({Zane, Ruben, Tara, Priya, Nora}, loc(medallion, hamper)) [certain]\n  NOT_OBSERVED({Yara}, loc(medallion, hamper))\n  leaves(Ruben, sunroom) [certain]\n  OVERRIDE loc(medallion, tray) [certain]\n  OBSERVE({Zane, Tara, Priya, Nora}, loc(medallion, tray)) [certain]\n  NOT_OBSERVED({Yara, Ruben}, loc(medallion, tray))\n  leaves(Tara, sunroom) [certain]\n  OVERRIDE loc(medallion, briefcase) [certain]\n  OBSERVE({Zane, Priya, Nora}, loc(medallion, briefcase)) [certain]\n  NOT_OBSERV"
+        }
+      ],
+      "neural_only_right": [
+        {
+          "id": "id_2nd_3rd_order_000",
+          "bucket": "id_2nd_3rd_order",
+          "gold": "briefcase",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 8,
+            "query_obj": "medallion",
+            "query_chain": [
+              "X",
+              "Priya"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(medallion, briefcase) [certain]\n  OBSERVE({Xavier, Priya, Yara}, loc(medallion, briefcase)) [certain]\n  leaves(Priya, gallery) [certain]\n  OVERRIDE loc(medallion, hamper) [certain]\n  OBSERVE({Xavier, Yara}, loc(medallion, hamper)) [certain]\n  NOT_OBSERVED({Priya}, loc(medallion, hamper))\n  leaves(Yara, gallery) [certain]\n  OVERRIDE loc(medallion, canister) [certain]\n  OBSERVE({Xavier}, loc(medallion, canister)) [certain]\n  NOT_OBSERVED({Priya, Yara}, loc(medallion, canister))\n\nENV BEL[X]:\n  Xavier thinks the medallion is in the canister -> loc(medallion, canister) [certain]\n\nENV BEL[X > Priya]:\n  Xavier thinks Priya thinks the medallion is in the briefcase -> loc(m"
+        },
+        {
+          "id": "id_2nd_3rd_order_001",
+          "bucket": "id_2nd_3rd_order",
+          "gold": "cubby",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 6,
+            "query_obj": "bracelet",
+            "query_chain": [
+              "Rub",
+              "Nora"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(bracelet, tray) [certain]\n  OBSERVE({Uma, Nora, Ruben}, loc(bracelet, tray)) [certain]\n  leaves(Nora, sunroom) [certain]\n  OVERRIDE loc(bracelet, cubby) [certain]\n  OBSERVE({Uma, Ruben}, loc(bracelet, cubby)) [certain]\n  NOT_OBSERVED({Nora}, loc(bracelet, cubby))\n  HEAR(Nora, Ruben, loc(bracelet, cubby)) [certain]\n\nENV BEL[Rub]:\n  Ruben thinks the bracelet is in the cubby -> loc(bracelet, cubby) [certain]\n\nENV BEL[Rub > Nora]:\n  Ruben thinks Nora thinks the bracelet is in the cubby -> loc(bracelet, cubby) [certain]\n\nQUERY: loc(bracelet, ?) IN ENV BEL[Rub > Nora]\n  DERIVE: cubby [certain]\n</thought>\n\nRuben thinks Nora thinks the bracelet is in the cubby."
+        },
+        {
+          "id": "id_2nd_3rd_order_002",
+          "bucket": "id_2nd_3rd_order",
+          "gold": "canister",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 7,
+            "query_obj": "postcard",
+            "query_chain": [
+              "Z",
+              "Tara"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(postcard, desk) [certain]\n  OBSERVE({Priya, Tara, Zane}, loc(postcard, desk)) [certain]\n  OVERRIDE loc(postcard, canister) [certain]\n  OBSERVE({Priya, Tara, Zane}, loc(postcard, canister)) [certain]\n  leaves(Tara, veranda) [certain]\n  OVERRIDE loc(postcard, cubby) [certain]\n  OBSERVE({Priya, Zane}, loc(postcard, cubby)) [certain]\n  NOT_OBSERVED({Tara}, loc(postcard, cubby))\n\nENV BEL[Z]:\n  Zane thinks the postcard is in the cubby -> loc(postcard, cubby) [certain]\n\nENV BEL[Z > Tara]:\n  Zane thinks Tara thinks the postcard is in the canister -> loc(postcard, canister) [certain]\n\nQUERY: loc(postcard, ?) IN ENV BEL[Z > Tara]\n  DERIVE: canister [certain]\n</thought>\n\nZane"
+        }
+      ]
+    }
+  },
+  {
+    "benchmark": "internal",
+    "model": "Gemma4 -it v3 SFT",
+    "overall": {
+      "total": 140,
+      "neural_correct": 126,
+      "exec_parsed": 140,
+      "exec_exact_correct": 126,
+      "exec_correct": 126,
+      "both_right": 125,
+      "reasoning_recovered": 1,
+      "grounding_error": 13,
+      "grounding_parse_fail": 0,
+      "grounding_wrong_world": 13,
+      "neural_only_right": 1,
+      "neural_only_parse_fail": 0,
+      "neural_only_exec_mismatch": 1,
+      "neural_acc": 90.0,
+      "exec_acc": 90.0,
+      "exec_exact_acc": 90.0,
+      "exec_parse_rate": 100.0,
+      "delta_pts": 0.0,
+      "hybrid_fallback_acc": 90.0,
+      "share_errors_reasoning": 7.1,
+      "share_errors_grounding": 92.9
+    },
+    "by_bucket": {
+      "id_2nd_3rd_order": {
+        "total": 70,
+        "neural_correct": 70,
+        "exec_parsed": 70,
+        "exec_exact_correct": 70,
+        "exec_correct": 70,
+        "both_right": 70,
+        "reasoning_recovered": 0,
+        "grounding_error": 0,
+        "grounding_parse_fail": 0,
+        "grounding_wrong_world": 0,
+        "neural_only_right": 0,
+        "neural_only_parse_fail": 0,
+        "neural_only_exec_mismatch": 0,
+        "neural_acc": 100.0,
+        "exec_acc": 100.0,
+        "exec_exact_acc": 100.0,
+        "exec_parse_rate": 100.0,
+        "delta_pts": 0.0,
+        "hybrid_fallback_acc": 100.0,
+        "share_errors_reasoning": 0.0,
+        "share_errors_grounding": 0.0
+      },
+      "ood_deep_order": {
+        "total": 70,
+        "neural_correct": 56,
+        "exec_parsed": 70,
+        "exec_exact_correct": 56,
+        "exec_correct": 56,
+        "both_right": 55,
+        "reasoning_recovered": 1,
+        "grounding_error": 13,
+        "grounding_parse_fail": 0,
+        "grounding_wrong_world": 13,
+        "neural_only_right": 1,
+        "neural_only_parse_fail": 0,
+        "neural_only_exec_mismatch": 1,
+        "neural_acc": 80.0,
+        "exec_acc": 80.0,
+        "exec_exact_acc": 80.0,
+        "exec_parse_rate": 100.0,
+        "delta_pts": 0.0,
+        "hybrid_fallback_acc": 80.0,
+        "share_errors_reasoning": 7.1,
+        "share_errors_grounding": 92.9
+      }
+    },
+    "examples": {
+      "reasoning_recovered": [
+        {
+          "id": "ood_deep_order_015",
+          "bucket": "ood_deep_order",
+          "gold": "tray",
+          "exec_pred": "tray",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "bracelet",
+            "query_chain": [
+              "Priya",
+              "Xavier",
+              "Nora"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(bracelet, tray) [certain]\n  OBSERVE({Owen, Nora, Yara, Xavier, Priya}, loc(bracelet, tray)) [certain]\n  leaves(Nora, conservatory) [certain]\n  OVERRIDE loc(bracelet, satchel) [certain]\n  OBSERVE({Owen, Yara, Xavier, Priya}, loc(bracelet, satchel)) [certain]\n  NOT_OBSERVED({Nora}, loc(bracelet, satchel))\n  leaves(Yara, conservatory) [certain]\n  OVERRIDE loc(bracelet, canister) [certain]\n  OBSERVE({Owen, Xavier, Priya}, loc(bracelet, canister)) [certain]\n  NOT_OBSERVED({Nora, Yara}, loc(bracelet, canister))\n  leaves(Xavier, conservatory) [certain]\n  OVERRIDE loc(bracelet, trunk) [certain]\n  OBSERVE({Owen, Priya}, loc(bracelet, trunk)) [certain]\n  NOT_OBSERVED({Nora, "
+        }
+      ],
+      "grounding_error": [
+        {
+          "id": "ood_deep_order_004",
+          "bucket": "ood_deep_order",
+          "gold": "trunk",
+          "exec_pred": "canister",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "postcard",
+            "query_chain": [
+              "Owen",
+              "Uma",
+              "Tara"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(postcard, trunk) [certain]\n  OBSERVE({Yara, Ruben, Tara, Uma, Owen}, loc(postcard, trunk)) [certain]\n  leaves(Ruben, sunroom) [certain]\n  OVERRIDE loc(postcard, canister) [certain]\n  OBSERVE({Yara, Tara, Uma, Owen}, loc(postcard, canister)) [certain]\n  NOT_OBSERVED({Ruben}, loc(postcard, canister))\n  leaves(Tara, sunroom) [certain]\n  OVERRIDE loc(postcard, shelf) [certain]\n  OBSERVE({Yara, Uma, Owen}, loc(postcard, shelf)) [certain]\n  NOT_OBSERVED({Ruben, Tara}, loc(postcard, shelf))\n  leaves(Uma, sunroom) [certain]\n  OVERRIDE loc(postcard, desk) [certain]\n  OBSERVE({Yara, Owen}, loc(postcard, desk)) [certain]\n  NOT_OBSERVED({Ruben, Tara, Uma}, loc(postcard, desk))"
+        },
+        {
+          "id": "ood_deep_order_020",
+          "bucket": "ood_deep_order",
+          "gold": "cubby",
+          "exec_pred": "satchel",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "vial",
+            "query_chain": [
+              "Priya",
+              "Sam",
+              "Owen"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(vial, cubby) [certain]\n  OBSERVE({Zane, Xavier, Owen, Sam, Priya}, loc(vial, cubby)) [certain]\n  leaves(Xavier, sunroom) [certain]\n  OVERRIDE loc(vial, satchel) [certain]\n  OBSERVE({Zane, Owen, Sam, Priya}, loc(vial, satchel)) [certain]\n  NOT_OBSERVED({Xavier}, loc(vial, satchel))\n  leaves(Owen, sunroom) [certain]\n  OVERRIDE loc(vial, hamper) [certain]\n  OBSERVE({Zane, Sam, Priya}, loc(vial, hamper)) [certain]\n  NOT_OBSERVED({Xavier, Owen}, loc(vial, hamper))\n  leaves(Sam, sunroom) [certain]\n  OVERRIDE loc(vial, desk) [certain]\n  OBSERVE({Zane, Priya}, loc(vial, desk)) [certain]\n  NOT_OBSERVED({Xavier, Owen, Sam}, loc(vial, desk))\n  leaves(Priya, sunroom) [certain]"
+        },
+        {
+          "id": "ood_deep_order_022",
+          "bucket": "ood_deep_order",
+          "gold": "cubby",
+          "exec_pred": "tray",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "amulet",
+            "query_chain": [
+              "Victor",
+              "Uma",
+              "Zane"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(amulet, cubby) [certain]\n  OBSERVE({Yara, Ruben, Zane, Uma, Victor}, loc(amulet, cubby)) [certain]\n  leaves(Ruben, veranda) [certain]\n  OVERRIDE loc(amulet, tray) [certain]\n  OBSERVE({Yara, Zane, Uma, Victor}, loc(amulet, tray)) [certain]\n  NOT_OBSERVED({Ruben}, loc(amulet, tray))\n  leaves(Zane, veranda) [certain]\n  OVERRIDE loc(amulet, wardrobe) [certain]\n  OBSERVE({Yara, Uma, Victor}, loc(amulet, wardrobe)) [certain]\n  NOT_OBSERVED({Ruben, Zane}, loc(amulet, wardrobe))\n  leaves(Uma, veranda) [certain]\n  OVERRIDE loc(amulet, hamper) [certain]\n  OBSERVE({Yara, Victor}, loc(amulet, hamper)) [certain]\n  NOT_OBSERVED({Ruben, Zane, Uma}, loc(amulet, hamper))\n  leaves(V"
+        }
+      ],
+      "neural_only_right": [
+        {
+          "id": "ood_deep_order_050",
+          "bucket": "ood_deep_order",
+          "gold": "cubby",
+          "exec_pred": "tray",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 17,
+            "query_obj": "bracelet",
+            "query_chain": [
+              "Yara",
+              "Uma",
+              "Tara",
+              "Zane"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(bracelet, cubby) [certain]\n  OBSERVE({Priya, Ruben, Zane, Tara, Uma, Yara}, loc(bracelet, cubby)) [certain]\n  leaves(Ruben, veranda) [certain]\n  OVERRIDE loc(bracelet, tray) [certain]\n  OBSERVE({Priya, Zane, Tara, Uma, Yara}, loc(bracelet, tray)) [certain]\n  NOT_OBSERVED({Ruben}, loc(bracelet, tray))\n  leaves(Zane, veranda) [certain]\n  OVERRIDE loc(bracelet, satchel) [certain]\n  OBSERVE({Priya, Tara, Uma, Yara}, loc(bracelet, satchel)) [certain]\n  NOT_OBSERVED({Ruben, Zane}, loc(bracelet, satchel))\n  leaves(Tara, veranda) [certain]\n  OVERRIDE loc(bracelet, shelf) [certain]\n  OBSERVE({Priya, Uma, Yara}, loc(bracelet, shelf)) [certain]\n  NOT_OBSERVED({Ruben, Zane, Ta"
+        }
+      ]
+    }
+  },
+  {
+    "benchmark": "internal",
+    "model": "Gemma4 -it v4 SFT",
+    "overall": {
+      "total": 140,
+      "neural_correct": 128,
+      "exec_parsed": 140,
+      "exec_exact_correct": 133,
+      "exec_correct": 133,
+      "both_right": 122,
+      "reasoning_recovered": 11,
+      "grounding_error": 1,
+      "grounding_parse_fail": 0,
+      "grounding_wrong_world": 1,
+      "neural_only_right": 6,
+      "neural_only_parse_fail": 0,
+      "neural_only_exec_mismatch": 6,
+      "neural_acc": 91.4,
+      "exec_acc": 95.0,
+      "exec_exact_acc": 95.0,
+      "exec_parse_rate": 100.0,
+      "delta_pts": 3.6,
+      "hybrid_fallback_acc": 95.0,
+      "share_errors_reasoning": 91.7,
+      "share_errors_grounding": 8.3
+    },
+    "by_bucket": {
+      "id_2nd_3rd_order": {
+        "total": 70,
+        "neural_correct": 70,
+        "exec_parsed": 70,
+        "exec_exact_correct": 70,
+        "exec_correct": 70,
+        "both_right": 70,
+        "reasoning_recovered": 0,
+        "grounding_error": 0,
+        "grounding_parse_fail": 0,
+        "grounding_wrong_world": 0,
+        "neural_only_right": 0,
+        "neural_only_parse_fail": 0,
+        "neural_only_exec_mismatch": 0,
+        "neural_acc": 100.0,
+        "exec_acc": 100.0,
+        "exec_exact_acc": 100.0,
+        "exec_parse_rate": 100.0,
+        "delta_pts": 0.0,
+        "hybrid_fallback_acc": 100.0,
+        "share_errors_reasoning": 0.0,
+        "share_errors_grounding": 0.0
+      },
+      "ood_deep_order": {
+        "total": 70,
+        "neural_correct": 58,
+        "exec_parsed": 70,
+        "exec_exact_correct": 63,
+        "exec_correct": 63,
+        "both_right": 52,
+        "reasoning_recovered": 11,
+        "grounding_error": 1,
+        "grounding_parse_fail": 0,
+        "grounding_wrong_world": 1,
+        "neural_only_right": 6,
+        "neural_only_parse_fail": 0,
+        "neural_only_exec_mismatch": 6,
+        "neural_acc": 82.9,
+        "exec_acc": 90.0,
+        "exec_exact_acc": 90.0,
+        "exec_parse_rate": 100.0,
+        "delta_pts": 7.1,
+        "hybrid_fallback_acc": 90.0,
+        "share_errors_reasoning": 91.7,
+        "share_errors_grounding": 8.3
+      }
+    },
+    "examples": {
+      "reasoning_recovered": [
+        {
+          "id": "ood_deep_order_017",
+          "bucket": "ood_deep_order",
+          "gold": "cubby",
+          "exec_pred": "cubby",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "keycard",
+            "query_chain": [
+              "Priya",
+              "Yara",
+              "Wendy"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(keycard, cubby) [certain]\n  OBSERVE({Sam, Wendy, Tara, Yara, Priya}, loc(keycard, cubby)) [certain]\n  leaves(Wendy, sunroom) [certain]\n  OVERRIDE loc(keycard, canister) [certain]\n  OBSERVE({Sam, Tara, Yara, Priya}, loc(keycard, canister)) [certain]\n  NOT_OBSERVED({Wendy}, loc(keycard, canister))\n  leaves(Tara, sunroom) [certain]\n  OVERRIDE loc(keycard, satchel) [certain]\n  OBSERVE({Sam, Yara, Priya}, loc(keycard, satchel)) [certain]\n  NOT_OBSERVED({Wendy, Tara}, loc(keycard, satchel))\n  leaves(Yara, sunroom) [certain]\n  OVERRIDE loc(keycard, tray) [certain]\n  OBSERVE({Sam, Priya}, loc(keycard, tray)) [certain]\n  NOT_OBSERVED({Wendy, Tara, Yara}, loc(keycard, tray))"
+        },
+        {
+          "id": "ood_deep_order_020",
+          "bucket": "ood_deep_order",
+          "gold": "cubby",
+          "exec_pred": "cubby",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "vial",
+            "query_chain": [
+              "Priya",
+              "Sam",
+              "Owen",
+              "Xavier"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(vial, cubby) [certain]\n  OBSERVE({Zane, Xavier, Owen, Sam, Priya}, loc(vial, cubby)) [certain]\n  leaves(Xavier, sunroom) [certain]\n  OVERRIDE loc(vial, satchel) [certain]\n  OBSERVE({Zane, Owen, Sam, Priya}, loc(vial, satchel)) [certain]\n  NOT_OBSERVED({Xavier}, loc(vial, satchel))\n  leaves(Owen, sunroom) [certain]\n  OVERRIDE loc(vial, hamper) [certain]\n  OBSERVE({Zane, Sam, Priya}, loc(vial, hamper)) [certain]\n  NOT_OBSERVED({Xavier, Owen}, loc(vial, hamper))\n  leaves(Sam, sunroom) [certain]\n  OVERRIDE loc(vial, desk) [certain]\n  OBSERVE({Zane, Priya}, loc(vial, desk)) [certain]\n  NOT_OBSERVED({Xavier, Owen, Sam}, loc(vial, desk))\n  leaves(Priya, sunroom) [certain]"
+        },
+        {
+          "id": "ood_deep_order_024",
+          "bucket": "ood_deep_order",
+          "gold": "desk",
+          "exec_pred": "desk",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "keycard",
+            "query_chain": [
+              "Uma",
+              "Victor",
+              "Nora",
+              "Tara"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(keycard, desk) [certain]\n  OBSERVE({Xavier, Tara, Uma, Victor, Nora}, loc(keycard, desk)) [certain]\n  leaves(Tara, parlor) [certain]\n  OVERRIDE loc(keycard, satchel) [certain]\n  OBSERVE({Xavier, Uma, Victor, Nora}, loc(keycard, satchel)) [certain]\n  NOT_OBSERVED({Tara}, loc(keycard, satchel))\n  leaves(Uma, parlor) [certain]\n  OVERRIDE loc(keycard, tray) [certain]\n  OBSERVE({Xavier, Victor, Nora}, loc(keycard, tray)) [certain]\n  NOT_OBSERVED({Tara, Uma}, loc(keycard, tray))\n  leaves(Victor, parlor) [certain]\n  OVERRIDE loc(keycard, shelf) [certain]\n  OBSERVE({Xavier, Nora}, loc(keycard, shelf)) [certain]\n  NOT_OBSERVED({Tara, Uma, Victor}, loc(keycard, shelf))\n  lea"
+        }
+      ],
+      "grounding_error": [
+        {
+          "id": "ood_deep_order_032",
+          "bucket": "ood_deep_order",
+          "gold": "trunk",
+          "exec_pred": "satchel",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "token",
+            "query_chain": [
+              "Tara",
+              "Xavier",
+              "Zane"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(token, trunk) [certain]\n  OBSERVE({Wendy, Victor, Zane, Xavier, Tara}, loc(token, trunk)) [certain]\n  leaves(Victor, parlor) [certain]\n  OVERRIDE loc(token, satchel) [certain]\n  OBSERVE({Wendy, Zane, Xavier, Tara}, loc(token, satchel)) [certain]\n  NOT_OBSERVED({Victor}, loc(token, satchel))\n  leaves(Zane, parlor) [certain]\n  OVERRIDE loc(token, wardrobe) [certain]\n  OBSERVE({Wendy, Xavier, Tara}, loc(token, wardrobe)) [certain]\n  NOT_OBSERVED({Victor, Zane}, loc(token, wardrobe))\n  leaves(Xavier, parlor) [certain]\n  OVERRIDE loc(token, desk) [certain]\n  OBSERVE({Wendy, Tara}, loc(token, desk)) [certain]\n  NOT_OBSERVED({Victor, Zane, Xavier}, loc(token, desk))\n  lea"
+        }
+      ],
+      "neural_only_right": [
+        {
+          "id": "ood_deep_order_014",
+          "bucket": "ood_deep_order",
+          "gold": "canister",
+          "exec_pred": "trunk",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "token",
+            "query_chain": [
+              "Xavier",
+              "Sam",
+              "Tara"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(token, canister) [certain]\n  OBSERVE({Victor, Wendy, Tara, Sam, Xavier}, loc(token, canister)) [certain]\n  leaves(Wendy, gallery) [certain]\n  OVERRIDE loc(token, trunk) [certain]\n  OBSERVE({Victor, Tara, Sam, Xavier}, loc(token, trunk)) [certain]\n  NOT_OBSERVED({Wendy}, loc(token, trunk))\n  leaves(Tara, gallery) [certain]\n  OVERRIDE loc(token, cubby) [certain]\n  OBSERVE({Victor, Sam, Xavier}, loc(token, cubby)) [certain]\n  NOT_OBSERVED({Wendy, Tara}, loc(token, cubby))\n  leaves(Sam, gallery) [certain]\n  OVERRIDE loc(token, shelf) [certain]\n  OBSERVE({Victor, Xavier}, loc(token, shelf)) [certain]\n  NOT_OBSERVED({Wendy, Tara, Sam}, loc(token, shelf))\n  leaves(Xavier,"
+        },
+        {
+          "id": "ood_deep_order_022",
+          "bucket": "ood_deep_order",
+          "gold": "cubby",
+          "exec_pred": "tray",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "amulet",
+            "query_chain": [
+              "Victor",
+              "Uma",
+              "Zane"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(amulet, cubby) [certain]\n  OBSERVE({Yara, Ruben, Zane, Uma, Victor}, loc(amulet, cubby)) [certain]\n  leaves(Ruben, veranda) [certain]\n  OVERRIDE loc(amulet, tray) [certain]\n  OBSERVE({Yara, Zane, Uma, Victor}, loc(amulet, tray)) [certain]\n  NOT_OBSERVED({Ruben}, loc(amulet, tray))\n  leaves(Zane, veranda) [certain]\n  OVERRIDE loc(amulet, wardrobe) [certain]\n  OBSERVE({Yara, Uma, Victor}, loc(amulet, wardrobe)) [certain]\n  NOT_OBSERVED({Ruben, Zane}, loc(amulet, wardrobe))\n  leaves(Uma, veranda) [certain]\n  OVERRIDE loc(amulet, hamper) [certain]\n  OBSERVE({Yara, Victor}, loc(amulet, hamper)) [certain]\n  NOT_OBSERVED({Ruben, Zane, Uma}, loc(amulet, hamper))\n  leaves(V"
+        },
+        {
+          "id": "ood_deep_order_023",
+          "bucket": "ood_deep_order",
+          "gold": "satchel",
+          "exec_pred": "canister",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "amulet",
+            "query_chain": [
+              "Yara",
+              "Xavier",
+              "Victor"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(amulet, satchel) [certain]\n  OBSERVE({Zane, Tara, Victor, Xavier, Yara}, loc(amulet, satchel)) [certain]\n  leaves(Tara, parlor) [certain]\n  OVERRIDE loc(amulet, canister) [certain]\n  OBSERVE({Zane, Victor, Xavier, Yara}, loc(amulet, canister)) [certain]\n  NOT_OBSERVED({Tara}, loc(amulet, canister))\n  leaves(Victor, parlor) [certain]\n  OVERRIDE loc(amulet, desk) [certain]\n  OBSERVE({Zane, Xavier, Yara}, loc(amulet, desk)) [certain]\n  NOT_OBSERVED({Tara, Victor}, loc(amulet, desk))\n  leaves(Xavier, parlor) [certain]\n  OVERRIDE loc(amulet, shelf) [certain]\n  OBSERVE({Zane, Yara}, loc(amulet, shelf)) [certain]\n  NOT_OBSERVED({Tara, Victor, Xavier}, loc(amulet, shelf))\n"
+        }
+      ]
+    }
+  },
+  {
+    "benchmark": "internal",
+    "model": "Gemma4 -it v4 GRPO",
+    "overall": {
+      "total": 140,
+      "neural_correct": 134,
+      "exec_parsed": 140,
+      "exec_exact_correct": 140,
+      "exec_correct": 140,
+      "both_right": 134,
+      "reasoning_recovered": 6,
+      "grounding_error": 0,
+      "grounding_parse_fail": 0,
+      "grounding_wrong_world": 0,
+      "neural_only_right": 0,
+      "neural_only_parse_fail": 0,
+      "neural_only_exec_mismatch": 0,
+      "neural_acc": 95.7,
+      "exec_acc": 100.0,
+      "exec_exact_acc": 100.0,
+      "exec_parse_rate": 100.0,
+      "delta_pts": 4.3,
+      "hybrid_fallback_acc": 100.0,
+      "share_errors_reasoning": 100.0,
+      "share_errors_grounding": 0.0
+    },
+    "by_bucket": {
+      "id_2nd_3rd_order": {
+        "total": 70,
+        "neural_correct": 70,
+        "exec_parsed": 70,
+        "exec_exact_correct": 70,
+        "exec_correct": 70,
+        "both_right": 70,
+        "reasoning_recovered": 0,
+        "grounding_error": 0,
+        "grounding_parse_fail": 0,
+        "grounding_wrong_world": 0,
+        "neural_only_right": 0,
+        "neural_only_parse_fail": 0,
+        "neural_only_exec_mismatch": 0,
+        "neural_acc": 100.0,
+        "exec_acc": 100.0,
+        "exec_exact_acc": 100.0,
+        "exec_parse_rate": 100.0,
+        "delta_pts": 0.0,
+        "hybrid_fallback_acc": 100.0,
+        "share_errors_reasoning": 0.0,
+        "share_errors_grounding": 0.0
+      },
+      "ood_deep_order": {
+        "total": 70,
+        "neural_correct": 64,
+        "exec_parsed": 70,
+        "exec_exact_correct": 70,
+        "exec_correct": 70,
+        "both_right": 64,
+        "reasoning_recovered": 6,
+        "grounding_error": 0,
+        "grounding_parse_fail": 0,
+        "grounding_wrong_world": 0,
+        "neural_only_right": 0,
+        "neural_only_parse_fail": 0,
+        "neural_only_exec_mismatch": 0,
+        "neural_acc": 91.4,
+        "exec_acc": 100.0,
+        "exec_exact_acc": 100.0,
+        "exec_parse_rate": 100.0,
+        "delta_pts": 8.6,
+        "hybrid_fallback_acc": 100.0,
+        "share_errors_reasoning": 100.0,
+        "share_errors_grounding": 0.0
+      }
+    },
+    "examples": {
+      "reasoning_recovered": [
+        {
+          "id": "ood_deep_order_024",
+          "bucket": "ood_deep_order",
+          "gold": "desk",
+          "exec_pred": "desk",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "keycard",
+            "query_chain": [
+              "Uma",
+              "Victor",
+              "Nora",
+              "Tara"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(keycard, desk) [certain]\n  OBSERVE({Xavier, Tara, Uma, Victor, Nora}, loc(keycard, desk)) [certain]\n  leaves(Tara, parlor) [certain]\n  OVERRIDE loc(keycard, satchel) [certain]\n  OBSERVE({Xavier, Uma, Victor, Nora}, loc(keycard, satchel)) [certain]\n  NOT_OBSERVED({Tara}, loc(keycard, satchel))\n  leaves(Uma, parlor) [certain]\n  OVERRIDE loc(keycard, tray) [certain]\n  OBSERVE({Xavier, Victor, Nora}, loc(keycard, tray)) [certain]\n  NOT_OBSERVED({Tara, Uma}, loc(keycard, tray))\n  leaves(Victor, parlor) [certain]\n  OVERRIDE loc(keycard, shelf) [certain]\n  OBSERVE({Xavier, Nora}, loc(keycard, shelf)) [certain]\n  NOT_OBSERVED({Tara, Uma, Victor}, loc(keycard, shelf))\n  lea"
+        },
+        {
+          "id": "ood_deep_order_048",
+          "bucket": "ood_deep_order",
+          "gold": "shelf",
+          "exec_pred": "shelf",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 17,
+            "query_obj": "earring",
+            "query_chain": [
+              "Ruben",
+              "Uma",
+              "Nora",
+              "Wendy",
+              "Xavier"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(earring, shelf) [certain]\n  OBSERVE({Yara, Xavier, Wendy, Nora, Uma, Ruben}, loc(earring, shelf)) [certain]\n  leaves(Xavier, gallery) [certain]\n  OVERRIDE loc(earring, satchel) [certain]\n  OBSERVE({Yara, Wendy, Nora, Uma, Ruben}, loc(earring, satchel)) [certain]\n  NOT_OBSERVED({Xavier}, loc(earring, satchel))\n  leaves(Wendy, gallery) [certain]\n  OVERRIDE loc(earring, canister) [certain]\n  OBSERVE({Yara, Nora, Uma, Ruben}, loc(earring, canister)) [certain]\n  NOT_OBSERVED({Xavier, Wendy}, loc(earring, canister))\n  leaves(Nora, gallery) [certain]\n  OVERRIDE loc(earring, cubby) [certain]\n  OBSERVE({Yara, Uma, Ruben}, loc(earring, cubby)) [certain]\n  NOT_OBSERVED({Xavie"
+        },
+        {
+          "id": "ood_deep_order_055",
+          "bucket": "ood_deep_order",
+          "gold": "shelf",
+          "exec_pred": "shelf",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 17,
+            "query_obj": "diary",
+            "query_chain": [
+              "Sam",
+              "Victor",
+              "Wendy",
+              "Zane",
+              "Priya"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(diary, shelf) [certain]\n  OBSERVE({Ruben, Priya, Zane, Wendy, Victor, Sam}, loc(diary, shelf)) [certain]\n  leaves(Priya, sunroom) [certain]\n  OVERRIDE loc(diary, briefcase) [certain]\n  OBSERVE({Ruben, Zane, Wendy, Victor, Sam}, loc(diary, briefcase)) [certain]\n  NOT_OBSERVED({Priya}, loc(diary, briefcase))\n  leaves(Zane, sunroom) [certain]\n  OVERRIDE loc(diary, trunk) [certain]\n  OBSERVE({Ruben, Wendy, Victor, Sam}, loc(diary, trunk)) [certain]\n  NOT_OBSERVED({Priya, Zane}, loc(diary, trunk))\n  leaves(Wendy, sunroom) [certain]\n  OVERRIDE loc(diary, desk) [certain]\n  OBSERVE({Ruben, Victor, Sam}, loc(diary, desk)) [certain]\n  NOT_OBSERVED({Priya, Zane, Wendy}, loc(d"
+        }
+      ],
+      "grounding_error": [],
+      "neural_only_right": []
+    }
+  },
+  {
+    "benchmark": "internal",
+    "model": "Qwen3.5-4B v3 SFT",
+    "overall": {
+      "total": 140,
+      "neural_correct": 139,
+      "exec_parsed": 140,
+      "exec_exact_correct": 139,
+      "exec_correct": 139,
+      "both_right": 139,
+      "reasoning_recovered": 0,
+      "grounding_error": 1,
+      "grounding_parse_fail": 0,
+      "grounding_wrong_world": 1,
+      "neural_only_right": 0,
+      "neural_only_parse_fail": 0,
+      "neural_only_exec_mismatch": 0,
+      "neural_acc": 99.3,
+      "exec_acc": 99.3,
+      "exec_exact_acc": 99.3,
+      "exec_parse_rate": 100.0,
+      "delta_pts": 0.0,
+      "hybrid_fallback_acc": 99.3,
+      "share_errors_reasoning": 0.0,
+      "share_errors_grounding": 100.0
+    },
+    "by_bucket": {
+      "id_2nd_3rd_order": {
+        "total": 70,
+        "neural_correct": 70,
+        "exec_parsed": 70,
+        "exec_exact_correct": 70,
+        "exec_correct": 70,
+        "both_right": 70,
+        "reasoning_recovered": 0,
+        "grounding_error": 0,
+        "grounding_parse_fail": 0,
+        "grounding_wrong_world": 0,
+        "neural_only_right": 0,
+        "neural_only_parse_fail": 0,
+        "neural_only_exec_mismatch": 0,
+        "neural_acc": 100.0,
+        "exec_acc": 100.0,
+        "exec_exact_acc": 100.0,
+        "exec_parse_rate": 100.0,
+        "delta_pts": 0.0,
+        "hybrid_fallback_acc": 100.0,
+        "share_errors_reasoning": 0.0,
+        "share_errors_grounding": 0.0
+      },
+      "ood_deep_order": {
+        "total": 70,
+        "neural_correct": 69,
+        "exec_parsed": 70,
+        "exec_exact_correct": 69,
+        "exec_correct": 69,
+        "both_right": 69,
+        "reasoning_recovered": 0,
+        "grounding_error": 1,
+        "grounding_parse_fail": 0,
+        "grounding_wrong_world": 1,
+        "neural_only_right": 0,
+        "neural_only_parse_fail": 0,
+        "neural_only_exec_mismatch": 0,
+        "neural_acc": 98.6,
+        "exec_acc": 98.6,
+        "exec_exact_acc": 98.6,
+        "exec_parse_rate": 100.0,
+        "delta_pts": 0.0,
+        "hybrid_fallback_acc": 98.6,
+        "share_errors_reasoning": 0.0,
+        "share_errors_grounding": 100.0
+      }
+    },
+    "examples": {
+      "reasoning_recovered": [],
+      "grounding_error": [
+        {
+          "id": "ood_deep_order_053",
+          "bucket": "ood_deep_order",
+          "gold": "satchel",
+          "exec_pred": "trunk",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 17,
+            "query_obj": "bracelet",
+            "query_chain": [
+              "Uma",
+              "Wendy",
+              "Wendy",
+              "Wendy"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(bracelet, satchel) [certain]\n  OBSERVE({Tara, Owen, Zane, Victor, Uma, Wendy}, loc(bracelet, satchel)) [certain]\n  leaves(Owen, conservatory) [certain]\n  OVERRIDE loc(bracelet, shelf) [certain]\n  OBSERVE({Tara, Zane, Victor, Uma, Wendy}, loc(bracelet, shelf)) [certain]\n  NOT_OBSERVED({Owen}, loc(bracelet, shelf))\n  leaves(Zane, conservatory) [certain]\n  OVERRIDE loc(bracelet, cubby) [certain]\n  OBSERVE({Tara, Victor, Uma, Wendy}, loc(bracelet, cubby)) [certain]\n  NOT_OBSERVED({Owen, Zane}, loc(bracelet, cubby))\n  leaves(Victor, conservatory) [certain]\n  OVERRIDE loc(bracelet, trunk) [certain]\n  OBSERVE({Tara, Uma, Wendy}, loc(bracelet, trunk)) [certain]\n  NOT_OBSER"
+        }
+      ],
+      "neural_only_right": []
+    }
+  },
+  {
+    "benchmark": "external",
+    "model": "Gemma4 Base v3 QLoRA",
+    "overall": {
+      "total": 180,
+      "neural_correct": 47,
+      "exec_parsed": 100,
+      "exec_exact_correct": 12,
+      "exec_correct": 24,
+      "both_right": 19,
+      "reasoning_recovered": 5,
+      "grounding_error": 128,
+      "grounding_parse_fail": 68,
+      "grounding_wrong_world": 60,
+      "neural_only_right": 28,
+      "neural_only_parse_fail": 12,
+      "neural_only_exec_mismatch": 16,
+      "neural_acc": 26.1,
+      "exec_acc": 13.3,
+      "exec_exact_acc": 6.7,
+      "exec_parse_rate": 55.6,
+      "delta_pts": -12.8,
+      "hybrid_fallback_acc": 20.0,
+      "share_errors_reasoning": 3.8,
+      "share_errors_grounding": 96.2
+    },
+    "by_bucket": {
+      "exploretom_naturalistic": {
+        "total": 60,
+        "neural_correct": 8,
+        "exec_parsed": 30,
+        "exec_exact_correct": 3,
+        "exec_correct": 4,
+        "both_right": 4,
+        "reasoning_recovered": 0,
+        "grounding_error": 52,
+        "grounding_parse_fail": 29,
+        "grounding_wrong_world": 23,
+        "neural_only_right": 4,
+        "neural_only_parse_fail": 1,
+        "neural_only_exec_mismatch": 3,
+        "neural_acc": 13.3,
+        "exec_acc": 6.7,
+        "exec_exact_acc": 5.0,
+        "exec_parse_rate": 50.0,
+        "delta_pts": -6.7,
+        "hybrid_fallback_acc": 8.3,
+        "share_errors_reasoning": 0.0,
+        "share_errors_grounding": 100.0
+      },
+      "exploretom_structured": {
+        "total": 60,
+        "neural_correct": 15,
+        "exec_parsed": 29,
+        "exec_exact_correct": 0,
+        "exec_correct": 11,
+        "both_right": 8,
+        "reasoning_recovered": 3,
+        "grounding_error": 42,
+        "grounding_parse_fail": 26,
+        "grounding_wrong_world": 16,
+        "neural_only_right": 7,
+        "neural_only_parse_fail": 5,
+        "neural_only_exec_mismatch": 2,
+        "neural_acc": 25.0,
+        "exec_acc": 18.3,
+        "exec_exact_acc": 0.0,
+        "exec_parse_rate": 48.3,
+        "delta_pts": -6.7,
+        "hybrid_fallback_acc": 26.7,
+        "share_errors_reasoning": 6.7,
+        "share_errors_grounding": 93.3
+      },
+      "hitom_all": {
+        "total": 60,
+        "neural_correct": 24,
+        "exec_parsed": 41,
+        "exec_exact_correct": 9,
+        "exec_correct": 9,
+        "both_right": 7,
+        "reasoning_recovered": 2,
+        "grounding_error": 34,
+        "grounding_parse_fail": 13,
+        "grounding_wrong_world": 21,
+        "neural_only_right": 17,
+        "neural_only_parse_fail": 6,
+        "neural_only_exec_mismatch": 11,
+        "neural_acc": 40.0,
+        "exec_acc": 15.0,
+        "exec_exact_acc": 15.0,
+        "exec_parse_rate": 68.3,
+        "delta_pts": -25.0,
+        "hybrid_fallback_acc": 25.0,
+        "share_errors_reasoning": 5.6,
+        "share_errors_grounding": 94.4
+      }
+    },
+    "examples": {
+      "reasoning_recovered": [
+        {
+          "id": "hitom_ord2_07",
+          "bucket": "hitom_order_2",
+          "gold": "blue_drawer",
+          "exec_pred": "blue_drawer",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "potato",
+            "query_chain": [
+              "Chloe",
+              "Isabella"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(potato, blue_drawer) [certain]\n  OBSERVE({Evelyn, Chloe, Mila, Isabella, Jacob}, loc(potato, blue_drawer)) [certain]\n  OVERRIDE loc(potato, red_basket) [certain]\n  OBSERVE({Evelyn, Chloe, Mila, Isabella, Jacob}, loc(potato, red_basket)) [certain]\n  OVERRIDE loc(potato, green_bottle) [certain]\n  OBSERVE({Evelyn, Chloe, Mila, Isabella, Jacob}, loc(potato, green_bottle)) [certain]\n  OVERRIDE loc(potato, blue_drawer) [certain]\n  OBSERVE({Evelyn, Chloe, Mila, Isabella, Jacob}, loc(potato, blue_drawer)) [certain]\n  EXIT(Jacob, crawlspace) [certain]\n  OVERRIDE loc(potato, red_basket) [certain]\n  OBSERVE({Evelyn, Chloe, Mila, Isabella}, loc(potato, red_basket)) [certain]\n "
+        },
+        {
+          "id": "hitom_ord4_03",
+          "bucket": "hitom_order_4",
+          "gold": "green_basket",
+          "exec_pred": "green_basket",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 16,
+            "query_obj": "melon",
+            "query_chain": [
+              "Noah",
+              "Benjamin",
+              "Avery",
+              "Owen"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(melon, red_pantry) [certain]\n  OVERRIDE loc(melon, green_basket) [certain]\n  OBSERVE({Owen, Avery, Benjamin, Mila, Noah}, loc(melon, green_basket)) [certain]\n  leaves(Owen, bedroom) [certain]\n  OBSERVE({Avery, Benjamin, Mila, Noah}, loc(melon, green_basket)) [certain]\n  NOT_OBSERVED({Owen}, loc(melon, green_basket))\n  OVERRIDE loc(melon, green_box) [certain]\n  OBSERVE({Avery, Benjamin, Mila, Noah}, loc(melon, green_box)) [certain]\n  NOT_OBSERVED({Owen}, loc(melon, green_box))\n  leaves(Benjamin, bedroom) [certain]\n  OVERRIDE loc(melon, red_pantry) [certain]\n  OBSERVE({Avery, Mila, Noah}, loc(melon, red_pantry)) [certain]\n  NOT_OBSERVED({Owen, Benjamin}, loc(melon, r"
+        },
+        {
+          "id": "exploretom_struct_06",
+          "bucket": "exploretom_structured",
+          "gold": "canvas duffel bag",
+          "exec_pred": "canvas_duffel_bag",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 7,
+            "query_obj": "tactical_flashlight",
+            "query_chain": [
+              "Charlotte"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(tactical_flashlight, metal_toolbox) [certain]\n  OBSERVE({Charlotte}, loc(tactical_flashlight, metal_toolbox)) [certain]\n  OVERRIDE loc(tactical_flashlight, canvas_duffel_bag) [certain]\n  OBSERVE({Charlotte}, loc(tactical_flashlight, canvas_duffel_bag)) [certain]\n  HEAR(Austin, loc(tactical_flashlight, canvas_duffel_bag)) [certain]\n  leaves(Charlotte, operations_room) [certain]\n  OVERRIDE loc(tactical_flashlight, ?) [certain]\n  OBSERVE({Austin}, loc(tactical_flashlight, canvas_duffel_bag)) [certain]\n  NOT_OBSERVED({Charlotte}, loc(tactical_flashlight, ?))\n\nENV BEL[Charlotte]:\n  Charlotte thinks the tactical flashlight is in the canvas_duffel_bag -> loc(tactical_flas"
+        }
+      ],
+      "grounding_error": [
+        {
+          "id": "hitom_ord1_02",
+          "bucket": "hitom_order_1",
+          "gold": "blue_container",
+          "exec_pred": "?",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 9,
+            "query_obj": "tomato",
+            "query_chain": [
+              "Jacob"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(tomato, green_bottle) [certain]\n  OVERRIDE loc(tomato, green_box) [certain]\n  OBSERVE({Isabella, Carter, Elizabeth, Hannah, Jacob}, loc(tomato, green_box)) [certain]\n  leaves(Isabella, bedroom) [certain]\n  OVERRIDE loc(tomato, blue_container) [certain]\n  OBSERVE({Carter, Elizabeth, Hannah, Jacob}, loc(tomato, blue_container)) [certain]\n  NOT_OBSERVED({Isabella}, loc(tomato, blue_container))\n  leaves(Carter, bedroom) [certain]\n  OVERRIDE loc(tomato, ?) [certain]\n  OBSERVE({Elizabeth, Hannah, Jacob}, loc(tomato, ?)) [certain]\n  NOT_OBSERVED({Isabella, Carter}, loc(tomato, ?))\n\nENV BEL[Jacob]:\n  Jacob thinks the tomato is in loc(tomato, ?) [certain]\n\nQUERY: loc(tomato"
+        },
+        {
+          "id": "hitom_ord1_03",
+          "bucket": "hitom_order_1",
+          "gold": "red_pantry",
+          "exec_pred": "?",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 9,
+            "query_obj": "orange",
+            "query_chain": [
+              "Hannah"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(orange, red_pantry) [certain]\n  OBSERVE({Hannah, Jack, Alexander, Chloe, Aiden}, loc(orange, red_pantry)) [certain]\n  OVERRIDE loc(orange, blue_treasure_chest) [certain]\n  OBSERVE({Hannah, Jack, Alexander, Chloe, Aiden}, loc(orange, blue_treasure_chest)) [certain]\n  OVERRIDE loc(orange, red_container) [certain]\n  OBSERVE({Hannah, Jack, Alexander, Chloe, Aiden}, loc(orange, red_container)) [certain]\n  OVERRIDE loc(orange, green_pantry) [certain]\n  OBSERVE({Hannah, Jack, Alexander, Chloe, Aiden}, loc(orange, green_pantry)) [certain]\n  OVERRIDE loc(orange, ?) [certain]\n\nENV BEL[Hannah]:\n  Hannah thinks the orange is in the green_pantry -> loc(orange, green_pantry) [ce"
+        },
+        {
+          "id": "hitom_ord1_08",
+          "bucket": "hitom_order_1",
+          "gold": "green_bucket",
+          "exec_pred": "red_basket",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 4,
+            "query_obj": "corn",
+            "query_chain": [
+              "Abigail"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(corn, red_basket) [certain]\n  OVERRIDE loc(corn, green_bathtub) [certain]\n  OVERRIDE loc(corn, red_basket) [certain]\n  OBSERVE({Hannah, William, Abigail, Nathan, Avery}, loc(corn, red_basket)) [certain]\n  NOT_OBSERVED({Hannah, William, Abigail, Nathan, Avery}, loc(corn, green_bathtub))\n\nENV BEL[Abigail]:\n  Abigail thinks the corn is in the red_basket -> loc(corn, red_basket) [certain]\n\nQUERY: loc(corn, ?) IN ENV BEL[Abigail]\n  DERIVE: red_basket [certain]\n</thought>\n\nAbigail thinks the corn is in the red_basket."
+        }
+      ],
+      "neural_only_right": [
+        {
+          "id": "hitom_ord1_01",
+          "bucket": "hitom_order_1",
+          "gold": "blue_bathtub",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 7,
+            "query_obj": "cabbage",
+            "query_chain": [
+              "Isla"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(cabbage, blue_bathtub) [certain]\n  likes(Elizabeth, green_drawer) [certain]\n  OVERRIDE loc(cabbage, blue_treasure_chest) [certain]\n  OVERRIDE likes(Elizabeth, green_treasure_chest) [certain]\n  OVERRIDE loc(cabbage, blue_bottle) [certain]\n  OVERRIDE likes(Elizabeth, green_bottle) [certain]\n  OVERRIDE loc(cabbage, blue_bottle) [certain]\n  OVERRIDE likes(Elizabeth, blue_bottle) [certain]\n  OVERRIDE loc(cabbage, blue_bathtub) [certain]\n  OVERRIDE likes(Elizabeth, blue_bathtub) [certain]\n  OVERRIDE loc(cabbage, blue_bathtub) [certain]\n  OVERRIDE likes(Elizabeth, blue_bathtub) [certain]\n  OUT -> ENV WORLD:\n    leaves(Elizabeth, playroom) [certain]\n    IMPLIES: Elizabeth "
+        },
+        {
+          "id": "hitom_ord1_06",
+          "bucket": "hitom_order_1",
+          "gold": "red_container",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": false,
+            "reason": "missing_world_or_query",
+            "n_world_lines": 22
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(lemon, red_box) [certain]\n  OVERRIDE loc(lemon, red_container) [certain]\n  OBSERVE({Evelyn}, moves(lemon, red_container)) [certain]\n  EXITS(Evelyn, hall) [certain]\n  OVERRIDE loc(lemon, green_box) [certain]\n  OBSERVE({Isla}, moves(lemon, green_box)) [certain]\n  NOT_OBSERVED({Evelyn}, loc(lemon, green_box))\n  EXITS(Isla, hall) [certain]\n  OVERRIDE loc(lemon, green_treasure_chest) [certain]\n  OBSERVE({Alexander}, moves(lemon, green_treasure_chest)) [certain]\n  NOT_OBSERVED({Evelyn, Isla}, loc(lemon, green_treasure_chest))\n  EXITS(Alexander, hall) [certain]\n  OVERRIDE loc(lemon, blue_box) [certain]\n  OBSERVE({Emma}, moves(lemon, blue_box)) [certain]\n  NOT_OBSERVED({Ev"
+        },
+        {
+          "id": "hitom_ord1_13",
+          "bucket": "hitom_order_1",
+          "gold": "green_bottle",
+          "exec_pred": "?",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 8,
+            "query_obj": "watermelon",
+            "query_chain": [
+              "Ava"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(watermelon, blue_cupboard) [certain]\n  OVERRIDE loc(watermelon, red_box) [certain]\n  OVERRIDE loc(watermelon, green_bottle) [certain]\n  OVERRIDE loc(watermelon, blue_bathtub) [certain]\n  OVERRIDE loc(watermelon, ?) [certain]\n  OBSERVE({Mila, Ava, Emily, Evelyn, Jacob}, loc(watermelon, ?)) [certain]\n  EXIT(Mila, front_yard) [certain]\n  EXIT(Ava, front_yard) [certain]\n  EXIT(Emily, front_yard) [certain]\n  OVERRIDE loc(watermelon, ?) [certain]\n  OBSERVE({Jacob, Evelyn}, loc(watermelon, ?)) [certain]\n  NOT_OBSERVED({Mila, Ava, Emily}, loc(watermelon, ?))\n\nENV BEL[Ava]:\n  Ava thinks the watermelon is in the green_bottle -> loc(watermelon, green_bottle) [certain]\n\nQUERY:"
+        }
+      ]
+    }
+  },
+  {
+    "benchmark": "external",
+    "model": "Gemma4 -it v3 SFT",
+    "overall": {
+      "total": 180,
+      "neural_correct": 77,
+      "exec_parsed": 96,
+      "exec_exact_correct": 11,
+      "exec_correct": 42,
+      "both_right": 39,
+      "reasoning_recovered": 3,
+      "grounding_error": 100,
+      "grounding_parse_fail": 59,
+      "grounding_wrong_world": 41,
+      "neural_only_right": 38,
+      "neural_only_parse_fail": 25,
+      "neural_only_exec_mismatch": 13,
+      "neural_acc": 42.8,
+      "exec_acc": 23.3,
+      "exec_exact_acc": 6.1,
+      "exec_parse_rate": 53.3,
+      "delta_pts": -19.4,
+      "hybrid_fallback_acc": 37.2,
+      "share_errors_reasoning": 2.9,
+      "share_errors_grounding": 97.1
+    },
+    "by_bucket": {
+      "exploretom_naturalistic": {
+        "total": 60,
+        "neural_correct": 17,
+        "exec_parsed": 38,
+        "exec_exact_correct": 2,
+        "exec_correct": 14,
+        "both_right": 13,
+        "reasoning_recovered": 1,
+        "grounding_error": 42,
+        "grounding_parse_fail": 22,
+        "grounding_wrong_world": 20,
+        "neural_only_right": 4,
+        "neural_only_parse_fail": 0,
+        "neural_only_exec_mismatch": 4,
+        "neural_acc": 28.3,
+        "exec_acc": 23.3,
+        "exec_exact_acc": 3.3,
+        "exec_parse_rate": 63.3,
+        "delta_pts": -5.0,
+        "hybrid_fallback_acc": 23.3,
+        "share_errors_reasoning": 2.3,
+        "share_errors_grounding": 97.7
+      },
+      "exploretom_structured": {
+        "total": 60,
+        "neural_correct": 28,
+        "exec_parsed": 31,
+        "exec_exact_correct": 0,
+        "exec_correct": 19,
+        "both_right": 17,
+        "reasoning_recovered": 2,
+        "grounding_error": 30,
+        "grounding_parse_fail": 20,
+        "grounding_wrong_world": 10,
+        "neural_only_right": 11,
+        "neural_only_parse_fail": 9,
+        "neural_only_exec_mismatch": 2,
+        "neural_acc": 46.7,
+        "exec_acc": 31.7,
+        "exec_exact_acc": 0.0,
+        "exec_parse_rate": 51.7,
+        "delta_pts": -15.0,
+        "hybrid_fallback_acc": 46.7,
+        "share_errors_reasoning": 6.2,
+        "share_errors_grounding": 93.8
+      },
+      "hitom_all": {
+        "total": 60,
+        "neural_correct": 32,
+        "exec_parsed": 27,
+        "exec_exact_correct": 9,
+        "exec_correct": 9,
+        "both_right": 9,
+        "reasoning_recovered": 0,
+        "grounding_error": 28,
+        "grounding_parse_fail": 17,
+        "grounding_wrong_world": 11,
+        "neural_only_right": 23,
+        "neural_only_parse_fail": 16,
+        "neural_only_exec_mismatch": 7,
+        "neural_acc": 53.3,
+        "exec_acc": 15.0,
+        "exec_exact_acc": 15.0,
+        "exec_parse_rate": 45.0,
+        "delta_pts": -38.3,
+        "hybrid_fallback_acc": 41.7,
+        "share_errors_reasoning": 0.0,
+        "share_errors_grounding": 100.0
+      }
+    },
+    "examples": {
+      "reasoning_recovered": [
+        {
+          "id": "exploretom_struct_07",
+          "bucket": "exploretom_structured",
+          "gold": "leather briefcase",
+          "exec_pred": "leather_briefcase",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 10,
+            "query_obj": "silver_letter_opener",
+            "query_chain": []
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(silver_letter_opener, wooden_desk_drawer) [certain]\n  OBSERVE({Kaylee, Liam}, loc(silver_letter_opener, wooden_desk_drawer)) [certain]\n  leaves(Kaylee, hotel_lobby) [certain]\n  OBSERVE({Liam}, loc(silver_letter_opener, wooden_desk_drawer)) [certain]\n  NOT_OBSERVED({Kaylee}, loc(silver_letter_opener, wooden_desk_drawer))\n  enters(Liam, hotel_lobby) [certain]\n  loc(silver_letter_opener, wooden_desk_drawer) [certain]\n  OBSERVE({Liam}, loc(silver_letter_opener, wooden_desk_drawer)) [certain]\n  NOT_OBSERVED({Kaylee}, loc(silver_letter_opener, wooden_desk_drawer))\n  enters(Kaylee, hotel_lobby) [certain]\n  OVERRIDE loc(silver_letter_opener, leather_briefcase) [certain]\n  "
+        },
+        {
+          "id": "exploretom_prose_30",
+          "bucket": "exploretom_naturalistic",
+          "gold": "plastic storage bin",
+          "exec_pred": "storage_bin",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 6,
+            "query_obj": "calculator",
+            "query_chain": []
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(calculator, desk_drawer) [certain]\n  light(library_study_room, afternoon_sunlight) [certain]\n  OBSERVE({William, Ashley}, library_study_room) [certain]\n  sends_private_message(William, Ashley, message) [certain]\n  OBSERVE({William, Ashley}, library_study_room) [certain]\n  OVERRIDE loc(calculator, storage_bin) [certain]\n  OBSERVE({William, Ashley}, library_study_room) [certain]\n  NOT_OBSERVED({William, Ashley}, hallway)\n  leaves(William, library_study_room) [certain]\n  enters(William, student_lounge) [certain]\n  OBSERVE({William, Ashley}, student_lounge) [certain]\n  NOT_OBSERVED({William, Ashley}, campus_grounds)\n  receives_private_message(Ashley, William, message) "
+        },
+        {
+          "id": "exploretom_struct_56",
+          "bucket": "exploretom_structured",
+          "gold": "plastic storage bin",
+          "exec_pred": "plastic_storage_bin",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 12,
+            "query_obj": "typewriter",
+            "query_chain": [
+              "Brody"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(typewriter, cardboard_box) [certain]\n  OBSERVE({Brody, Lucas}, loc(typewriter, cardboard_box)) [certain]\n  loc(cardboard_box, back_room) [certain]\n  OBSERVE({Brody, Lucas}, loc(cardboard_box, back_room)) [certain]\n  NOT_OBSERVED({Evelyn}, loc(typewriter, cardboard_box))\n  OBSERVE({Brody, Lucas}, loc(typewriter, cardboard_box)) [certain]\n  loc(Evelyn, back_room) [certain]\n  OBSERVE({Brody, Lucas}, loc(Evelyn, back_room)) [certain]\n  loc(Lucas, back_room) [certain]\n  OBSERVE({Brody, Lucas}, loc(Lucas, back_room)) [certain]\n  Evelyn_moves(typewriter, plastic_storage_bin) [certain]\n  OBSERVE({Brody, Lucas}, loc(typewriter, plastic_storage_bin)) [certain]\n  loc(plastic_"
+        }
+      ],
+      "grounding_error": [
+        {
+          "id": "hitom_ord1_00",
+          "bucket": "hitom_order_1",
+          "gold": "blue_cupboard",
+          "exec_pred": "red_container",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 13,
+            "query_obj": "sweet_potato",
+            "query_chain": [
+              "Evelyn"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(sweet_potato, red_container) [certain]\n  OBSERVE({Logan, Ava, Evelyn, Charlotte, William}, loc(sweet_potato, red_container)) [certain]\n  OBSERVE(Ava, mouse) [certain]\n  NOT_MOVED({Logan, Ava, Evelyn, Charlotte, William}, loc(sweet_potato, red_container)) [certain]\n  leaves(Logan, kitchen) [certain]\n  OVERRIDE loc(sweet_potato, blue_cupboard) [certain]\n  OBSERVE({Logan, Ava, Evelyn, Charlotte, William}, loc(sweet_potato, blue_cupboard)) [certain]\n  leaves(Ava, kitchen) [certain]\n  NOT_MOVED({Logan, Ava, Evelyn, Charlotte, William}, loc(sweet_potato, blue_cupboard)) [certain]\n  leaves(Evelyn, kitchen) [certain]\n  OVERRIDE loc(sweet_potato, green_drawer) [certain]\n  O"
+        },
+        {
+          "id": "hitom_ord1_01",
+          "bucket": "hitom_order_1",
+          "gold": "blue_bathtub",
+          "exec_pred": "blue_bottle",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 15,
+            "query_obj": "cabbage",
+            "query_chain": [
+              "Isla"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(cabbage, blue_bathtub) [certain]\n  likes(Abigail, green_drawer) [certain]\n  OBSERVE({Isla, Elizabeth, William, Aiden, Abigail}, loc(cabbage, blue_bathtub)) [certain]\n  time(t1, 1_minute)\n  leaves(Isla, playroom) [certain]\n  OBSERVE({Elizabeth, William, Aiden, Abigail}, loc(cabbage, blue_bathtub)) [certain]\n  NOT_OBSERVED({Isla}, loc(cabbage, blue_bathtub))\n  time(t2, 1_minute)\n  leaves(Elizabeth, playroom) [certain]\n  OBSERVE({William, Aiden, Abigail}, loc(cabbage, blue_bathtub)) [certain]\n  NOT_OBSERVED({Isla, Elizabeth}, loc(cabbage, blue_bathtub))\n  William(cabbage, blue_treasure_chest) [certain]\n  OBSERVE({Elizabeth, Aiden, Abigail}, loc(cabbage, blue_treasure_"
+        },
+        {
+          "id": "hitom_ord1_03",
+          "bucket": "hitom_order_1",
+          "gold": "red_pantry",
+          "exec_pred": "blue_treasure_chest",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 27,
+            "query_obj": "orange",
+            "query_chain": [
+              "Hannah"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(orange, red_pantry) [certain]\n  OBSERVE({Hannah, Jack, Alexander, Chloe, Aiden}, loc(orange, red_pantry)) [certain]\n  OBSERVE({Hannah, Jack, Alexander, Chloe, Aiden}, NOT_MOVING(orange, red_pantry)) [certain]\n  leaves(Hannah, master_bedroom) [certain]\n  OBSERVE({Jack, Alexander, Chloe, Aiden}, loc(orange, red_pantry)) [certain]\n  NOT_OBSERVED({Hannah}, orange, red_pantry)\n  Jack_moves(orange, blue_treasure_chest) [certain]\n  leaves(Jack, master_bedroom) [certain]\n  OBSERVE({Alexander, Chloe, Aiden}, loc(orange, blue_treasure_chest)) [certain]\n  NOT_OBSERVED({Hannah}, orange, blue_treasure_chest)\n  leaves(Alexander, master_bedroom) [certain]\n  OBSERVE({Chloe, Aiden}"
+        }
+      ],
+      "neural_only_right": [
+        {
+          "id": "hitom_ord1_02",
+          "bucket": "hitom_order_1",
+          "gold": "blue_container",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 13,
+            "query_obj": "tomato",
+            "query_chain": [
+              "Jacob"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(tomato, green_bottle) [certain]\n  OVERRIDE loc(tomato, green_box) [certain]\n  leaves(Isabella, bedroom) [certain]\n  NOT_MOVED(Carter, tomato) [certain]\n  stays_in(Carter, bedroom, 1 minute) [certain]\n  leaves(Carter, bedroom) [certain]\n  OVERRIDE loc(tomato, blue_container) [certain]\n  leaves(Elizabeth, bedroom) [certain]\n  NOT_MOVED(Hannah, tomato) [certain]\n  stays_in(Hannah, bedroom, 1 minute) [certain]\n  lost(Jacob, watch) [certain]\n  leaves(Hannah, bedroom) [certain]\n  NOT_MOVED(Jacob, tomato) [certain]\n  stays_in(Jacob, bedroom, 1 minute) [certain]\n  leaves(Jacob, bedroom) [certain]\n  enters(Isabella, waiting_room) [certain]\n  enters(Carter, waiting_room) [ce"
+        },
+        {
+          "id": "hitom_ord1_04",
+          "bucket": "hitom_order_1",
+          "gold": "red_pantry",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 23,
+            "query_obj": "cucumber",
+            "query_chain": [
+              "Avery"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(cucumber, blue_drawer) [certain]\n  OVERRIDE loc(cucumber, blue_container) [certain]\n  leaves(Abigail, basement) [certain]\n  stays(Jackson, basement, 1 minute) [certain]\n  leaves(Jackson, basement) [certain]\n  lost(Abigail, phone) [certain]\n  OVERRIDE loc(cucumber, blue_bathtub) [certain]\n  leaves(Hannah, basement) [certain]\n  dislikes(Avery, plum) [certain]\n  OVERRIDE loc(cucumber, red_pantry) [certain]\n  leaves(Owen, basement) [certain]\n  stays(Avery, basement, 1 minute) [certain]\n  leaves(Avery, basement) [certain]\n  enters(Abigail, Jackson, Hannah, Owen, Avery, waiting_room) [certain]\n  enters(Jackson, Abigail, Hannah, basement) [certain]\n  loc(carrot, blue_bath"
+        },
+        {
+          "id": "hitom_ord1_07",
+          "bucket": "hitom_order_1",
+          "gold": "blue_container",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 23,
+            "query_obj": "lettuce",
+            "query_chain": [
+              "Isabella"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(lettuce, blue_container) [certain]\n  OVERRIDE loc(lettuce, green_cupboard) [certain]\n  leaves(Nathan, back_yard) [certain]\n  OVERRIDE loc(lettuce, blue_treasure_chest) [certain]\n  leaves(Logan, back_yard) [certain]\n  Jackson stays(back_yard) [certain]\n  leaves(Jackson, back_yard) [certain]\n  OVERRIDE loc(lettuce, red_basket) [certain]\n  leaves(Abigail, back_yard) [certain]\n  OVERRIDE loc(lettuce, blue_container) [certain]\n  leaves(Isabella, back_yard) [certain]\n  enters(Nathan, Logan, Jackson, Abigail, Isabella, waiting_room) [certain]\n  enters(Jackson, Nathan, Logan, playroom) [certain]\n  loc(melon, green_box) [certain]\n  Jackson stays(playroom) [certain]\n  leaves"
+        }
+      ]
+    }
+  },
+  {
+    "benchmark": "external",
+    "model": "Gemma4 -it v4 SFT",
+    "overall": {
+      "total": 180,
+      "neural_correct": 65,
+      "exec_parsed": 126,
+      "exec_exact_correct": 60,
+      "exec_correct": 61,
+      "both_right": 51,
+      "reasoning_recovered": 10,
+      "grounding_error": 105,
+      "grounding_parse_fail": 46,
+      "grounding_wrong_world": 59,
+      "neural_only_right": 14,
+      "neural_only_parse_fail": 8,
+      "neural_only_exec_mismatch": 6,
+      "neural_acc": 36.1,
+      "exec_acc": 33.9,
+      "exec_exact_acc": 33.3,
+      "exec_parse_rate": 70.0,
+      "delta_pts": -2.2,
+      "hybrid_fallback_acc": 38.3,
+      "share_errors_reasoning": 8.7,
+      "share_errors_grounding": 91.3
+    },
+    "by_bucket": {
+      "exploretom_naturalistic": {
+        "total": 60,
+        "neural_correct": 19,
+        "exec_parsed": 37,
+        "exec_exact_correct": 16,
+        "exec_correct": 17,
+        "both_right": 16,
+        "reasoning_recovered": 1,
+        "grounding_error": 40,
+        "grounding_parse_fail": 20,
+        "grounding_wrong_world": 20,
+        "neural_only_right": 3,
+        "neural_only_parse_fail": 3,
+        "neural_only_exec_mismatch": 0,
+        "neural_acc": 31.7,
+        "exec_acc": 28.3,
+        "exec_exact_acc": 26.7,
+        "exec_parse_rate": 61.7,
+        "delta_pts": -3.3,
+        "hybrid_fallback_acc": 33.3,
+        "share_errors_reasoning": 2.4,
+        "share_errors_grounding": 97.6
+      },
+      "exploretom_structured": {
+        "total": 60,
+        "neural_correct": 26,
+        "exec_parsed": 35,
+        "exec_exact_correct": 22,
+        "exec_correct": 22,
+        "both_right": 19,
+        "reasoning_recovered": 3,
+        "grounding_error": 31,
+        "grounding_parse_fail": 20,
+        "grounding_wrong_world": 11,
+        "neural_only_right": 7,
+        "neural_only_parse_fail": 5,
+        "neural_only_exec_mismatch": 2,
+        "neural_acc": 43.3,
+        "exec_acc": 36.7,
+        "exec_exact_acc": 36.7,
+        "exec_parse_rate": 58.3,
+        "delta_pts": -6.7,
+        "hybrid_fallback_acc": 45.0,
+        "share_errors_reasoning": 8.8,
+        "share_errors_grounding": 91.2
+      },
+      "hitom_all": {
+        "total": 60,
+        "neural_correct": 20,
+        "exec_parsed": 54,
+        "exec_exact_correct": 22,
+        "exec_correct": 22,
+        "both_right": 16,
+        "reasoning_recovered": 6,
+        "grounding_error": 34,
+        "grounding_parse_fail": 6,
+        "grounding_wrong_world": 28,
+        "neural_only_right": 4,
+        "neural_only_parse_fail": 0,
+        "neural_only_exec_mismatch": 4,
+        "neural_acc": 33.3,
+        "exec_acc": 36.7,
+        "exec_exact_acc": 36.7,
+        "exec_parse_rate": 90.0,
+        "delta_pts": 3.3,
+        "hybrid_fallback_acc": 36.7,
+        "share_errors_reasoning": 15.0,
+        "share_errors_grounding": 85.0
+      }
+    },
+    "examples": {
+      "reasoning_recovered": [
+        {
+          "id": "hitom_ord1_10",
+          "bucket": "hitom_order_1",
+          "gold": "blue_cupboard",
+          "exec_pred": "blue_cupboard",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "peas",
+            "query_chain": []
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(peas, green_treasure_chest) [certain]\n  OBSERVE({Mila, Carter, Isla, Amelia, Emma}, loc(peas, green_treasure_chest)) [certain]\n  OVERRIDE loc(peas, blue_bucket) [certain]\n  OBSERVE({Mila, Carter, Isla, Amelia, Emma}, loc(peas, blue_bucket)) [certain]\n  leaves(Mila, staircase) [certain]\n  leaves(Carter, staircase) [certain]\n  OBSERVE({Isla, Amelia, Emma}, loc(peas, blue_bucket)) [certain]\n  OVERRIDE loc(peas, green_bucket) [certain]\n  OBSERVE({Isla, Amelia, Emma}, loc(peas, green_bucket)) [certain]\n  leaves(Isla, staircase) [certain]\n  OBSERVE({Amelia, Emma}, loc(peas, green_bucket)) [certain]\n  OVERRIDE loc(peas, blue_cupboard) [certain]\n  OBSERVE({Amelia, Emma}, l"
+        },
+        {
+          "id": "hitom_ord3_06",
+          "bucket": "hitom_order_3",
+          "gold": "green_pantry",
+          "exec_pred": "green_pantry",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "lime",
+            "query_chain": [
+              "Owen",
+              "Alexander",
+              "Elizabeth"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(lime, blue_crate) [certain]\n  OBSERVE({Elizabeth, Alexander, Nathan, Owen, Jackson}, loc(lime, blue_crate)) [certain]\n  OVERRIDE loc(lime, green_pantry) [certain]\n  OBSERVE({Elizabeth, Alexander, Nathan, Owen, Jackson}, loc(lime, green_pantry)) [certain]\n  leaves(Elizabeth, cellar) [certain]\n  OVERRIDE loc(lime, green_basket) [certain]\n  OBSERVE({Nathan, Owen, Jackson}, loc(lime, green_basket)) [certain]\n  NOT_OBSERVED({Elizabeth, Alexander}, loc(lime, green_basket))\n  leaves(Nathan, cellar) [certain]\n  OVERRIDE loc(lime, red_box) [certain]\n  OBSERVE({Owen, Jackson}, loc(lime, red_box)) [certain]\n  NOT_OBSERVED({Elizabeth, Alexander, Nathan}, loc(lime, red_box))\n  "
+        },
+        {
+          "id": "hitom_ord3_11",
+          "bucket": "hitom_order_3",
+          "gold": "red_container",
+          "exec_pred": "red_container",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 27,
+            "query_obj": "lemon",
+            "query_chain": [
+              "Evelyn",
+              "Sophia",
+              "Isla"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(lemon, red_box) [certain]\n  OBSERVE({Evelyn, Isla, Alexander, Emma, Sophia}, loc(lemon, red_box)) [certain]\n  OVERRIDE loc(lemon, red_container) [certain]\n  OBSERVE({Evelyn, Isla, Alexander, Emma, Sophia}, loc(lemon, red_container)) [certain]\n  leaves(Evelyn, hall) [certain]\n  OBSERVE({Isla, Alexander, Emma, Sophia}, loc(lemon, red_container)) [certain]\n  NOT_OBSERVED({Evelyn}, loc(lemon, red_container))\n  leaves(Isla, hall) [certain]\n  OBSERVE({Alexander, Emma, Sophia}, loc(lemon, red_container)) [certain]\n  NOT_OBSERVED({Evelyn, Isla}, loc(lemon, red_container))\n  OVERRIDE loc(lemon, green_treasure_chest) [certain]\n  OBSERVE({Alexander, Emma, Sophia}, loc(lemon, "
+        }
+      ],
+      "grounding_error": [
+        {
+          "id": "hitom_ord1_01",
+          "bucket": "hitom_order_1",
+          "gold": "blue_bathtub",
+          "exec_pred": "blue_bottle",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "cabbage",
+            "query_chain": [
+              "Isla"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(cabbage, blue_bathtub) [certain]\n  OBSERVE({Isla, Elizabeth, William, Aiden, Abigail}, loc(cabbage, blue_bathtub)) [certain]\n  OVERRIDE loc(cabbage, blue_treasure_chest) [certain]\n  OBSERVE({Isla, Elizabeth, William, Aiden, Abigail}, loc(cabbage, blue_treasure_chest)) [certain]\n  leaves(Isla, playroom) [certain]\n  leaves(Elizabeth, playroom) [certain]\n  OVERRIDE loc(cabbage, blue_bottle) [certain]\n  OBSERVE({Isla, Elizabeth, William, Aiden, Abigail}, loc(cabbage, blue_bottle)) [certain]\n  leaves(Aiden, playroom) [certain]\n  NOT_OBSERVED({Abigail}, loc(cabbage, blue_bottle))\n  OVERRIDE loc(cabbage, blue_bathtub) [certain]\n  OBSERVE({Isla, Elizabeth, William, Aiden, "
+        },
+        {
+          "id": "hitom_ord1_03",
+          "bucket": "hitom_order_1",
+          "gold": "red_pantry",
+          "exec_pred": "red_container",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 20,
+            "query_obj": "orange",
+            "query_chain": [
+              "Hannah"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(orange, red_pantry) [certain]\n  OBSERVE({Hannah, Jack, Alexander, Chloe, Aiden}, loc(orange, red_pantry)) [certain]\n  OVERRIDE loc(orange, blue_treasure_chest) [certain]\n  OBSERVE({Hannah, Jack, Alexander, Chloe, Aiden}, loc(orange, blue_treasure_chest)) [certain]\n  leaves(Hannah, master_bedroom) [certain]\n  leaves(Jack, master_bedroom) [certain]\n  OBSERVE({Alexander, Chloe, Aiden}, loc(orange, blue_treasure_chest)) [certain]\n  IMPLIES: NOT_OBSERVED({Hannah}, loc(orange, blue_treasure_chest))\n  leaves(Alexander, master_bedroom) [certain]\n  OBSERVE({Chloe, Aiden}, loc(orange, blue_treasure_chest)) [certain]\n  IMPLIES: NOT_OBSERVED({Hannah}, loc(orange, blue_treasure"
+        },
+        {
+          "id": "hitom_ord1_06",
+          "bucket": "hitom_order_1",
+          "gold": "red_container",
+          "exec_pred": "green_bottle",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 13,
+            "query_obj": "lemon",
+            "query_chain": [
+              "Isla"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(lemon, red_box) [certain]\n  OBSERVE({Evelyn, Isla, Alexander, Emma, Sophia}, loc(lemon, red_box)) [certain]\n  OVERRIDE loc(lemon, red_container) [certain]\n  OBSERVE({Evelyn, Isla, Alexander, Emma, Sophia}, loc(lemon, red_container)) [certain]\n  leaves(Evelyn, hall) [certain]\n  OVERRIDE loc(lemon, green_treasure_chest) [certain]\n  OBSERVE({Isla, Alexander, Emma, Sophia}, loc(lemon, green_treasure_chest)) [certain]\n  NOT_OBSERVED({Evelyn}, loc(lemon, green_treasure_chest))\n  leaves(Alexander, hall) [certain]\n  OVERRIDE loc(lemon, green_bottle) [certain]\n  OBSERVE({Isla, Emma, Sophia}, loc(lemon, green_bottle)) [certain]\n  NOT_OBSERVED({Evelyn, Alexander}, loc(lemon, "
+        }
+      ],
+      "neural_only_right": [
+        {
+          "id": "hitom_ord2_10",
+          "bucket": "hitom_order_2",
+          "gold": "green_box",
+          "exec_pred": "green_basket",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "melon",
+            "query_chain": [
+              "Mila",
+              "William"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(melon, green_box) [certain]\n  OBSERVE({Mila, Ava, Liam, Ella, William}, loc(melon, green_box)) [certain]\n  OVERRIDE loc(melon, green_basket) [certain]\n  OBSERVE({Mila, Ava, Liam, Ella, William}, loc(melon, green_basket)) [certain]\n  leaves(Mila, garden) [certain]\n  OBSERVE({Ava, Liam, Ella, William}, leaves(Mila, garden)) [certain]\n  OVERRIDE loc(melon, red_bottle) [certain]\n  OBSERVE({Ava, Liam, Ella, William}, loc(melon, red_bottle)) [certain]\n  NOT_OBSERVED({Mila}, loc(melon, red_bottle))\n  leaves(Ava, garden) [certain]\n  OBSERVE({Liam, Ella, William}, leaves(Ava, garden)) [certain]\n  NOT_OBSERVED({Mila}, leaves(Ava, garden))\n  leaves(Liam, garden) [certain]\n  O"
+        },
+        {
+          "id": "hitom_ord2_14",
+          "bucket": "hitom_order_2",
+          "gold": "red_basket",
+          "exec_pred": "blue_suitcase",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 15,
+            "query_obj": "peas",
+            "query_chain": [
+              "Emily",
+              "Nathan"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(peas, blue_suitcase) [certain]\n  OBSERVE({Evelyn, Emily, Ella, Avery, Evelyn, Nathan}, loc(peas, blue_suitcase)) [certain]\n  OVERRIDE loc(peas, red_basket) [certain]\n  OBSERVE({Emily, Ella, Avery, Evelyn, Nathan}, loc(peas, red_basket)) [certain]\n  leaves(Emily, bathroom) [certain]\n  OVERRIDE loc(peas, red_envelope) [certain]\n  OBSERVE({Ella, Avery, Evelyn, Nathan}, loc(peas, red_envelope)) [certain]\n  leaves(Ella, bathroom) [certain]\n  OVERRIDE loc(peas, blue_cupboard) [certain]\n  OBSERVE({Avery, Evelyn, Nathan}, loc(peas, blue_cupboard)) [certain]\n  leaves(Avery, bathroom) [certain]\n  OVERRIDE loc(peas, blue_suitcase) [certain]\n  OBSERVE({Evelyn, Emily, Ella, Ave"
+        },
+        {
+          "id": "hitom_ord3_01",
+          "bucket": "hitom_order_3",
+          "gold": "blue_suitcase",
+          "exec_pred": "green_envelope",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 16,
+            "query_obj": "lime",
+            "query_chain": [
+              "Jack",
+              "Avery",
+              "Abigail"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(lime, green_envelope) [certain]\n  OBSERVE({Emily, Jack, Avery, Aiden, Abigail}, loc(lime, green_envelope)) [certain]\n  OVERRIDE loc(lime, blue_pantry) [certain]\n  OBSERVE({Emily, Jack, Avery, Aiden, Abigail}, loc(lime, blue_pantry)) [certain]\n  leaves(Emily, playroom) [certain]\n  OVERRIDE loc(lime, blue_suitcase) [certain]\n  OBSERVE({Jack, Avery, Aiden, Abigail}, loc(lime, blue_suitcase)) [certain]\n  NOT_OBSERVED({Emily}, loc(lime, blue_suitcase))\n  leaves(Jack, playroom) [certain]\n  OVERRIDE loc(lime, green_envelope) [certain]\n  OBSERVE({Avery, Aiden, Abigail}, loc(lime, green_envelope)) [certain]\n  NOT_OBSERVED({Emily, Jack}, loc(lime, green_envelope))\n  leaves(A"
+        }
+      ]
+    }
+  },
+  {
+    "benchmark": "external",
+    "model": "Gemma4 -it v4 GRPO",
+    "overall": {
+      "total": 180,
+      "neural_correct": 69,
+      "exec_parsed": 128,
+      "exec_exact_correct": 64,
+      "exec_correct": 64,
+      "both_right": 55,
+      "reasoning_recovered": 9,
+      "grounding_error": 102,
+      "grounding_parse_fail": 42,
+      "grounding_wrong_world": 60,
+      "neural_only_right": 14,
+      "neural_only_parse_fail": 10,
+      "neural_only_exec_mismatch": 4,
+      "neural_acc": 38.3,
+      "exec_acc": 35.6,
+      "exec_exact_acc": 35.6,
+      "exec_parse_rate": 71.1,
+      "delta_pts": -2.8,
+      "hybrid_fallback_acc": 41.1,
+      "share_errors_reasoning": 8.1,
+      "share_errors_grounding": 91.9
+    },
+    "by_bucket": {
+      "exploretom_naturalistic": {
+        "total": 60,
+        "neural_correct": 19,
+        "exec_parsed": 39,
+        "exec_exact_correct": 18,
+        "exec_correct": 18,
+        "both_right": 17,
+        "reasoning_recovered": 1,
+        "grounding_error": 40,
+        "grounding_parse_fail": 19,
+        "grounding_wrong_world": 21,
+        "neural_only_right": 2,
+        "neural_only_parse_fail": 2,
+        "neural_only_exec_mismatch": 0,
+        "neural_acc": 31.7,
+        "exec_acc": 30.0,
+        "exec_exact_acc": 30.0,
+        "exec_parse_rate": 65.0,
+        "delta_pts": -1.7,
+        "hybrid_fallback_acc": 33.3,
+        "share_errors_reasoning": 2.4,
+        "share_errors_grounding": 97.6
+      },
+      "exploretom_structured": {
+        "total": 60,
+        "neural_correct": 29,
+        "exec_parsed": 36,
+        "exec_exact_correct": 21,
+        "exec_correct": 21,
+        "both_right": 19,
+        "reasoning_recovered": 2,
+        "grounding_error": 29,
+        "grounding_parse_fail": 16,
+        "grounding_wrong_world": 13,
+        "neural_only_right": 10,
+        "neural_only_parse_fail": 8,
+        "neural_only_exec_mismatch": 2,
+        "neural_acc": 48.3,
+        "exec_acc": 35.0,
+        "exec_exact_acc": 35.0,
+        "exec_parse_rate": 60.0,
+        "delta_pts": -13.3,
+        "hybrid_fallback_acc": 48.3,
+        "share_errors_reasoning": 6.5,
+        "share_errors_grounding": 93.5
+      },
+      "hitom_all": {
+        "total": 60,
+        "neural_correct": 21,
+        "exec_parsed": 53,
+        "exec_exact_correct": 25,
+        "exec_correct": 25,
+        "both_right": 19,
+        "reasoning_recovered": 6,
+        "grounding_error": 33,
+        "grounding_parse_fail": 7,
+        "grounding_wrong_world": 26,
+        "neural_only_right": 2,
+        "neural_only_parse_fail": 0,
+        "neural_only_exec_mismatch": 2,
+        "neural_acc": 35.0,
+        "exec_acc": 41.7,
+        "exec_exact_acc": 41.7,
+        "exec_parse_rate": 88.3,
+        "delta_pts": 6.7,
+        "hybrid_fallback_acc": 41.7,
+        "share_errors_reasoning": 15.4,
+        "share_errors_grounding": 84.6
+      }
+    },
+    "examples": {
+      "reasoning_recovered": [
+        {
+          "id": "hitom_ord3_03",
+          "bucket": "hitom_order_3",
+          "gold": "green_box",
+          "exec_pred": "green_box",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 15,
+            "query_obj": "eggplant",
+            "query_chain": [
+              "Jack",
+              "Jackson",
+              "Emma"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(eggplant, green_pantry) [certain]\n  OBSERVE({Emily, Avery, Emma, Jack, Jackson}, loc(eggplant, green_pantry)) [certain]\n  OVERRIDE loc(eggplant, blue_drawer) [certain]\n  OBSERVE({Emily, Avery, Emma, Jack, Jackson}, loc(eggplant, blue_drawer)) [certain]\n  leaves(Emily, garage) [certain]\n  leaves(Avery, garage) [certain]\n  OVERRIDE loc(eggplant, green_box) [certain]\n  OBSERVE({Emma, Jack, Jackson}, loc(eggplant, green_box)) [certain]\n  NOT_OBSERVED({Emily}, loc(eggplant, green_box))\n  leaves(Emma, garage) [certain]\n  Jack and Jackson remain in garage: loc(eggplant, green_box) [certain]\n  OVERRIDE loc(eggplant, green_bottle) [certain]\n  OBSERVE({Emily, Jack, Jackson},"
+        },
+        {
+          "id": "hitom_ord3_06",
+          "bucket": "hitom_order_3",
+          "gold": "green_pantry",
+          "exec_pred": "green_pantry",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "lime",
+            "query_chain": [
+              "Owen",
+              "Alexander",
+              "Elizabeth"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(lime, blue_crate) [certain]\n  OBSERVE({Elizabeth, Alexander, Nathan, Owen, Jackson}, loc(lime, blue_crate)) [certain]\n  OVERRIDE loc(lime, green_pantry) [certain]\n  OBSERVE({Elizabeth, Alexander, Nathan, Owen, Jackson}, loc(lime, green_pantry)) [certain]\n  leaves(Elizabeth, cellar) [certain]\n  OVERRIDE loc(lime, green_basket) [certain]\n  OBSERVE({Nathan, Owen, Jackson}, loc(lime, green_basket)) [certain]\n  NOT_OBSERVED({Elizabeth, Alexander}, loc(lime, green_basket))\n  leaves(Nathan, cellar) [certain]\n  OVERRIDE loc(lime, red_box) [certain]\n  OBSERVE({Owen, Jackson}, loc(lime, red_box)) [certain]\n  NOT_OBSERVED({Elizabeth, Alexander, Nathan}, loc(lime, red_box))\n  "
+        },
+        {
+          "id": "hitom_ord3_10",
+          "bucket": "hitom_order_3",
+          "gold": "blue_pantry",
+          "exec_pred": "blue_pantry",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 17,
+            "query_obj": "lemon",
+            "query_chain": [
+              "Jack",
+              "Nathan",
+              "Aiden"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(lemon, green_drawer) [certain]\n  OBSERVE({Jack, Liam, Aiden, Sophia, Nathan}, loc(lemon, green_drawer)) [certain]\n  OVERRIDE loc(lemon, blue_pantry) [certain]\n  OBSERVE({Jack, Liam, Aiden, Sophia, Nathan}, loc(lemon, blue_pantry)) [certain]\n  leaves(Jack, garage) [certain]\n  OVERRIDE loc(lemon, blue_crate) [certain]\n  OBSERVE({Liam, Aiden, Sophia, Nathan}, loc(lemon, blue_crate)) [certain]\n  NOT_OBSERVED({Jack}, loc(lemon, blue_crate))\n  leaves(Liam, garage) [certain]\n  OVERRIDE loc(lemon, green_basket) [certain]\n  OBSERVE({Aiden, Sophia, Nathan}, loc(lemon, green_basket)) [certain]\n  NOT_OBSERVED({Jack, Liam}, loc(lemon, green_basket))\n  leaves(Aiden, garage) [cer"
+        }
+      ],
+      "grounding_error": [
+        {
+          "id": "hitom_ord1_03",
+          "bucket": "hitom_order_1",
+          "gold": "red_pantry",
+          "exec_pred": "red_container",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "orange",
+            "query_chain": []
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(orange, red_pantry) [certain]\n  OBSERVE({Hannah, Jack, Alexander, Chloe, Aiden}, loc(orange, red_pantry)) [certain]\n  OVERRIDE loc(orange, blue_treasure_chest) [certain]\n  OBSERVE({Hannah, Jack, Alexander, Chloe, Aiden}, loc(orange, blue_treasure_chest)) [certain]\n  leaves(Hannah, master_bedroom) [certain]\n  leaves(Jack, master_bedroom) [certain]\n  OBSERVE({Alexander, Chloe, Aiden}, loc(orange, blue_treasure_chest)) [certain]\n  NOT_OBSERVED({Hannah}, loc(orange, blue_treasure_chest))\n  leaves(Alexander, master_bedroom) [certain]\n  OBSERVE({Chloe, Aiden}, loc(orange, blue_treasure_chest)) [certain]\n  NOT_OBSERVED({Hannah}, loc(orange, blue_treasure_chest))\n  leaves("
+        },
+        {
+          "id": "hitom_ord1_09",
+          "bucket": "hitom_order_1",
+          "gold": "green_envelope",
+          "exec_pred": "red_bottle",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 4,
+            "query_obj": "potato",
+            "query_chain": [
+              "Logan"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(potato, green_envelope) [certain]\n  OBSERVE({Logan, Charlotte, Hannah, Benjamin, Evelyn}, loc(potato, green_envelope)) [certain]\n  OVERRIDE loc(potato, red_bottle) [certain]\n  OBSERVE({Logan, Charlotte, Hannah, Benjamin, Evelyn}, loc(potato, red_bottle)) [certain]\n\nENV BEL[Logan]:\n  Logan thinks the potato is in the red_bottle -> loc(potato, red_bottle) [certain]\n\nQUERY: loc(potato, ?) IN ENV BEL[Logan]\n  DERIVE: red_bottle [certain]\n</thought>\n\nLogan thinks the potato is in the red_bottle."
+        },
+        {
+          "id": "hitom_ord1_10",
+          "bucket": "hitom_order_1",
+          "gold": "blue_cupboard",
+          "exec_pred": "green_bucket",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 15,
+            "query_obj": "peas",
+            "query_chain": [
+              "Isla"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(peas, green_treasure_chest) [certain]\n  OBSERVE({Mila, Carter, Isla, Amelia, Emma}, loc(peas, green_treasure_chest)) [certain]\n  OVERRIDE loc(peas, blue_bucket) [certain]\n  OBSERVE({Mila, Carter, Isla, Amelia, Emma}, loc(peas, blue_bucket)) [certain]\n  leaves(Mila, staircase) [certain]\n  leaves(Carter, staircase) [certain]\n  OBSERVE({Isla, Amelia, Emma}, loc(peas, blue_bucket)) [certain]\n  OVERRIDE loc(peas, green_bucket) [certain]\n  OBSERVE({Isla, Amelia, Emma}, loc(peas, green_bucket)) [certain]\n  leaves(Isla, staircase) [certain]\n  OVERRIDE loc(peas, blue_cupboard) [certain]\n  OBSERVE({Amelia, Emma}, loc(peas, blue_cupboard)) [certain]\n  leaves(Amelia, staircase"
+        }
+      ],
+      "neural_only_right": [
+        {
+          "id": "hitom_ord2_07",
+          "bucket": "hitom_order_2",
+          "gold": "blue_drawer",
+          "exec_pred": "red_basket",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 13,
+            "query_obj": "potato",
+            "query_chain": [
+              "Chloe",
+              "Isabella"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(potato, blue_drawer) [certain]\n  OBSERVE({Evelyn, Chloe, Mila, Isabella, Jacob}, loc(potato, blue_drawer)) [certain]\n  leaves(Evelyn, crawlspace) [certain]\n  OVERRIDE loc(potato, red_basket) [certain]\n  OBSERVE({Chloe, Mila, Isabella, Jacob}, loc(potato, red_basket)) [certain]\n  NOT_OBSERVED({Evelyn}, loc(potato, red_basket))\n  leaves(Chloe, crawlspace) [certain]\n  OVERRIDE loc(potato, green_bottle) [certain]\n  OBSERVE({Mila, Isabella, Jacob}, loc(potato, green_bottle)) [certain]\n  NOT_OBSERVED({Evelyn, Chloe}, loc(potato, green_bottle))\n  leaves(Mila, crawlspace) [certain]\n  leaves(Isabella, crawlspace) [certain]\n  OVERRIDE loc(potato, blue_drawer) [certain]\n  OBS"
+        },
+        {
+          "id": "hitom_ord3_01",
+          "bucket": "hitom_order_3",
+          "gold": "blue_suitcase",
+          "exec_pred": "green_envelope",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 16,
+            "query_obj": "lime",
+            "query_chain": [
+              "Jack",
+              "Avery",
+              "Abigail"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(lime, green_envelope) [certain]\n  OBSERVE({Emily, Jack, Avery, Aiden, Abigail}, loc(lime, green_envelope)) [certain]\n  OVERRIDE loc(lime, blue_pantry) [certain]\n  OBSERVE({Emily, Jack, Avery, Aiden, Abigail}, loc(lime, blue_pantry)) [certain]\n  leaves(Emily, playroom) [certain]\n  OVERRIDE loc(lime, blue_suitcase) [certain]\n  OBSERVE({Jack, Avery, Aiden, Abigail}, loc(lime, blue_suitcase)) [certain]\n  NOT_OBSERVED({Emily}, loc(lime, blue_suitcase))\n  leaves(Jack, playroom) [certain]\n  OVERRIDE loc(lime, green_envelope) [certain]\n  OBSERVE({Avery, Aiden, Abigail}, loc(lime, green_envelope)) [certain]\n  NOT_OBSERVED({Emily, Jack}, loc(lime, green_envelope))\n  leaves(A"
+        },
+        {
+          "id": "exploretom_struct_02",
+          "bucket": "exploretom_structured",
+          "gold": "multipurpose room",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 7,
+            "query_obj": "cardboard box",
+            "query_chain": [
+              "Bryce"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(harmonica, plastic storage bin) [certain]\n  OBSERVE({Austin, Elijah, Sophia}, loc(harmonica, plastic storage bin)) [certain]\n  OVERRIDE loc(harmonica, wooden chest) [certain]\n  OBSERVE({Austin, Elijah, Sophia}, loc(harmonica, wooden chest)) [certain]\n  OVERRIDE loc(harmonica, cardboard box) [certain]\n  OBSERVE({Austin, Elijah, Sophia}, loc(harmonica, cardboard box)) [certain]\n  OBSERVE({Bryce}, loc(harmonica, cardboard box)) [certain]\n\nENV BEL[Bryce]:\n  Bryce thinks the harmonica is in the cardboard box -> loc(harmonica, cardboard box) [certain]\n\nQUERY: loc(cardboard box, ?) IN ENV BEL[Bryce]\n  DERIVE: multipurpose room [certain]\n</thought>\n\nBryce thinks the cardbo"
+        }
+      ]
+    }
+  },
+  {
+    "benchmark": "external",
+    "model": "Qwen3.5-4B v3 SFT",
+    "overall": {
+      "total": 180,
+      "neural_correct": 94,
+      "exec_parsed": 54,
+      "exec_exact_correct": 5,
+      "exec_correct": 27,
+      "both_right": 27,
+      "reasoning_recovered": 0,
+      "grounding_error": 86,
+      "grounding_parse_fail": 74,
+      "grounding_wrong_world": 12,
+      "neural_only_right": 67,
+      "neural_only_parse_fail": 52,
+      "neural_only_exec_mismatch": 15,
+      "neural_acc": 52.2,
+      "exec_acc": 15.0,
+      "exec_exact_acc": 2.8,
+      "exec_parse_rate": 30.0,
+      "delta_pts": -37.2,
+      "hybrid_fallback_acc": 43.9,
+      "share_errors_reasoning": 0.0,
+      "share_errors_grounding": 100.0
+    },
+    "by_bucket": {
+      "exploretom_naturalistic": {
+        "total": 60,
+        "neural_correct": 33,
+        "exec_parsed": 23,
+        "exec_exact_correct": 1,
+        "exec_correct": 11,
+        "both_right": 11,
+        "reasoning_recovered": 0,
+        "grounding_error": 27,
+        "grounding_parse_fail": 25,
+        "grounding_wrong_world": 2,
+        "neural_only_right": 22,
+        "neural_only_parse_fail": 12,
+        "neural_only_exec_mismatch": 10,
+        "neural_acc": 55.0,
+        "exec_acc": 18.3,
+        "exec_exact_acc": 1.7,
+        "exec_parse_rate": 38.3,
+        "delta_pts": -36.7,
+        "hybrid_fallback_acc": 38.3,
+        "share_errors_reasoning": 0.0,
+        "share_errors_grounding": 100.0
+      },
+      "exploretom_structured": {
+        "total": 60,
+        "neural_correct": 31,
+        "exec_parsed": 20,
+        "exec_exact_correct": 0,
+        "exec_correct": 12,
+        "both_right": 12,
+        "reasoning_recovered": 0,
+        "grounding_error": 29,
+        "grounding_parse_fail": 25,
+        "grounding_wrong_world": 4,
+        "neural_only_right": 19,
+        "neural_only_parse_fail": 15,
+        "neural_only_exec_mismatch": 4,
+        "neural_acc": 51.7,
+        "exec_acc": 20.0,
+        "exec_exact_acc": 0.0,
+        "exec_parse_rate": 33.3,
+        "delta_pts": -31.7,
+        "hybrid_fallback_acc": 45.0,
+        "share_errors_reasoning": 0.0,
+        "share_errors_grounding": 100.0
+      },
+      "hitom_all": {
+        "total": 60,
+        "neural_correct": 30,
+        "exec_parsed": 11,
+        "exec_exact_correct": 4,
+        "exec_correct": 4,
+        "both_right": 4,
+        "reasoning_recovered": 0,
+        "grounding_error": 30,
+        "grounding_parse_fail": 24,
+        "grounding_wrong_world": 6,
+        "neural_only_right": 26,
+        "neural_only_parse_fail": 25,
+        "neural_only_exec_mismatch": 1,
+        "neural_acc": 50.0,
+        "exec_acc": 6.7,
+        "exec_exact_acc": 6.7,
+        "exec_parse_rate": 18.3,
+        "delta_pts": -43.3,
+        "hybrid_fallback_acc": 48.3,
+        "share_errors_reasoning": 0.0,
+        "share_errors_grounding": 100.0
+      }
+    },
+    "examples": {
+      "reasoning_recovered": [],
+      "grounding_error": [
+        {
+          "id": "hitom_ord1_00",
+          "bucket": "hitom_order_1",
+          "gold": "blue_cupboard",
+          "exec_pred": "red_container",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 8,
+            "query_obj": "sweet_potato",
+            "query_chain": [
+              "Evelyn"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(sweet_potato, red_container) [certain]\n  OBSERVE({Logan, Ava, Evelyn, Charlotte, William}, loc(sweet_potato, red_container)) [certain]\n  OBSERVE({Ava}, mouse) [certain]\n  OVERRIDE loc(sweet_potato, blue_cupboard) [certain]\n  OBSERVE({Logan, Ava, Evelyn, Charlotte, William}, loc(sweet_potato, blue_cupboard)) [certain]\n  OVERRIDE loc(sweet_potato, green_drawer) [certain]\n  OBSERVE({Logan, Ava, Evelyn, Charlotte, William}, loc(sweet_potato, green_drawer)) [certain]\n  OVERRIDE loc(sweet_potato, red_container) [certain]\n  OBSERVE({Logan, Ava, Evelyn, Charlotte, William}, loc(sweet_potato, red_container)) [certain]\n\nENV BEL[Evelyn]:\n  Evelyn thinks the sweet_potato is in"
+        },
+        {
+          "id": "hitom_ord2_00",
+          "bucket": "hitom_order_2",
+          "gold": "red_envelope",
+          "exec_pred": "red_box",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 12,
+            "query_obj": "orange",
+            "query_chain": [
+              "Elizabeth",
+              "Ella"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(orange, red_box) [certain]\n  OVERRIDE loc(orange, red_envelope) [certain]\n  OVERRIDE loc(orange, red_box) [certain]\n  OBSERVE({Chloe, Benjamin, Alexander, Ella, Elizabeth}, loc(orange, red_box)) [certain]\n  OVERRIDE loc(orange, red_envelope) [certain]\n  OBSERVE({Chloe, Benjamin, Alexander, Ella, Elizabeth}, loc(orange, red_envelope)) [certain]\n  OVERRIDE loc(orange, red_box) [certain]\n  OBSERVE({Chloe, Benjamin, Alexander, Ella, Elizabeth}, loc(orange, red_box)) [certain]\n  OVERRIDE loc(orange, red_envelope) [certain]\n  OBSERVE({Chloe, Benjamin, Alexander, Ella, Elizabeth}, loc(orange, red_envelope)) [certain]\n  OVERRIDE loc(orange, red_box) [certain]\n  OBSERVE({Ch"
+        },
+        {
+          "id": "hitom_ord2_02",
+          "bucket": "hitom_order_2",
+          "gold": "blue_cupboard",
+          "exec_pred": "?",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 14,
+            "query_obj": "apple",
+            "query_chain": [
+              "Hannah",
+              "Lily"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(apple, green_bathtub) [certain]\n  OVERRIDE loc(apple, blue_cupboard) [certain]\n  leaves(Hannah, closet) [certain]\n  OVERRIDE loc(apple, green_drawer) [certain]\n  leaves(Jack, closet) [certain]\n  OVERRIDE loc(apple, red_box) [certain]\n  leaves(Lily, closet) [certain]\n  OVERRIDE loc(apple, ?) [unknown]\n  OBSERVE({Hannah, Jack, Lily, Logan, Aiden}, loc(apple, red_box)) [certain]\n  OVERRIDE loc(apple, ?) [unknown]\n  OVERRIDE loc(apple, ?) [unknown]\n  OVERRIDE loc(apple, ?) [unknown]\n  OVERRIDE loc(apple, ?) [unknown]\n  OVERRIDE loc(apple, ?) [unknown]\n\nENV BEL[Hannah]:\n  Hannah thinks the apple is in the red_box -> loc(apple, red_box) [certain]\n\nENV BEL[Hannah > Lily]:"
+        }
+      ],
+      "neural_only_right": [
+        {
+          "id": "hitom_ord1_01",
+          "bucket": "hitom_order_1",
+          "gold": "blue_bathtub",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 4,
+            "query_obj": "cabbage",
+            "query_chain": [
+              "Isla"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(cabbage, blue_bathtub) [certain]\n  HEAR(Isla, blue_bathtub) [certain]\n  HEAR(Elizabeth, blue_bathtub) [certain]\n  HEAR(William, blue_bathtub) [certain]\n  HEAR(Aiden, blue_bathtub) [certain]\n  HEAR(Abigail, blue_bathtub) [certain]\n  OVERRIDE loc(cabbage, blue_treasure_chest) [certain]\n  HEAR(Isla, blue_treasure_chest) [certain]\n  HEAR(Elizabeth, blue_treasure_chest) [certain]\n  HEAR(William, blue_treasure_chest) [certain]\n  HEAR(Aiden, blue_treasure_chest) [certain]\n  HEAR(Abigail, blue_treasure_chest) [certain]\n  OVERRIDE loc(cabbage, blue_bottle) [certain]\n  HEAR(Isla, blue_bottle) [certain]\n  HEAR(Elizabeth, blue_bottle) [certain]\n  HEAR(William, blue_bottle) [ce"
+        },
+        {
+          "id": "hitom_ord1_02",
+          "bucket": "hitom_order_1",
+          "gold": "blue_container",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 9,
+            "query_obj": "tomato",
+            "query_chain": [
+              "Jacob"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(tomato, green_bottle) [certain]\n  OVERRIDE loc(tomato, green_box) [certain]\n  leaves(Isabella, bedroom) [certain]\n  stays(Carter, bedroom, 1 min) [certain]\n  leaves(Carter, bedroom) [certain]\n  OVERRIDE loc(tomato, blue_container) [certain]\n  leaves(Elizabeth, bedroom) [certain]\n  stays(Hannah, bedroom, 1 min) [certain]\n  loses(Jacob, watch) [certain]\n  leaves(Hannah, bedroom) [certain]\n  stays(Jacob, bedroom, 1 min) [certain]\n  leaves(Jacob, bedroom) [certain]\n  OVERRIDE loc(tomato, blue_container) [certain]\n  enters_all([Isabella, Carter, Elizabeth, Hannah, Jacob], waiting_room) [certain]\n\nENV BEL[Jacob]:\n  Jacob thinks the tomato is in the blue_container -> loc("
+        },
+        {
+          "id": "hitom_ord1_04",
+          "bucket": "hitom_order_1",
+          "gold": "red_pantry",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 18,
+            "query_obj": "cucumber",
+            "query_chain": [
+              "Avery"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(cucumber, blue_drawer) [certain]\n  OVERRIDE loc(cucumber, blue_container) [certain]\n  leaves(Abigail, basement) [certain]\n  OVERRIDE loc(cucumber, blue_bathtub) [certain]\n  leaves(Jackson, basement) [certain]\n  OVERRIDE loc(cucumber, red_pantry) [certain]\n  leaves(Owen, basement) [certain]\n  OVERRIDE loc(carrot, blue_bathtub) [certain]\n  OVERRIDE loc(carrot, green_basket) [certain]\n  leaves(Jackson, basement) [certain]\n  OVERRIDE loc(carrot, blue_container) [certain]\n  leaves(Hannah, basement) [certain]\n  OVERRIDE loc(carrot, red_pantry) [certain]\n  OBSERVE(Owen, cat) [certain]\n  leaves(Owen, basement) [certain]\n  OVERRIDE loc(carrot, blue_bathtub) [certain]\n  leav"
+        }
+      ]
+    }
+  },
+  {
+    "benchmark": "fresh",
+    "model": "Gemma4 -it v3 SFT",
+    "overall": {
+      "total": 120,
+      "neural_correct": 80,
+      "exec_parsed": 81,
+      "exec_exact_correct": 0,
+      "exec_correct": 42,
+      "both_right": 39,
+      "reasoning_recovered": 3,
+      "grounding_error": 37,
+      "grounding_parse_fail": 18,
+      "grounding_wrong_world": 19,
+      "neural_only_right": 41,
+      "neural_only_parse_fail": 21,
+      "neural_only_exec_mismatch": 20,
+      "neural_acc": 66.7,
+      "exec_acc": 35.0,
+      "exec_exact_acc": 0.0,
+      "exec_parse_rate": 67.5,
+      "delta_pts": -31.7,
+      "hybrid_fallback_acc": 52.5,
+      "share_errors_reasoning": 7.5,
+      "share_errors_grounding": 92.5
+    },
+    "by_bucket": {
+      "exploretom_fresh_naturalistic": {
+        "total": 60,
+        "neural_correct": 35,
+        "exec_parsed": 31,
+        "exec_exact_correct": 0,
+        "exec_correct": 19,
+        "both_right": 18,
+        "reasoning_recovered": 1,
+        "grounding_error": 24,
+        "grounding_parse_fail": 16,
+        "grounding_wrong_world": 8,
+        "neural_only_right": 17,
+        "neural_only_parse_fail": 13,
+        "neural_only_exec_mismatch": 4,
+        "neural_acc": 58.3,
+        "exec_acc": 31.7,
+        "exec_exact_acc": 0.0,
+        "exec_parse_rate": 51.7,
+        "delta_pts": -26.7,
+        "hybrid_fallback_acc": 53.3,
+        "share_errors_reasoning": 4.0,
+        "share_errors_grounding": 96.0
+      },
+      "exploretom_fresh_structured": {
+        "total": 60,
+        "neural_correct": 45,
+        "exec_parsed": 50,
+        "exec_exact_correct": 0,
+        "exec_correct": 23,
+        "both_right": 21,
+        "reasoning_recovered": 2,
+        "grounding_error": 13,
+        "grounding_parse_fail": 2,
+        "grounding_wrong_world": 11,
+        "neural_only_right": 24,
+        "neural_only_parse_fail": 8,
+        "neural_only_exec_mismatch": 16,
+        "neural_acc": 75.0,
+        "exec_acc": 38.3,
+        "exec_exact_acc": 0.0,
+        "exec_parse_rate": 83.3,
+        "delta_pts": -36.7,
+        "hybrid_fallback_acc": 51.7,
+        "share_errors_reasoning": 13.3,
+        "share_errors_grounding": 86.7
+      }
+    },
+    "examples": {
+      "reasoning_recovered": [
+        {
+          "id": "exploretom_fresh_prose_28",
+          "bucket": "exploretom_fresh_naturalistic",
+          "gold": "teak map chest",
+          "exec_pred": "map_chest",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 6,
+            "query_obj": "barometer",
+            "query_chain": [
+              "Clara"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(barometer, shelf) [certain]\n  OBSERVE({Henrik, Nadia, Clara}, loc(barometer, shelf)) [certain]\n  OVERRIDE loc(barometer, canvas_signal_bag) [certain]\n  OBSERVE({Henrik, Nadia, Clara}, loc(barometer, canvas_signal_bag)) [certain]\n  OVERRIDE loc(barometer, map_chest) [certain]\n  OBSERVE({Henrik, Nadia, Clara}, loc(barometer, map_chest)) [certain]\n  NOT_OBSERVED({Nadia}, loc(barometer, map_chest))\n\nENV BEL[Clara]:\n  Clara searches for the brass barometer in the canvas signal bag -> loc(barometer, canvas_signal_bag) [certain]\n\nQUERY: loc(barometer, ?) IN ENV BEL[Clara]\n  DERIVE: canvas_signal_bag [certain]\n</thought>\n\nClara will search for the brass barometer in the ca"
+        },
+        {
+          "id": "exploretom_fresh_struct_40",
+          "bucket": "exploretom_fresh_structured",
+          "gold": "numbered sample bin",
+          "exec_pred": "sample_bin",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 11,
+            "query_obj": "clay_seal",
+            "query_chain": []
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(clay_seal, pelican_box) [certain]\n  OBSERVE({Helena, Tariq}, loc(clay_seal, pelican_box)) [certain]\n  HEAR(Soren, Helena, loc(clay_seal, pelican_box)) [certain]\n\n  loc(clay_seal, khaki_satchel) [certain]\n  OBSERVE({Helena, Tariq}, loc(clay_seal, khaki_satchel)) [certain]\n  HEAR(Soren, Helena, loc(clay_seal, khaki_satchel)) [certain]\n\n  loc(clay_seal, sample_bin) [certain]\n  OBSERVE({Helena}, loc(clay_seal, sample_bin)) [certain]\n  NOT_OBSERVED({Tariq}, loc(clay_seal, sample_bin))\n  HEAR(Soren, Helena, loc(clay_seal, sample_bin)) [certain]\n\n  leaves(Helena, cataloging_tent) [certain]\n\n  HEAR(Tariq, Soren, loc(clay_seal, khaki_satchel)) [certain]\n  NOT_HEARD({Helena}"
+        },
+        {
+          "id": "exploretom_fresh_struct_57",
+          "bucket": "exploretom_fresh_structured",
+          "gold": "insulated battery box",
+          "exec_pred": "insulated_battery_box",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 17,
+            "query_obj": "card",
+            "query_chain": [
+              "Talia"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(card, orange_emergency_case) [certain]\n  OBSERVE({Bryn, Nikhil}, loc(card, orange_emergency_case)) [certain]\n  leaves(Bryn, instrument_hut) [certain]\n  OBSERVE({Nikhil}, loc(card, orange_emergency_case)) [certain]\n  NOT_OBSERVED({Bryn}, loc(card, orange_emergency_case))\n  enters(Nikhil, instrument_hut) [certain]\n  OVERRIDE loc(card, insulated_battery_box) [certain]\n  OBSERVE({Talia}, loc(card, insulated_battery_box)) [certain]\n  NOT_OBSERVED({Bryn, Nikhil}, loc(card, insulated_battery_box))\n  leaves(Nikhil, instrument_hut) [certain]\n  OVERRIDE loc(card, bolted_steel_drawer) [certain]\n  OBSERVE({Talia}, loc(card, bolted_steel_drawer)) [certain]\n  NOT_OBSERVED({Bryn,"
+        }
+      ],
+      "grounding_error": [
+        {
+          "id": "exploretom_fresh_prose_00",
+          "bucket": "exploretom_fresh_naturalistic",
+          "gold": "striped hatbox",
+          "exec_pred": "steamer_wardrobe_trunk",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 2,
+            "query_obj": "locket",
+            "query_chain": [
+              "Margot"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(locket, steamer_wardrobe_trunk) [certain]\n  OBSERVE({Chlo\u00e9, Idris, Margot}, loc(locket, steamer_wardrobe_trunk)) [certain]\n\nENV BEL[Margot]:\n  Margot thinks the locket is in the steamer_wardrobe_trunk -> loc(locket, steamer_wardrobe_trunk) [certain]\n\nQUERY: loc(locket, ?) IN ENV BEL[Margot]\n  DERIVE: steamer_wardrobe_trunk [certain]\n</thought>\n\nMargot thinks the silver stage locket is in the steamer wardrobe trunk."
+        },
+        {
+          "id": "exploretom_fresh_struct_10",
+          "bucket": "exploretom_fresh_structured",
+          "gold": "insulated battery box",
+          "exec_pred": "emergency_case",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 15,
+            "query_obj": "card",
+            "query_chain": []
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(card, drawer) [certain]\n  OBSERVE({Talia, Bryn}, loc(card, drawer)) [certain]\n  loc(card, battery_box) [certain]\n  OBSERVE({Talia, Nikhil}, loc(card, battery_box)) [certain]\n  NOT_OBSERVED({Bryn}, loc(card, battery_box))\n  leaves(Talia, hut) [certain]\n  enters(Bryn, hut) [certain]\n  loc(card, drawer) [certain]\n  OBSERVE({Bryn, Nikhil}, loc(card, drawer)) [certain]\n  NOT_OBSERVED({Talia}, loc(card, drawer))\n  loc(card, battery_box) [certain]\n  OBSERVE({Bryn, Nikhil}, loc(card, battery_box)) [certain]\n  NOT_OBSERVED({Talia}, loc(card, battery_box))\n  loc(card, drawer) [certain]\n  OBSERVE({Bryn, Nikhil}, loc(card, drawer)) [certain]\n  NOT_OBSERVED({Talia}, loc(card, d"
+        },
+        {
+          "id": "exploretom_fresh_struct_11",
+          "bucket": "exploretom_fresh_structured",
+          "gold": "instrument hut",
+          "exec_pred": "radio_bunker",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 12,
+            "query_obj": "card",
+            "query_chain": [
+              "Talia"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(card, drawer) [certain]\n  loc(drawer, instrument_hut) [certain]\n  OBSERVE({Nikhil, Bryn, Talia}, loc(card, drawer)) [certain]\n  OVERRIDE loc(card, orange_case) [certain]\n  OBSERVE({Nikhil, Bryn, Talia}, loc(card, orange_case)) [certain]\n  loc(orange_case, instrument_hut) [certain]\n  OVERRIDE loc(card, radio_bunker) [certain]\n  NOT_OBSERVED({Nikhil, Talia}, loc(card, radio_bunker))\n  OBSERVE({Bryn, Talia}, loc(card, radio_bunker)) [certain]\n  leaves(Nikhil, radio_bunker) [certain]\n  OBSERVE({Bryn, Talia}, leaves(Nikhil, radio_bunker)) [certain]\n  NOT_OBSERVED(Nikhil, leaves(Nikhil, radio_bunker))\n  enters(Talia, instrument_hut) [certain]\n  leaves(Talia, instrument_h"
+        }
+      ],
+      "neural_only_right": [
+        {
+          "id": "exploretom_fresh_struct_00",
+          "bucket": "exploretom_fresh_structured",
+          "gold": "striped hatbox",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 8,
+            "query_obj": "locket",
+            "query_chain": [
+              "Margot"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(locket, steamer_wardrobe_trunk) [certain]\n  OBSERVE({Chlo\u00e9, Idris}, loc(locket, steamer_wardrobe_trunk)) [certain]\n  leaves(Chlo\u00e9, wardrobe_mezzanine) [certain]\n  OVERRIDE loc(locket, striped_hatbox) [certain]\n  OBSERVE({Idris}, loc(locket, striped_hatbox)) [certain]\n  NOT_OBSERVED({Chlo\u00e9}, loc(locket, striped_hatbox))\n  leaves(Idris, wardrobe_mezzanine) [certain]\n  OVERRIDE loc(locket, crimson_velvet_bag) [certain]\n  OBSERVE({Chlo\u00e9}, loc(locket, crimson_velvet_bag)) [certain]\n  NOT_OBSERVED({Idris}, loc(locket, crimson_velvet_bag))\n\nENV BEL[Margot]:\n  Margot thinks the locket is in the striped hatbox -> loc(locket, striped_hatbox) [certain]\n\nQUERY: loc(locket, ?) "
+        },
+        {
+          "id": "exploretom_fresh_prose_01",
+          "bucket": "exploretom_fresh_naturalistic",
+          "gold": "anti-static storage box",
+          "exec_pred": "velvet_lens_case",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 3,
+            "query_obj": "glass_star_plate",
+            "query_chain": [
+              "Freya"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(glass_star_plate, velvet_lens_case) [certain]\n  light(glass_star_plate, hallway_light) [certain]\n  OBSERVE({Malik, Freya}, loc(glass_star_plate, velvet_lens_case)) [certain]\n  NOT_OBSERVED({Zara}, loc(glass_star_plate, velvet_lens_case))\n  HEAR(Freya, Malik, \"don\u2019t move. I need you to stay still.\") [certain]\n  OBSERVE({Malik, Freya}, place(glass_star_plate, anti_static_storage_box)) [certain]\n  NOT_OBSERVED({Zara}, loc(glass_star_plate, anti_static_storage_box))\n  leaves(Malik, equipment_vault) [certain]\n  OBSERVE({Freya}, loc(equipment_vault)) [certain]\n  NOT_OBSERVED({Zara}, loc(equipment_vault))\n  HEAR(Freya, Malik, \"The glass star plate is in the anti-static st"
+        },
+        {
+          "id": "exploretom_fresh_prose_02",
+          "bucket": "exploretom_fresh_naturalistic",
+          "gold": "numbered sample bin",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 0,
+            "query_obj": "clay_seal",
+            "query_chain": [
+              "Soren"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(clay_seal, sample_bin(numbered)) [certain]\n  OBSERVE({Soren, Tariq, Helena}, loc(clay_seal, sample_bin(numbered))) [certain]\n\nENV BEL[Soren]:\n  Soren thinks the clay seal is in the numbered sample bin -> loc(clay_seal, sample_bin(numbered)) [certain]\n\nQUERY: loc(clay_seal, ?) IN ENV BEL[Soren]\n  DERIVE: sample_bin(numbered) [certain]\n</thought>\n\nSoren thinks Tariq will search for the clay seal in the numbered sample bin."
+        }
+      ]
+    }
+  },
+  {
+    "benchmark": "fresh",
+    "model": "Gemma4 -it v4 SFT",
+    "overall": {
+      "total": 120,
+      "neural_correct": 69,
+      "exec_parsed": 91,
+      "exec_exact_correct": 49,
+      "exec_correct": 49,
+      "both_right": 45,
+      "reasoning_recovered": 4,
+      "grounding_error": 47,
+      "grounding_parse_fail": 14,
+      "grounding_wrong_world": 33,
+      "neural_only_right": 24,
+      "neural_only_parse_fail": 15,
+      "neural_only_exec_mismatch": 9,
+      "neural_acc": 57.5,
+      "exec_acc": 40.8,
+      "exec_exact_acc": 40.8,
+      "exec_parse_rate": 75.8,
+      "delta_pts": -16.7,
+      "hybrid_fallback_acc": 53.3,
+      "share_errors_reasoning": 7.8,
+      "share_errors_grounding": 92.2
+    },
+    "by_bucket": {
+      "exploretom_fresh_naturalistic": {
+        "total": 60,
+        "neural_correct": 34,
+        "exec_parsed": 47,
+        "exec_exact_correct": 20,
+        "exec_correct": 20,
+        "both_right": 19,
+        "reasoning_recovered": 1,
+        "grounding_error": 25,
+        "grounding_parse_fail": 4,
+        "grounding_wrong_world": 21,
+        "neural_only_right": 15,
+        "neural_only_parse_fail": 9,
+        "neural_only_exec_mismatch": 6,
+        "neural_acc": 56.7,
+        "exec_acc": 33.3,
+        "exec_exact_acc": 33.3,
+        "exec_parse_rate": 78.3,
+        "delta_pts": -23.3,
+        "hybrid_fallback_acc": 48.3,
+        "share_errors_reasoning": 3.8,
+        "share_errors_grounding": 96.2
+      },
+      "exploretom_fresh_structured": {
+        "total": 60,
+        "neural_correct": 35,
+        "exec_parsed": 44,
+        "exec_exact_correct": 29,
+        "exec_correct": 29,
+        "both_right": 26,
+        "reasoning_recovered": 3,
+        "grounding_error": 22,
+        "grounding_parse_fail": 10,
+        "grounding_wrong_world": 12,
+        "neural_only_right": 9,
+        "neural_only_parse_fail": 6,
+        "neural_only_exec_mismatch": 3,
+        "neural_acc": 58.3,
+        "exec_acc": 48.3,
+        "exec_exact_acc": 48.3,
+        "exec_parse_rate": 73.3,
+        "delta_pts": -10.0,
+        "hybrid_fallback_acc": 58.3,
+        "share_errors_reasoning": 12.0,
+        "share_errors_grounding": 88.0
+      }
+    },
+    "examples": {
+      "reasoning_recovered": [
+        {
+          "id": "exploretom_fresh_struct_05",
+          "bucket": "exploretom_fresh_structured",
+          "gold": "steamer wardrobe trunk",
+          "exec_pred": "steamer wardrobe trunk",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 4,
+            "query_obj": "silver stage locket",
+            "query_chain": [
+              "Chlo\u00e9"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(silver stage locket, striped hatbox) [certain]\n  OBSERVE({Margot, Chlo\u00e9}, loc(silver stage locket, striped hatbox)) [certain]\n  OVERRIDE loc(silver stage locket, steamer wardrobe trunk) [certain]\n  OBSERVE({Margot, Chlo\u00e9}, loc(silver stage locket, steamer wardrobe trunk)) [certain]\n\nENV BEL[Chlo\u00e9]:\n  secret(Chlo\u00e9, loc(silver stage locket, striped hatbox)) [certain]\n  Chlo\u00e9 believes the locket is in the striped hatbox -> loc(silver stage locket, striped hatbox) [certain]\n\nQUERY: loc(silver stage locket) IN ENV BEL[Chlo\u00e9]\n  DERIVE: striped hatbox [certain]\n</thought>\n\nChlo\u00e9 will search the striped hatbox."
+        },
+        {
+          "id": "exploretom_fresh_struct_21",
+          "bucket": "exploretom_fresh_structured",
+          "gold": "teak map chest",
+          "exec_pred": "teak map chest",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 9,
+            "query_obj": "brass barometer",
+            "query_chain": [
+              "Clara"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(brass barometer, grey steel locker) [certain]\n  OBSERVE({Henrik, Clara}, loc(brass barometer, grey steel locker)) [certain]\n  OVERRIDE loc(brass barometer, canvas signal bag) [certain]\n  OBSERVE({Henrik, Clara}, loc(brass barometer, canvas signal bag)) [certain]\n  OVERRIDE loc(brass barometer, grey steel locker) [certain]\n  OBSERVE({Henrik, Clara}, loc(brass barometer, grey steel locker)) [certain]\n  OVERRIDE loc(brass barometer, teak map chest) [certain]\n  OBSERVE({Henrik, Clara}, loc(brass barometer, teak map chest)) [certain]\n  leaves(Nadia, lantern gallery) [certain]\n\nENV BEL[Clara]:\n  secret(Clara, loc(brass barometer, canvas signal bag)) [certain]\n  Clara thi"
+        },
+        {
+          "id": "exploretom_fresh_prose_38",
+          "bucket": "exploretom_fresh_naturalistic",
+          "gold": "steamer wardrobe trunk",
+          "exec_pred": "steamer wardrobe trunk",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 7,
+            "query_obj": "silver stage locket",
+            "query_chain": [
+              "Idris"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(silver stage locket) [striped hatbox]\n  OBSERVE({Margot, Idris, Chlo\u00e9}, loc(silver stage locket, striped hatbox))\n  leaves(Margot, wardrobe mezzanine)\n  OVERRIDE loc(silver stage locket, steamer wardrobe trunk)\n  OBSERVE({Margot, Idris}, loc(silver stage locket, steamer wardrobe trunk))\n  NOT_OBSERVED({Chlo\u00e9}, loc(silver stage locket, steamer wardrobe trunk))\n  leaves(Chlo\u00e9, wardrobe mezzanine)\n  OVERRIDE loc(silver stage locket, steamer wardrobe trunk)\n  OBSERVE({Margot, Idris}, loc(silver stage locket, steamer wardrobe trunk))\n  NOT_OBSERVED({Chlo\u00e9}, loc(silver stage locket, steamer wardrobe trunk))\n\nENV BEL[Idris]:\n  Idris thinks the silver stage locket is in th"
+        }
+      ],
+      "grounding_error": [
+        {
+          "id": "exploretom_fresh_prose_00",
+          "bucket": "exploretom_fresh_naturalistic",
+          "gold": "striped hatbox",
+          "exec_pred": "crimson velvet bag",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 7,
+            "query_obj": "silver stage locket",
+            "query_chain": [
+              "Margot"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(silver stage locket, steamer wardrobe trunk) [certain]\n  OBSERVE({Chlo\u00e9, Idris, Margot}, loc(silver stage locket, steamer wardrobe trunk)) [certain]\n  OVERRIDE loc(silver stage locket, striped hatbox) [certain]\n  OBSERVE({Chlo\u00e9, Idris, Margot}, loc(silver stage locket, striped hatbox)) [certain]\n  leaves(Chlo\u00e9, wardrobe mezzanine) [certain]\n  OVERRIDE loc(silver stage locket, crimson velvet bag) [certain]\n  OBSERVE({Idris, Margot}, loc(silver stage locket, crimson velvet bag)) [certain]\n  NOT_OBSERVED({Chlo\u00e9}, loc(silver stage locket, crimson velvet bag))\n\nENV BEL[Margot]:\n  Margot thinks the silver stage locket is in the crimson velvet bag -> loc(silver stage lock"
+        },
+        {
+          "id": "exploretom_fresh_struct_04",
+          "bucket": "exploretom_fresh_structured",
+          "gold": "striped hatbox",
+          "exec_pred": "prop basement",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 11,
+            "query_obj": "silver stage locket",
+            "query_chain": [
+              "Chlo\u00e9"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(silver stage locket, striped hatbox) [certain]\n  OBSERVE({Idris, Chlo\u00e9}, loc(silver stage locket, striped hatbox)) [certain]\n  leaves(Idris, wardrobe mezzanine) [certain]\n  OVERRIDE loc(silver stage locket, steamer wardrobe trunk) [certain]\n  OBSERVE({Idris, Chlo\u00e9}, loc(silver stage locket, steamer wardrobe trunk)) [certain]\n  leaves(Idris, wardrobe mezzanine) [certain]\n  travel(Idris, prop basement) [certain]\n  leaves(Idris, prop basement) [certain]\n  OVERRIDE loc(silver stage locket, striped hatbox) [certain]\n  OBSERVE({Chlo\u00e9}, loc(silver stage locket, striped hatbox)) [certain]\n  NOT_OBSERVED({Idris}, loc(silver stage locket, striped hatbox))\n  OVERRIDE loc(silv"
+        },
+        {
+          "id": "exploretom_fresh_struct_08",
+          "bucket": "exploretom_fresh_structured",
+          "gold": "chart room",
+          "exec_pred": "canvas signal bag",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 15,
+            "query_obj": "brass barometer",
+            "query_chain": [
+              "Henrik",
+              "Clara"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(brass barometer, canvas signal bag) [certain]\n  OBSERVE({Henrik, Clara}, loc(brass barometer, canvas signal bag)) [certain]\n  OVERRIDE loc(brass barometer, lantern gallery) [certain]\n  OBSERVE({Henrik, Clara}, loc(brass barometer, lantern gallery)) [certain]\n  leaves(brass barometer, canvas signal bag) [certain]\n  OVERRIDE loc(brass barometer, chart room) [certain]\n  OBSERVE({Henrik, Clara}, loc(brass barometer, chart room)) [certain]\n  OVERRIDE loc(brass barometer, teak map chest) [certain]\n  OBSERVE({Henrik, Clara}, loc(brass barometer, teak map chest)) [certain]\n  OVERRIDE loc(brass barometer, grey steel locker) [certain]\n  OBSERVE({Henrik, Clara}, loc(brass bar"
+        }
+      ],
+      "neural_only_right": [
+        {
+          "id": "exploretom_fresh_prose_02",
+          "bucket": "exploretom_fresh_naturalistic",
+          "gold": "numbered sample bin",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 1,
+            "query_obj": "clay seal",
+            "query_chain": [
+              "Soren"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(clay seal) [numbered sample bin]\n  OBSERVE({Tariq, Soren}, loc(clay seal)) [certain]\n  OVERRIDE loc(clay seal) [supply trailer]\n  OBSERVE({Tariq, Soren}, loc(clay seal)) [certain]\n  leaves(Tariq, supply trailer) [certain]\n  IMPLIES_NOT_KNOWING({Soren}, loc(clay seal))\n\nENV BEL[Soren]:\n  Soren thinks the clay seal is in the numbered sample bin -> loc(clay seal) [numbered sample bin]\n\nQUERY: loc(clay seal) IN ENV BEL[Soren]\n  DERIVE: numbered sample bin [certain]\n</thought>\n\nSoren thinks the clay seal is in the numbered sample bin."
+        },
+        {
+          "id": "exploretom_fresh_prose_05",
+          "bucket": "exploretom_fresh_naturalistic",
+          "gold": "steamer wardrobe trunk",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 2,
+            "query_obj": "locket",
+            "query_chain": [
+              "Chlo\u00e9"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(locket) [steamer wardrobe trunk]\n  OBSERVE({Margot, Idris, Chlo\u00e9}, loc(locket)) [certain]\n  leaves(Margot, wardrobe mezzanine) [certain]\n  OVERRIDE loc(locket) [ground beside the steamer wardrobe trunk]\n  OBSERVE({Margot, Idris, Chlo\u00e9}, loc(locket)) [certain]\n  leaves(Idris, wardrobe mezzanine) [certain]\n  OVERRIDE loc(locket) [ground beside the steamer wardrobe trunk]\n  OBSERVE({Margot, Chlo\u00e9}, loc(locket)) [certain]\n  NOT_OBSERVED({Idris}, loc(locket))\n\nENV BEL[Chlo\u00e9]:\n  Chlo\u00e9 thinks the locket is in the steamer wardrobe trunk -> loc(locket, steamer wardrobe trunk) [certain]\n\nQUERY: loc(locket, ?) IN ENV BEL[Chlo\u00e9]\n  DERIVE: steamer wardrobe trunk [certain]\n</tho"
+        },
+        {
+          "id": "exploretom_fresh_struct_06",
+          "bucket": "exploretom_fresh_structured",
+          "gold": "numbered sample bin",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 7,
+            "query_obj": "clay seal",
+            "query_chain": [
+              "Soren"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(clay seal, numbered sample bin) [certain]\n  leaves(Soren, cataloging tent) [certain]\n  OVERRIDE loc(clay seal, numbered sample bin) [certain]\n  leaves(Tariq, cataloging tent) [certain]\n  OVERRIDE loc(clay seal, numbered sample bin) [certain]\n  HEAR(Soren, loc(clay seal, numbered sample bin)) [certain]\n  leaves(Helena, cataloging tent) [certain]\n  OVERRIDE loc(clay seal, numbered sample bin) [certain]\n  HEAR(Soren, loc(clay seal, numbered sample bin)) [certain]\n\nENV BEL[Soren]:\n  Soren thinks the clay seal is in the numbered sample bin -> loc(clay seal, numbered sample bin) [certain]\n\nQUERY: loc(clay seal, ?) IN ENV BEL[Soren]\n  DERIVE: numbered sample bin [certain]"
+        }
+      ]
+    }
+  },
+  {
+    "benchmark": "fresh",
+    "model": "Gemma4 -it v4 GRPO",
+    "overall": {
+      "total": 120,
+      "neural_correct": 68,
+      "exec_parsed": 92,
+      "exec_exact_correct": 49,
+      "exec_correct": 49,
+      "both_right": 41,
+      "reasoning_recovered": 8,
+      "grounding_error": 44,
+      "grounding_parse_fail": 12,
+      "grounding_wrong_world": 32,
+      "neural_only_right": 27,
+      "neural_only_parse_fail": 16,
+      "neural_only_exec_mismatch": 11,
+      "neural_acc": 56.7,
+      "exec_acc": 40.8,
+      "exec_exact_acc": 40.8,
+      "exec_parse_rate": 76.7,
+      "delta_pts": -15.8,
+      "hybrid_fallback_acc": 54.2,
+      "share_errors_reasoning": 15.4,
+      "share_errors_grounding": 84.6
+    },
+    "by_bucket": {
+      "exploretom_fresh_naturalistic": {
+        "total": 60,
+        "neural_correct": 32,
+        "exec_parsed": 47,
+        "exec_exact_correct": 19,
+        "exec_correct": 19,
+        "both_right": 15,
+        "reasoning_recovered": 4,
+        "grounding_error": 24,
+        "grounding_parse_fail": 4,
+        "grounding_wrong_world": 20,
+        "neural_only_right": 17,
+        "neural_only_parse_fail": 9,
+        "neural_only_exec_mismatch": 8,
+        "neural_acc": 53.3,
+        "exec_acc": 31.7,
+        "exec_exact_acc": 31.7,
+        "exec_parse_rate": 78.3,
+        "delta_pts": -21.7,
+        "hybrid_fallback_acc": 46.7,
+        "share_errors_reasoning": 14.3,
+        "share_errors_grounding": 85.7
+      },
+      "exploretom_fresh_structured": {
+        "total": 60,
+        "neural_correct": 36,
+        "exec_parsed": 45,
+        "exec_exact_correct": 30,
+        "exec_correct": 30,
+        "both_right": 26,
+        "reasoning_recovered": 4,
+        "grounding_error": 20,
+        "grounding_parse_fail": 8,
+        "grounding_wrong_world": 12,
+        "neural_only_right": 10,
+        "neural_only_parse_fail": 7,
+        "neural_only_exec_mismatch": 3,
+        "neural_acc": 60.0,
+        "exec_acc": 50.0,
+        "exec_exact_acc": 50.0,
+        "exec_parse_rate": 75.0,
+        "delta_pts": -10.0,
+        "hybrid_fallback_acc": 61.7,
+        "share_errors_reasoning": 16.7,
+        "share_errors_grounding": 83.3
+      }
+    },
+    "examples": {
+      "reasoning_recovered": [
+        {
+          "id": "exploretom_fresh_struct_05",
+          "bucket": "exploretom_fresh_structured",
+          "gold": "steamer wardrobe trunk",
+          "exec_pred": "steamer wardrobe trunk",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 4,
+            "query_obj": "silver stage locket",
+            "query_chain": [
+              "Chlo\u00e9"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(silver stage locket, striped hatbox) [certain]\n  OBSERVE({Margot, Chlo\u00e9}, loc(silver stage locket, striped hatbox)) [certain]\n  OVERRIDE loc(silver stage locket, steamer wardrobe trunk) [certain]\n  OBSERVE({Margot, Chlo\u00e9}, loc(silver stage locket, steamer wardrobe trunk)) [certain]\n\nENV BEL[Chlo\u00e9]:\n  secret(Chlo\u00e9, loc(silver stage locket, striped hatbox)) [certain]\n  Chlo\u00e9 believes the locket is in the striped hatbox -> loc(silver stage locket, striped hatbox) [certain]\n\nQUERY: loc(silver stage locket) IN ENV BEL[Chlo\u00e9]\n  DERIVE: striped hatbox [certain]\n</thought>\n\nChlo\u00e9 will search the striped hatbox."
+        },
+        {
+          "id": "exploretom_fresh_struct_21",
+          "bucket": "exploretom_fresh_structured",
+          "gold": "teak map chest",
+          "exec_pred": "teak map chest",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 9,
+            "query_obj": "brass barometer",
+            "query_chain": [
+              "Clara"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(brass barometer, grey steel locker) [certain]\n  OBSERVE({Henrik, Clara}, loc(brass barometer, grey steel locker)) [certain]\n  OVERRIDE loc(brass barometer, canvas signal bag) [certain]\n  OBSERVE({Henrik, Clara}, loc(brass barometer, canvas signal bag)) [certain]\n  OVERRIDE loc(brass barometer, grey steel locker) [certain]\n  OBSERVE({Henrik, Clara}, loc(brass barometer, grey steel locker)) [certain]\n  OVERRIDE loc(brass barometer, teak map chest) [certain]\n  OBSERVE({Henrik, Clara}, loc(brass barometer, teak map chest)) [certain]\n  leaves(Nadia, lantern gallery) [certain]\n\nENV BEL[Clara]:\n  secret(Clara, loc(brass barometer, canvas signal bag)) [certain]\n  Clara thi"
+        },
+        {
+          "id": "exploretom_fresh_prose_25",
+          "bucket": "exploretom_fresh_naturalistic",
+          "gold": "bolted steel drawer",
+          "exec_pred": "bolted steel drawer",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 7,
+            "query_obj": "memory_card",
+            "query_chain": []
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(memory_card, insulated battery box) [certain]\n  OBSERVE({Talia, Bryn, Nikhil}, loc(memory_card, insulated battery box)) [certain]\n  leaves(Talia, instrument hut) [certain]\n  OVERRIDE loc(memory_card, orange emergency case) [certain]\n  OBSERVE({Talia, Bryn, Nikhil}, loc(memory_card, orange emergency case)) [certain]\n  OVERRIDE loc(memory_card, bolted steel drawer) [certain]\n  OBSERVE({Talia, Nikhil}, loc(memory_card, bolted steel drawer)) [certain]\n  NOT_OBSERVED({Bryn}, loc(memory_card, bolted steel drawer))\n  QUERY: loc(memory_card, ?) IN ENV WORLD\n    DERIVE: bolted steel drawer [certain]\n\nENV BEL[Bryn]:\n  Bryn thinks the memory card is in the orange emergency ca"
+        }
+      ],
+      "grounding_error": [
+        {
+          "id": "exploretom_fresh_prose_00",
+          "bucket": "exploretom_fresh_naturalistic",
+          "gold": "striped hatbox",
+          "exec_pred": "crimson velvet bag",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 7,
+            "query_obj": "silver stage locket",
+            "query_chain": [
+              "Margot"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(silver stage locket, steamer wardrobe trunk) [certain]\n  OBSERVE({Chlo\u00e9, Idris, Margot}, loc(silver stage locket, steamer wardrobe trunk)) [certain]\n  OVERRIDE loc(silver stage locket, striped hatbox) [certain]\n  OBSERVE({Chlo\u00e9, Idris, Margot}, loc(silver stage locket, striped hatbox)) [certain]\n  leaves(Chlo\u00e9, wardrobe mezzanine) [certain]\n  OVERRIDE loc(silver stage locket, crimson velvet bag) [certain]\n  OBSERVE({Idris, Margot}, loc(silver stage locket, crimson velvet bag)) [certain]\n  NOT_OBSERVED({Chlo\u00e9}, loc(silver stage locket, crimson velvet bag))\n\nENV BEL[Margot]:\n  Margot thinks the silver stage locket is in the crimson velvet bag -> loc(silver stage lock"
+        },
+        {
+          "id": "exploretom_fresh_prose_03",
+          "bucket": "exploretom_fresh_naturalistic",
+          "gold": "velvet lens case",
+          "exec_pred": "aluminum flight trunk",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 4,
+            "query_obj": "glass star plate",
+            "query_chain": [
+              "Freya"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(glass star plate, anti-static storage box) [certain]\n  OBSERVE({Freya, Zara, Malik}, loc(glass star plate, anti-static storage box)) [certain]\n  OVERRIDE loc(glass star plate, aluminum flight trunk) [certain]\n  OBSERVE({Freya, Zara, Malik}, loc(glass star plate, aluminum flight trunk)) [certain]\n  IMPLIES: loc(glass star plate, aluminum flight trunk) [certain]\n  DEDUCE(Freya thinks the glass star plate is in the aluminum flight trunk) [certain]\n\nENV BEL[Freya]:\n  Freya thinks the glass star plate is in the aluminum flight trunk -> loc(glass star plate, aluminum flight trunk) [certain]\n\nQUERY: loc(glass star plate, ?) IN ENV BEL[Freya]\n  DERIVE: aluminum flight trun"
+        },
+        {
+          "id": "exploretom_fresh_struct_08",
+          "bucket": "exploretom_fresh_structured",
+          "gold": "chart room",
+          "exec_pred": "canvas signal bag",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 15,
+            "query_obj": "brass barometer",
+            "query_chain": [
+              "Henrik",
+              "Clara"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(brass barometer, canvas signal bag) [certain]\n  OBSERVE({Henrik, Clara}, loc(brass barometer, canvas signal bag)) [certain]\n  OVERRIDE loc(brass barometer, lantern gallery) [certain]\n  OBSERVE({Henrik, Clara}, loc(brass barometer, lantern gallery)) [certain]\n  leaves(brass barometer, canvas signal bag) [certain]\n  OVERRIDE loc(brass barometer, chart room) [certain]\n  OBSERVE({Henrik, Clara}, loc(brass barometer, chart room)) [certain]\n  OVERRIDE loc(brass barometer, teak map chest) [certain]\n  OBSERVE({Henrik, Clara}, loc(brass barometer, teak map chest)) [certain]\n  OVERRIDE loc(brass barometer, grey steel locker) [certain]\n  OBSERVE({Henrik, Clara}, loc(brass bar"
+        }
+      ],
+      "neural_only_right": [
+        {
+          "id": "exploretom_fresh_prose_02",
+          "bucket": "exploretom_fresh_naturalistic",
+          "gold": "numbered sample bin",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 0,
+            "query_obj": "clay seal",
+            "query_chain": [
+              "Soren"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(clay seal) [numbered sample bin]\n  OBSERVE({Soren, clay seal}, loc(clay seal)) [certain]\n  OVERRIDE loc(clay seal) [supply trailer]\n  OBSERVE({Soren, clay seal}, loc(clay seal)) [certain]\n  HEAR(Soren, Tariq, \"I'll check on the north sector\") [certain]\n  HEAR(Helena, Tariq, \"I\u2019m moving to the cataloging tent later.\") [certain]\n  IMPLIES: loc(clay seal) [numbered sample bin]\n  DEDUCTION: Soren thinks the clay seal is in the numbered sample bin -> loc(clay seal, numbered sample bin) [certain]\n\nENV BEL[Soren]:\n  Soren thinks the clay seal is in the numbered sample bin -> loc(clay seal, numbered sample bin) [certain]\n\nQUERY: loc(clay seal) IN ENV BEL[Soren]\n  DERIVE: n"
+        },
+        {
+          "id": "exploretom_fresh_prose_05",
+          "bucket": "exploretom_fresh_naturalistic",
+          "gold": "steamer wardrobe trunk",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 2,
+            "query_obj": "locket",
+            "query_chain": [
+              "Chlo\u00e9"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(locket) [steamer wardrobe trunk]\n  OBSERVE({Margot, Idris, Chlo\u00e9}, loc(locket)) [certain]\n  leaves(Margot, wardrobe mezzanine) [certain]\n  OVERRIDE loc(locket) [steamer wardrobe trunk]\n  OBSERVE({Margot, Idris, Chlo\u00e9}, loc(locket)) [certain]\n  leaves(Idris, wardrobe mezzanine) [certain]\n  OVERRIDE loc(locket) [steamer wardrobe trunk]\n  OBSERVE({Margot, Chlo\u00e9}, loc(locket)) [certain]\n  NOT_OBSERVED({Idris}, loc(locket))\n\nENV BEL[Chlo\u00e9]:\n  Chlo\u00e9 thinks the locket is in the steamer wardrobe trunk -> loc(locket, steamer wardrobe trunk) [certain]\n\nQUERY: loc(locket) IN ENV BEL[Chlo\u00e9]\n  DERIVE: steamer wardrobe trunk [certain]\n</thought>\n\nChlo\u00e9 thinks the silver stage lo"
+        },
+        {
+          "id": "exploretom_fresh_prose_06",
+          "bucket": "exploretom_fresh_naturalistic",
+          "gold": "numbered sample bin",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": false,
+            "reason": "missing_world_or_query",
+            "n_world_lines": 2
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(clay seal) [numbered sample bin]\n  OBSERVE({Soren}): loc(clay seal, numbered sample bin) [certain]\n\nENV QUERY: loc(clay seal)\n  DERIVE: numbered sample bin [certain]\n</thought>\n\nSoren will search for the clay seal in the numbered sample bin."
+        }
+      ]
+    }
+  },
+  {
+    "benchmark": "fresh",
+    "model": "Qwen3.5-4B v3 SFT",
+    "overall": {
+      "total": 120,
+      "neural_correct": 73,
+      "exec_parsed": 68,
+      "exec_exact_correct": 2,
+      "exec_correct": 32,
+      "both_right": 32,
+      "reasoning_recovered": 0,
+      "grounding_error": 47,
+      "grounding_parse_fail": 26,
+      "grounding_wrong_world": 21,
+      "neural_only_right": 41,
+      "neural_only_parse_fail": 26,
+      "neural_only_exec_mismatch": 15,
+      "neural_acc": 60.8,
+      "exec_acc": 26.7,
+      "exec_exact_acc": 1.7,
+      "exec_parse_rate": 56.7,
+      "delta_pts": -34.2,
+      "hybrid_fallback_acc": 48.3,
+      "share_errors_reasoning": 0.0,
+      "share_errors_grounding": 100.0
+    },
+    "by_bucket": {
+      "exploretom_fresh_naturalistic": {
+        "total": 60,
+        "neural_correct": 33,
+        "exec_parsed": 32,
+        "exec_exact_correct": 1,
+        "exec_correct": 17,
+        "both_right": 17,
+        "reasoning_recovered": 0,
+        "grounding_error": 27,
+        "grounding_parse_fail": 15,
+        "grounding_wrong_world": 12,
+        "neural_only_right": 16,
+        "neural_only_parse_fail": 13,
+        "neural_only_exec_mismatch": 3,
+        "neural_acc": 55.0,
+        "exec_acc": 28.3,
+        "exec_exact_acc": 1.7,
+        "exec_parse_rate": 53.3,
+        "delta_pts": -26.7,
+        "hybrid_fallback_acc": 50.0,
+        "share_errors_reasoning": 0.0,
+        "share_errors_grounding": 100.0
+      },
+      "exploretom_fresh_structured": {
+        "total": 60,
+        "neural_correct": 40,
+        "exec_parsed": 36,
+        "exec_exact_correct": 1,
+        "exec_correct": 15,
+        "both_right": 15,
+        "reasoning_recovered": 0,
+        "grounding_error": 20,
+        "grounding_parse_fail": 11,
+        "grounding_wrong_world": 9,
+        "neural_only_right": 25,
+        "neural_only_parse_fail": 13,
+        "neural_only_exec_mismatch": 12,
+        "neural_acc": 66.7,
+        "exec_acc": 25.0,
+        "exec_exact_acc": 1.7,
+        "exec_parse_rate": 60.0,
+        "delta_pts": -41.7,
+        "hybrid_fallback_acc": 46.7,
+        "share_errors_reasoning": 0.0,
+        "share_errors_grounding": 100.0
+      }
+    },
+    "examples": {
+      "reasoning_recovered": [],
+      "grounding_error": [
+        {
+          "id": "exploretom_fresh_prose_00",
+          "bucket": "exploretom_fresh_naturalistic",
+          "gold": "striped hatbox",
+          "exec_pred": "bag_crimson_velvet",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 3,
+            "query_obj": "locket",
+            "query_chain": []
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(locket, trunk_steamer_wardrobe) [certain]\n  HEAR(Chlo\u00e9, Idris, ornate_trunk) [certain]\n  HEAR(Idris, Chlo\u00e9, ornate_trunk) [certain]\n  OVERRIDE loc(locket, hatbox_striped) [certain]\n  HEAR(Margot, Idris, ornate_trunk) [certain]\n  OVERRIDE loc(locket, bag_crimson_velvet) [certain]\n  HEAR(Chlo\u00e9, Idris, bag_crimson_velvet) [certain]\n\nQUERY: loc(locket, ?) IN ENV WORLD\n  DERIVE: bag_crimson_velvet [certain]\n</thought>\n\nMargot will search for the silver stage locket in the crimson velvet bag."
+        },
+        {
+          "id": "exploretom_fresh_struct_10",
+          "bucket": "exploretom_fresh_structured",
+          "gold": "insulated battery box",
+          "exec_pred": "case_emergency_orange",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 21,
+            "query_obj": "card",
+            "query_chain": []
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(card, drawer_steel) [certain]\n  OBSERVE({Talia}, loc(card, drawer_steel)) [certain]\n  OBSERVE({Bryn}, loc(card, drawer_steel)) [certain]\n  OVERRIDE loc(card, battery_box_insulated) [certain]\n  OBSERVE({Talia}, loc(card, battery_box_insulated)) [certain]\n  OBSERVE({Nikhil}, loc(card, battery_box_insulated)) [certain]\n  leaves(Talia, hut_instrument) [certain]\n  enters(Bryn, hut_instrument) [certain]\n  OVERRIDE loc(card, drawer_steel) [certain]\n  OBSERVE({Bryn}, loc(card, drawer_steel)) [certain]\n  OBSERVE({Nikhil}, loc(card, drawer_steel)) [certain]\n  OVERRIDE loc(card, battery_box_insulated) [certain]\n  OBSERVE({Bryn}, loc(card, battery_box_insulated)) [certain]\n  O"
+        },
+        {
+          "id": "exploretom_fresh_prose_10",
+          "bucket": "exploretom_fresh_naturalistic",
+          "gold": "insulated battery box",
+          "exec_pred": "emergency_case",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 22,
+            "query_obj": "card",
+            "query_chain": []
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(card, drawer) [certain]\n  OVERRIDE loc(card, battery_box) [certain]\n  OBSERVE({Talia, Bryn, Nikhil}, loc(card, battery_box)) [certain]\n  leaves(Talia, hut) [certain]\n  OVERRIDE loc(card, drawer) [certain]\n  OBSERVE({Bryn, Nikhil}, loc(card, drawer)) [certain]\n  leaves(Talia, hut) [certain]\n  OVERRIDE loc(card, drawer) [certain]\n  OBSERVE({Bryn, Nikhil}, loc(card, drawer)) [certain]\n  leaves(Talia, hut) [certain]\n  OVERRIDE loc(card, battery_box) [certain]\n  OBSERVE({Bryn, Nikhil}, loc(card, battery_box)) [certain]\n  leaves(Talia, hut) [certain]\n  OVERRIDE loc(card, drawer) [certain]\n  OBSERVE({Bryn, Nikhil}, loc(card, drawer)) [certain]\n  leaves(Talia, hut) [certai"
+        }
+      ],
+      "neural_only_right": [
+        {
+          "id": "exploretom_fresh_struct_00",
+          "bucket": "exploretom_fresh_structured",
+          "gold": "striped hatbox",
+          "exec_pred": "hatbox_striped",
+          "parsed": true,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 13,
+            "query_obj": "locket_silver_stage",
+            "query_chain": []
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(locket_silver_stage, trunk_steamer_wardrobe) [certain]\n  loc(trunk_steamer_wardrobe, mezzanine_wardrobe) [certain]\n  leaves(Chlo\u00e9, mezzanine_wardrobe) [certain]\n  OVERRIDE loc(locket_silver_stage, hatbox_striped) [certain]\n  loc(hatbox_striped, mezzanine_wardrobe) [certain]\n  OVERRIDE loc(locket_silver_stage, bag_velvet_crimson) [certain]\n  loc(bag_velvet_crimson, mezzanine_wardrobe) [certain]\n  OBSERVE(Margot, OVERRIDE loc(locket_silver_stage, bag_velvet_crimson)) [certain]\n  enters(Chlo\u00e9, mezzanine_wardrobe) [certain]\n  OVERRIDE loc(locket_silver_stage, trunk_steamer_wardrobe) [certain]\n  loc(trunk_steamer_wardrobe, mezzanine_wardrobe) [certain]\n  OBSERVE(Margot,"
+        },
+        {
+          "id": "exploretom_fresh_struct_02",
+          "bucket": "exploretom_fresh_structured",
+          "gold": "numbered sample bin",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": true,
+            "events_executed": 12,
+            "query_obj": "Tariq",
+            "query_chain": [
+              "Soren"
+            ]
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(clay_seal, numbered_sample_bin) [certain]\n  loc(numbered_sample_bin, supply_trailer) [certain]\n  OVERRIDE loc(clay_seal, numbered_sample_bin) [certain]\n  OVERRIDE loc(numbered_sample_bin, supply_trailer) [certain]\n  HEAR(Soren, Tariq, loc(clay_seal, numbered_sample_bin)) [certain]\n  OBSERVE(Helena, loc(clay_seal, numbered_sample_bin)) [certain]\n  OVERRIDE loc(clay_seal, numbered_sample_bin) [certain]\n  OVERRIDE loc(numbered_sample_bin, supply_trailer) [certain]\n  HEAR(Soren, Tariq, loc(clay_seal, numbered_sample_bin)) [certain]\n  OBSERVE(Helena, loc(clay_seal, numbered_sample_bin)) [certain]\n  leaves(Tariq, supply_trailer) [certain]\n  OVERRIDE loc(Tariq, supply_tra"
+        },
+        {
+          "id": "exploretom_fresh_struct_04",
+          "bucket": "exploretom_fresh_structured",
+          "gold": "striped hatbox",
+          "exec_pred": null,
+          "parsed": false,
+          "dbg": {
+            "parsed": false,
+            "reason": "missing_world_or_query",
+            "n_world_lines": 13
+          },
+          "generation_head": "<thought>\nENV WORLD:\n  loc(locket(silver_stage), hatbox(striped)) [certain]\n  loc(hatbox(striped), wardrobe_mezzanine) [certain]\n  OBSERVE({Idris}, loc(locket(silver_stage), hatbox(striped))) [certain]\n  OVERRIDE loc(locket(silver_stage), trunk(steamer_wardrobe)) [certain]\n  loc(trunk(steamer_wardrobe), wardrobe_mezzanine) [certain]\n  OBSERVE({Idris}, loc(locket(silver_stage), trunk(steamer_wardrobe))) [certain]\n  OVERRIDE loc(locket(silver_stage), hatbox(striped)) [certain]\n  loc(hatbox(striped), wardrobe_mezzanine) [certain]\n  OBSERVE({Idris}, loc(locket(silver_stage), hatbox(striped))) [certain]\n  OVERRIDE loc(locket(silver_stage), basement(prop)) [certain]\n  OVERRIDE loc(hatbox(striped),"
+        }
+      ]
+    }
+  }
+]

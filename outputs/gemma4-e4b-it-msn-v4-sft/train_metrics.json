@@ -1,0 +1,18 @@
+{
+  "model_id": "google/gemma-4-E4B-it",
+  "dataset": "data/exp_msn_v4.jsonl",
+  "num_examples": 1400,
+  "epochs": 1,
+  "max_steps": -1,
+  "global_step": 88,
+  "training_loss": 0.2495427147950977,
+  "trainable_params": 34881536,
+  "total_params": 7975982368,
+  "trainable_pct": 0.4373,
+  "use_dora": false,
+  "use_chat_template": true,
+  "completion_only_loss": true,
+  "elapsed_sec": 922.7,
+  "gpu": "NVIDIA L4",
+  "peak_vram_gb": 9.51
+}

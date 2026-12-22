@@ -1,0 +1,84 @@
+{
+  "model_id": "google/gemma-4-E4B-it",
+  "adapter_dir": "/content/work/outputs/gemma4-e4b-it-msn-v4-grpo",
+  "baseline_label": "it_msn_v4_grpo",
+  "temperature": 0.6,
+  "max_retries": 4,
+  "elapsed_sec": 1641.9,
+  "failed_greedy_count": 57,
+  "recovered_syntax_count": 18,
+  "extra_samples_total": 198,
+  "avg_samples_per_prompt": 2.1,
+  "before_greedy": {
+    "overall": {
+      "n": 180,
+      "exact_acc_pct": 38.33,
+      "head_noun_acc_pct": 45.0,
+      "valid_msn_pct": 68.33,
+      "closed_thought_pct": 96.11,
+      "faithfulness_pct": 94.44
+    },
+    "buckets": {
+      "exploretom_naturalistic": {
+        "n": 60,
+        "exact_acc_pct": 31.67,
+        "head_noun_acc_pct": 43.33,
+        "valid_msn_pct": 61.67,
+        "closed_thought_pct": 96.67,
+        "faithfulness_pct": 96.15
+      },
+      "exploretom_structured": {
+        "n": 60,
+        "exact_acc_pct": 48.33,
+        "head_noun_acc_pct": 56.67,
+        "valid_msn_pct": 63.33,
+        "closed_thought_pct": 96.67,
+        "faithfulness_pct": 88.68
+      },
+      "hitom_all": {
+        "n": 60,
+        "exact_acc_pct": 35.0,
+        "head_noun_acc_pct": 35.0,
+        "valid_msn_pct": 80.0,
+        "closed_thought_pct": 95.0,
+        "faithfulness_pct": 98.25
+      }
+    }
+  },
+  "after_reject_resample": {
+    "overall": {
+      "n": 180,
+      "exact_acc_pct": 39.44,
+      "head_noun_acc_pct": 47.22,
+      "valid_msn_pct": 78.33,
+      "closed_thought_pct": 98.33,
+      "faithfulness_pct": 96.41
+    },
+    "buckets": {
+      "exploretom_naturalistic": {
+        "n": 60,
+        "exact_acc_pct": 35.0,
+        "head_noun_acc_pct": 51.67,
+        "valid_msn_pct": 68.33,
+        "closed_thought_pct": 100.0,
+        "faithfulness_pct": 96.36
+      },
+      "exploretom_structured": {
+        "n": 60,
+        "exact_acc_pct": 46.67,
+        "head_noun_acc_pct": 53.33,
+        "valid_msn_pct": 73.33,
+        "closed_thought_pct": 96.67,
+        "faithfulness_pct": 96.23
+      },
+      "hitom_all": {
+        "n": 60,
+        "exact_acc_pct": 36.67,
+        "head_noun_acc_pct": 36.67,
+        "valid_msn_pct": 93.33,
+        "closed_thought_pct": 98.33,
+        "faithfulness_pct": 96.61
+      }
+    }
+  }
+}

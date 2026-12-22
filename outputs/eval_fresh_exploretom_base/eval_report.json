@@ -1,0 +1,31 @@
+{
+  "control": {
+    "model": "control",
+    "elapsed_sec": 803.1,
+    "buckets": {
+      "exploretom_fresh_structured": {
+        "n": 60,
+        "closed_thought_pct": 100.0,
+        "accuracy_pct": 55.0,
+        "msn_syntax_valid_pct": 0.0,
+        "faithfulness_pct": null,
+        "literal_traps": 0
+      },
+      "exploretom_fresh_naturalistic": {
+        "n": 60,
+        "closed_thought_pct": 96.67,
+        "accuracy_pct": 46.67,
+        "msn_syntax_valid_pct": 0.0,
+        "faithfulness_pct": null,
+        "literal_traps": 0
+      }
+    },
+    "overall": {
+      "n": 120,
+      "closed_thought_pct": 98.33,
+      "accuracy_pct": 50.83,
+      "msn_syntax_valid_pct": 0.0,
+      "faithfulness_pct": null
+    }
+  }
+}

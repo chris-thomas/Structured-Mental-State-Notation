@@ -1,0 +1,930 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[margin=0.58in,top=0.51in,bottom=0.51in,columnsep=0.22in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{natbib}
+
+\captionsetup{font=small,labelfont=bf,skip=3pt}
+\setlength{\textfloatsep}{7pt plus 1.5pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 1.5pt minus 2pt}
+\setlength{\dblfloatsep}{6pt plus 1.5pt minus 2pt}
+\setlist[itemize]{leftmargin=1.15em,itemsep=1.5pt,topsep=2.5pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.25em,itemsep=1.5pt,topsep=2.5pt,parsep=0pt}
+
+\definecolor{calloutbg}{HTML}{F4F6F9}
+
+\newcommand{\storybox}[1]{%
+  \par\smallskip\noindent
+  \colorbox{calloutbg}{%
+    \parbox{\dimexpr\columnwidth-2\fboxsep\relax}{%
+      \small #1%
+    }%
+  }\par\smallskip
+}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  frame=single,
+  rulecolor=\color{black!25},
+  backgroundcolor=\color{black!3},
+  breaklines=true,
+  columns=fullflexible,
+  aboveskip=2pt,
+  belowskip=2pt,
+  xleftmargin=3pt,
+  xrightmargin=3pt,
+}
+
+\title{\vspace{-1.4em}\Large\textbf{Structured Mental-State Notation for Small Language Models}}
+
+\author{
+  \normalsize\textbf{Christopher D Thomas}\\
+  \small Independent Researcher\\
+  \small\texttt{cdt@christhomas.co.uk} \quad|\quad Code and logs: \href{https://github.com/chris-thomas/Structured-Mental-State-Notation}{\texttt{github.com/chris-thomas/Structured-Mental-State-Notation}}\\
+  \small Preprint \quad|\quad December 2026
+}
+\date{\vspace{-1.8em}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When a small language model reasons in free-form English, nobody can check the reasoning mechanically. The model can state one belief halfway through and answer with another, and when it is confused it still writes fluent, confident prose. We revive John Barnden's ATT-Meta representation of mental states as MSN-Lite, a compact notation that a model writes as its scratchpad and that a Python script can check. We ask what that checkability buys, not whether it beats strong baselines.
+
+We test two 4B-parameter models (Gemma 4 E4B and Qwen3.5-4B) on three development sets used for error diagnosis (210 internal problems, 180 public \textsc{Hi-ToM}/\textsc{ExploreToM} problems and 120 freshly generated \textsc{ExploreToM} stories) plus two strictly untouched external test suites (a 120-story blind \textsc{ExploreToM} holdout and 2,000 items from Fixed \& Disambiguated ToMi and its $D_1$--$D_3$ story-structure sets), with paired bootstrap 95\% confidence intervals throughout. We report three findings. First, the belief format governs deep reasoning. Writing nested beliefs as flat paths (\texttt{BEL[A > B > C]}) instead of nested brackets raises 5th-order accuracy from 31.4\% to 85.7\% (+54.3 points, 95\% CI [+34.3, +74.3]). A 2$\times$2 factorial ablation isolates flat paths alone as the driver (+51.4 points without the English anchor, +62.9 points with it, both $p{<}0.0001$; anchor alone gives $-8.6$ to +2.9 points, within noise). Second, verification gives a free error signal and reveals a large faithfulness gap. When the notation comes out broken, accuracy is 22--40 points lower across every tested checkpoint (all 95\% CIs above zero), so a pure grammar check (with no solver error messages and no labels) can drive resampling without extra training. After reinforcement learning with code-computed rewards, the final answer agrees with the scratchpad's conclusion 94.4--98.3\% of the time on external sets, yet that conclusion follows from the scratchpad's own logged events only 58.3--60.6\% of the time. Answer-level faithfulness checks miss this 35--40 point gap. Third, moving the logic into Python isolates reading as the bottleneck. Prompting untrained Gemma \texttt{-it} with three MSN-Lite examples and an exact belief executor solves all 105 deep (3rd--5th-order) chains with zero fine-tuning (Qwen3.5-4B v5 reaches 78.6\% on 4th/5th order). Between 84.6\% and 100\% of the remaining external errors stay wrong under exact execution, so they come from misreading the story.
+
+Untrained instruct models remain best on raw accuracy (Qwen3.5-4B reaches 92.2\% public external and 94.2--95.0\% on fresh \textsc{ExploreToM}; Gemma \texttt{-it} reaches 95.0--95.8\%). Narrow fine-tuning hurts English reasoning and MSN-Lite alike, and a gentle replay ablation (4$\times$ lower learning rate plus 1:1 general instruction replay) did not eliminate the drop. On the untouched 120-story blind holdout, bounded thinking and typed slots (v5.1) gave no gain over direct parsing on 335-word literary prose (56.7--58.3\% vs.\ 55.0--60.0\%), 32--38 points below plain neural reasoning (90.0--95.0\%). Formal scratchpads fit best where auditability and escalation on uncertainty matter. The main remaining problem is turning literary prose into events.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Consider a simple story:
+
+\storybox{%
+Anna, Ben and Cara are in the kitchen. Anna puts the key in the drawer. Cara leaves. Anna moves the key to the box while Ben watches.\\[2pt]
+\emph{Where does Ben think Cara thinks the key is?}%
+}
+
+The answer is the drawer: Ben saw Cara leave before the key moved. This is a \emph{2nd-order} Theory-of-Mind (ToM) question, a belief about a belief. Questions like this get much harder as the nesting deepens (``Where does Anna think Ben thinks Cara thinks Dan thinks Eve thinks\ldots?''), and small language models struggle with them.
+
+The usual tool for multi-step questions is Chain-of-Thought (CoT) \citep{wei2022cot}: the model writes out its reasoning before answering. In English, that reasoning has three problems. First, it cannot be checked mechanically, so nothing tells you whether the reasoning supports the answer. Second, perspectives blur at four or five levels of nesting, where ``who believes what'' gets tangled in prose. Third, confusion is invisible, because a lost model writes text that sounds just as confident as a correct one.
+
+Symbolic AI worked on these problems decades ago. John Barnden's ATT-Meta system \citep{barnden1994attmeta,barnden2001attmeta,barnden2008metaphor} gave each agent a separate ``belief space'' and handled metaphors for the mind (``she pushed the thought out of her head'') inside sealed ``pretence'' spaces. We turn those ideas into MSN-Lite, a small notation that a 4B model can learn to write and that two scripts can check: \texttt{validate\_msn.py} checks the grammar and whether the final answer matches the scratchpad's conclusion, while \texttt{execute\_msn.py} recomputes every belief exactly from the scratchpad's list of events.
+
+The architecture we use (a language model that produces a symbolic belief state for code to check or execute) builds on established work, especially SymbolicToM and the translate-then-solve methods (Section~\ref{sec:related}). Our contributions come from having the small model write that structure itself, as text:
+\begin{enumerate}
+  \item Format governs deep reasoning (Section~\ref{sec:format}): flat belief paths beat nested brackets by 54 points at 5th order, with the same model and data.
+  \item A grammar check is a free error signal (Section~\ref{sec:verification}): without labels or solver feedback, broken syntax predicts errors by 22--40 points across every checkpoint we tested, enough to drive resampling without training; adding a question-to-query depth check closes a blind spot where syntactically valid traces silently drop nesting levels.
+  \item Answer-level faithfulness hides a 35--40 point gap (Section~\ref{sec:verification}): answers match their conclusions 94--98\% of the time on external sets, but conclusions follow from the trace's own events only 58--61\% of the time.
+  \item Symbolic offload isolates reading as the bottleneck (Section~\ref{sec:offload}): with exact logic, untrained Gemma \texttt{-it} solves all 105 deep (3rd--5th-order) chains with zero training, and an untouched blind holdout confirms that misreading literary prose is the main remaining limit.
+  \item Fine-tuning damage is not specific to the notation (Section~\ref{sec:verification}): matched English CoT controls lose as much external accuracy as MSN-Lite. A replay ablation at 4$\times$ lower learning rate does not prevent the drop, consistent with \citet{sarangi-salam-2026-small}.
+\end{enumerate}
+
+Deep 5th-order puzzles are rare in day-to-day software; the practical need is auditability and knowing when a small model is lost. Two settings make this concrete. One is multi-agent coordination and privacy boundaries, where an assistant tracking what User~A or Agent~B is allowed to know must not leak privileged facts across contexts and needs an inspectable record of who saw what. The other is high-stakes handoffs (clinical triage, compliance checks and negotiation), where a small local model should abstain or escalate to a human or larger model when its structured trace breaks rather than output fluent, confident prose, and should leave a log whose conclusion can be verified against the recorded evidence.
+
+We release all code, non-ToMi generations and evaluation sets (keeping ToMi traces out of the public repository per \citealt{sclar-etal-2023-minding}). The whole project, covering 16 trained models (including the replay and 2$\times$2 factorial ablations) and more than 18,000 evaluations, cost about \$19.03 of Colab GPU time.
+
+\section{A worked example}
+\label{sec:example}
+
+Here is what the model writes for the story above, in MSN-Lite (illustrative, in the v4 format):
+
+\noindent\begin{minipage}{\columnwidth}
+\begin{lstlisting}[caption={Illustrative MSN-Lite v4 trace for the Anna, Ben and Cara story.},label={lst:worked}]
+<thought>
+ENV WORLD:
+  loc(key, drawer) [certain]
+  OBSERVE({Anna, Ben, Cara}, loc(key, drawer)) [certain]
+  leaves(Cara, kitchen) [certain]
+  OVERRIDE loc(key, box) [certain]
+  OBSERVE({Anna, Ben}, loc(key, box)) [certain]
+  NOT_OBSERVED({Cara}, loc(key, box))
+
+ENV BEL[Ben > Cara]:
+  Ben thinks Cara thinks the key is in the drawer
+    -> loc(key, drawer) [certain]
+
+QUERY: loc(key, ?) IN ENV BEL[Ben > Cara]
+DERIVE: drawer [certain]
+</thought>
+Ben thinks Cara thinks the key is in the drawer.
+\end{lstlisting}
+\end{minipage}
+\smallskip
+
+Read from top to bottom, \texttt{ENV WORLD:} lists what actually happened, with explicit witness lines (\texttt{OBSERVE}, \texttt{NOT\_OBSERVED}). \texttt{ENV BEL[Ben > Cara]:} opens a separate space for what Ben thinks Cara thinks, with the \texttt{>} path reading left to right. \texttt{QUERY:} and \texttt{DERIVE:} state the question and the scratchpad's conclusion, and the final line after \texttt{</thought>} gives the answer in plain English.
+
+Because this is structured, three checks run automatically, with no human and no second LLM (Table~\ref{tab:checks}). An English CoT trace offers none of these. The rest of the paper asks what each check is worth.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Automated checks unlocked by MSN-Lite.}
+\label{tab:checks}
+\begin{tabularx}{\columnwidth}{@{}lXl@{}}
+\toprule
+\textbf{Check} & \textbf{Question it answers} & \textbf{Tool} \\
+\midrule
+Syntax & Is the trace well-formed? & \texttt{validate\_msn.py} \\
+Faithfulness & Does the final answer match \texttt{DERIVE:}? & \texttt{validate\_msn.py} \\
+Event consistency & Does \texttt{DERIVE:} follow from \texttt{ENV WORLD:}? & \texttt{execute\_msn.py} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Terms used in this paper}
+\label{sec:terms}
+
+Table~\ref{tab:glossary} defines the technical terms used throughout the paper.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Glossary of terms used in this paper.}
+\label{tab:glossary}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Term} & \textbf{Meaning} \\
+\midrule
+ToM order & How many beliefs are nested. ``Where does Anna think the key is?'' is 1st order. Add one ``thinks'' per extra level. \\
+Base / \texttt{-it} & \texttt{gemma-4-E4B} is the pretrained model. \texttt{gemma-4-E4B-it} has also had Google's instruction tuning. \\
+Zero-shot & Using a model as released, with no fine-tuning on our data. \\
+SFT & Supervised fine-tuning: training on example inputs and the outputs we want. \\
+LoRA / QLoRA / QDoRA & Fine-tuning only a small add-on to the model, here with the main weights compressed to 4 bits. QDoRA is a variant \citep{liu2024dora}. \\
+GRPO (RLVR) & Reinforcement learning \citep{shao2024deepseekmath}: the model tries several answers, a script scores each one and training nudges the model toward higher-scoring answers. ``RLVR'' means the rewards are computed by code, not judged by another model. \\
+English CoT (control) & A model fine-tuned on the same questions, but reasoning in English instead of MSN-Lite. \\
+In-distribution / OOD & Test items like the training items, vs.\ out-of-distribution items that differ from them (deeper nesting, new story styles). \\
+Fail-closed scoring & If the model never closes its \texttt{</thought>} block, the item scores zero. \\
+Exact / head-noun acc. & Exact needs the full answer (``khaki canvas satchel''). Head-noun accepts the main noun (``satchel''). \\
+Faithfulness & The final answer matches the scratchpad's \texttt{DERIVE:} line. \\
+Event consistency & Re-running the scratchpad's own events through the executor gives the same answer as \texttt{DERIVE:}. \\
+Reject-and-Resample & If a trace fails the syntax check, sample up to 4 new ones and keep the first valid one. No answer labels are used. \\
+\textsc{Hi-ToM} / \textsc{ExploreToM} & Public ToM benchmarks. \textsc{Hi-ToM} \citep{wu2023hitom} has multi-agent stories with distractors, up to 4th order. \textsc{ExploreToM} \citep{sclar2024exploretom} has short structured stories and longer naturalistic prose versions. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\section{Related work}
+\label{sec:related}
+
+The closest prior system for symbolic belief tracking in ToM is SymbolicToM \citep{sclar-etal-2023-minding}, a plug-and-play, decoding-time method that improves off-the-shelf language models' ToM without extra supervision. It keeps a graph for each character's beliefs, and further graphs for what one character believes another believes, up to a user-chosen depth $m$. Memory grows exponentially with $m$, and the experiments use $m{=}2$. The graphs are built sentence by sentence by a fixed pipeline: an NLI model detects contradictions, a language model rewrites each sentence as a resulting state, OpenIE extracts triples and who witnessed an event is inferred from graph connectivity (shared locations). To answer a question, SymbolicToM picks the relevant graph, rebuilds the story sentences it contains and has the language model answer from them. Evaluated on ToMi and on variants with altered story structure, it improved robustness over supervised baselines, and the authors found spurious patterns in existing ToM benchmarks that make out-of-distribution evaluation important. SimToM \citep{wilf-etal-2024-think} is a lighter two-stage prompting method: the model first filters the story down to what the queried character knows, then answers from that filtered story, with no training. Decompose-ToM \citep{sarangi-etal-2025-decompose} recursively simulates each character's perspective by splitting the problem into four simpler steps: identifying the subject, reframing the question, updating the world state and tracking who knows what.
+
+MSN-Lite shares the core idea of SymbolicToM: an explicit, nested belief state kept separate for each character. It differs in four ways. First, the model writes the structure itself, as text, instead of a fixed NLI + LM + OpenIE extraction pipeline building it, which is what makes our syntax signal and event-consistency check possible. Second, observation and non-observation are written explicitly (\texttt{OBSERVE}/\texttt{NOT\_OBSERVED}, \texttt{SECRET\_OBSERVE}) rather than inferred from graph connectivity. Third, flat \texttt{BEL[A > B > C]} paths add one line per nesting level instead of a new graph per character tuple, letting us test chains up to depth 5. Fourth, in our hard-offload mode the answer is computed deterministically by \texttt{execute\_msn.py}, not generated by a language model from filtered sentences. Our \texttt{OBSERVE}/\texttt{NOT\_OBSERVED} record plays the role of SimToM's perspective filter, and the executor applies it deterministically.
+
+Our hard-offload track follows an established translate-then-solve pattern. PAL \citep{gao2023pal} has the model write a program that a Python interpreter runs. Faithful CoT \citep{lyu-etal-2023-faithful} splits reasoning into translation into a symbolic chain (for example Python, Datalog or PDDL) and execution by a deterministic solver, so the answer follows from the chain by construction. Logic-LM \citep{pan-etal-2023-logic} translates problems for a symbolic solver and adds a self-refinement step that uses the solver's error messages to revise the formalisation. LINC \citep{olausson-etal-2023-linc} uses the model as a semantic parser into first-order logic for a theorem prover. For uncertainty in formal generation, \citet{ganguly2025grammars} fit probabilistic context-free grammars (PCFGs) to LLM-generated formal specifications to measure grammar-aware uncertainty where token entropy fails. Logic-LM's self-refinement is the closest precedent for our Reject-and-Resample decoding. Ours is narrower and simpler: we use only a binary grammar check, with no solver error messages, no PCFG model and no answer labels, and measure how strongly that check predicts accuracy (22--40 points, Table~\ref{tab:signal}). We apply the translate-then-solve pattern to nested beliefs and use it to separate the two error sources: once the logic is exact, nearly all remaining errors come from misreading the story.
+
+Two recent studies train small models for ToM. \citet{lu2025tom} apply RL and SFT to models from 0.5B to 7B parameters. For 7B models, RL improved accuracy and produced more interpretable belief-tracking reasoning. Models of 3B or smaller showed ``reasoning collapse'', reaching high accuracy with much shorter, less meaningful responses. SFT often matched or beat RL on accuracy. \citet{sarangi-salam-2026-small} find that small models trained with RL with verifiable rewards improve in distribution but fail to transfer to unseen ToM tasks. Our 4B results agree with the second finding: narrow fine-tuning, whether SFT or GRPO and whether in English or MSN-Lite, raised internal accuracy but lowered accuracy on external and freshly generated stories, and lightweight replay did not prevent it.
+
+Work on chain-of-thought faithfulness motivates our event-consistency audit. \citet{turpin2023language} show that biasing features in a prompt change a model's answers while its CoT explanation fails to mention them. \citet{lanham2023measuring} intervene on the CoT (for example by adding mistakes or paraphrasing) and find that how much models rely on their CoT varies widely by task, and that larger models often reason less faithfully. \citet{yee2024dissociation} show that LLMs sometimes recover from scratchpad errors \emph{unfaithfully}, reaching the right final answer despite invalid intermediate steps, so answer generation and scratchpad reasoning can decouple. Faithful CoT \citep{lyu-etal-2023-faithful} and SymbCoT \citep{xu-etal-2024-faithful} address this by translating premises into symbolic steps checked or executed by a verifier. Most faithfulness checks on LLM-computed traces, including our own \texttt{DERIVE:}-to-answer check, only test the final link. MSN-Lite lets us also execute the trace's own logged \texttt{ENV WORLD:} events to test whether \texttt{DERIVE:} follows from them. The 35--40 point gap between the two on external sets (94--98\% answer-level faithfulness vs.\ 58--61\% event consistency) is a direct measurement of trace-vs.-answer decoupling in a structured setting.
+
+Finally, Barnden's ATT-Meta \citep{barnden1994attmeta,barnden2001attmeta,barnden2008metaphor} combined simulative reasoning about nested beliefs with metaphor-based reasoning in sealed pretence spaces. We adapt both. None of the systems above use pretence spaces for figurative mental-state language.
+
+\section{The notation and how it evolved}
+\label{sec:notation}
+
+\subsection{MSN-Lite in five parts}
+We call it MSN-Lite (\emph{Mental-State Notation, Lite}) because it cuts ATT-Meta down to the smallest set of parts a 4B model can write reliably while staying strict enough to check:
+\begin{enumerate}
+  \item Separate belief spaces: \texttt{ENV WORLD:} holds reality, \texttt{ENV BEL[A]:} holds $A$'s beliefs and \texttt{ENV BEL[A > B > C]:} holds what $A$ thinks $B$ thinks $C$ thinks.
+  \item Certainty tags: every statement ends in \texttt{[certain]}, \texttt{[presumed]}, \texttt{[possible]}, \texttt{[negated]} or (from v4) \texttt{[deceptive]}.
+  \item Grouped events: \texttt{OBSERVE(\{A, B\}, p)}, \texttt{NOT\_OBSERVED(\{C\}, p)}, \texttt{OVERRIDE} and \texttt{HEAR}, extended in v4 with \texttt{TELL(A, B, p) [deceptive]}, \texttt{DISTRUST(B, A)} and \texttt{SECRET\_OBSERVE(B, p)}, and in v5.1 with separate \texttt{in\_room} and \texttt{loc} slots.
+  \item Pretence spaces for metaphors: a figurative remark is reasoned about inside \texttt{PRETENCE(metaphor): ... MAP\_OUT -> ENV BEL[A > B]:}, so its literal reading cannot leak into the conclusions.
+  \item Query and conclusion: \texttt{QUERY: ... IN ENV ...} followed by \texttt{DERIVE: value [tag]}.
+\end{enumerate}
+
+\subsection{Six versions, each fixing one diagnosed failure}
+We built MSN-Lite by reading the model's raw outputs after each version and fixing the most common failure (Table~\ref{tab:versions}). Versions v1--v4 use soft verification, where the model is fine-tuned to do the belief reasoning inside a checked scratchpad. Versions v5--v5.1 use hard offload, which is also the cheapest version of the idea: prompting an untrained model with three MSN-Lite examples so the model only parses and Python reasons (Figure~\ref{fig:pipeline}). In both regimes, the simplest neural baseline (untrained \texttt{Qwen3.5-4B}) wins on raw accuracy (92.2\% public external, 94.2--95.0\% fresh \textsc{ExploreToM}), which is why our question is what verification and offload buy rather than claiming to beat strong general baselines.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.84\textwidth]{figures/fig0_pipeline.pdf}
+  \caption{Two-track MSN-Lite architecture. Track A (Soft Verification, v1--v4): a fine-tuned 4B LLM computes beliefs inside \texttt{<thought>}, while \texttt{validate\_msn.py} checks grammar and faithfulness and triggers Reject-and-Resample on syntax failure. Track B (Hard Symbolic Offload, v5/v5.1): a frozen 4B LLM acts strictly as a reader emitting \texttt{ENV WORLD:} + \texttt{QUERY:}, executed deterministically by \texttt{execute\_msn.py}, isolating the grounding boundary.}
+  \label{fig:pipeline}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\caption{Six versions of MSN-Lite (v1 $\to$ v5.1). Each iteration targets one failure diagnosed from raw traces.}
+\label{tab:versions}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Ver.} & \textbf{What changed} & \textbf{Failure it fixed} \\
+\midrule
+v1 & One \texttt{OBSERVE} per agent, 512-tok cap & (starting point) \\
+v2 & Grouped \texttt{OBSERVE(\{...\})}, full names & Too long to finish; alias drift \\
+v3 & Flat \texttt{BEL[A > B > C]} + 1-line anchor & Miscounted nested brackets \\
+v4 & Deception, \texttt{SECRET\_OBS}, verbatim, GRPO & Missing events; shortened names \\
+v5 & Frozen parser $\to$ \texttt{execute\_msn.py} & SFT damage; deep-recursion errors \\
+v5.1 & Bounded think, \texttt{in\_room}/\texttt{loc}, filter & Subtle cues; room overwrites \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Setup}
+\label{sec:setup}
+
+We evaluate Gemma 4 E4B in both Base and instruction-tuned (\texttt{-it}) form \citep{gemma2025gemma4} and \texttt{Qwen3.5-4B} \citep{qwen2026qwen35}, a hybrid linear-attention model. All fine-tuning uses 4-bit QLoRA (plus one QDoRA comparison) on a single GPU (NVIDIA L4 or A100). Engineering details are in Appendix~\ref{app:engineering}.
+
+Every paired fine-tuning experiment trains an English CoT control and an MSN-Lite model from the same starting weights, on the same 1,400 questions (1st--3rd order plus 12 metaphor families, 3 epochs, learning rate $2{\times}10^{-4}$). We do this for Gemma Base, Gemma \texttt{-it} (saving epoch 1 and epoch 3 to see when damage occurs) and \texttt{Qwen3.5-4B}. v4 instead trains Gemma \texttt{-it} gently for 1 epoch (learning rate $10^{-4}$) on 1,400 expanded examples, then runs 40 GRPO steps on 320 separate questions. To test whether fine-tuning damage is purely a consequence of the aggressive recipe, we also run a replay ablation on Gemma \texttt{-it}, mixing the 1,400 MSN-Lite v3 rows 1:1 with 1,400 general instruction examples from \texttt{yahma/alpaca-cleaned} (2,800 rows total) at a 4$\times$ lower learning rate ($5{\times}10^{-5}$) for 2 epochs, saving both epochs.
+
+Because our method iterates by reading raw outputs and fixing failures (v1 $\to$ v5.1), the first three benchmarks functioned as development and validation sets, not untouched test sets. Internal validation has 210 items with new names, objects and rooms: 70 in-distribution 2nd/3rd-order items, 35 unseen 4th-order, 35 unseen 5th-order and 70 metaphor items from 7 unseen metaphor families. Public external validation has 180 items: 60 \textsc{Hi-ToM} stories (orders 1--4) and 120 \textsc{ExploreToM} items (60 structured, 60 prose of 200--300 words) from the public Hugging Face release. That release was generated adversarially against \texttt{Llama-3.1-70B-Instruct} and is not the canonical test set, so we use it only as a shared stress test. Fresh \textsc{ExploreToM} \#1 has 120 items generated with the official \textsc{ExploreToM} generator across 20 unseen settings: 60 structured stories and 60 rewritten as 335-word prose by \texttt{Qwen2.5-7B-Instruct} (0\% overlap with public dumps). Because we inspected v5's prose errors here when designing v5.1, we treat it as validation for v5.1.
+
+Two further benchmarks were kept strictly untouched. Blind Holdout \#2 has 120 items generated afterward with a new seed (\texttt{4099}) across 20 disjoint settings, names, objects and containers (60 structured and 60 \texttt{Qwen2.5-7B-Instruct} prose). We never inspected it or changed prompts or code after generating it; it tests whether v5.1 and the grounding ceiling hold blindly. Our fourth external test set is ToMi (Fixed \& Disambiguated plus $D_1$--$D_3$, 2,000 items), evaluated untouched under v5 and v5.1 using \citet{sclar-etal-2023-minding}'s exact Table~5 split (600 balanced items: 100 each of 1st-order TB/FB, 2nd-order TB/FB, Reality and Memory) and Table~2 story-structure sets ($D_1$ double-room: 400; $D_2$ three active characters: 600; $D_3$ four containers: 400). Per the SymbolicToM authors' request, ToMi inputs and traces are kept out of our public repository.
+
+All evaluations use greedy decoding, up to 1,024 new tokens and fail-closed scoring. Where an English CoT or replay model omits \texttt{</thought>} despite writing the right final sentence, we also report a lenient score. Because bucket sizes are modest ($n{=}35$--$180$ on the internal and \textsc{ExploreToM} suites; up to $n{=}600$ on ToMi), we report paired bootstrap 95\% confidence intervals (10,000 resamples, \texttt{seed=42}, \texttt{eval\_bootstrap\_ci.py}) and exact two-sided McNemar $p$-values, flagging differences whose 95\% CI crosses zero as indistinguishable from sampling noise (Table~\ref{tab:full_ci}).
+
+The GRPO reward is computed entirely by code:
+{\small
+\begin{align*}
+R(y) &= 0.30\,\mathbb{I}[\text{valid}] + 0.05\,\mathbb{I}[\text{closed}] + 0.20\,\mathbb{I}[\text{faithful}] \\
+     &\quad + 1.00\,\mathbb{I}[\text{correct}] - 0.20\,\mathbb{I}[\text{trap}].
+\end{align*}}
+Here \texttt{trap} fires when the answer on a metaphor item falls into a literal-reading trap (e.g.\ treating a mental-state idiom as a physical object or action, penalised at $-0.20$ in place of the $+1.00$ correctness reward).
+
+\section{Format governs deep reasoning}
+\label{sec:format}
+
+Replacing nested brackets with flat arrow paths raised 5th-order accuracy from 31.4\% to 85.7\%, with the same model and the same data (Table~\ref{tab:format} and Figure~\ref{fig:internal}). Two problems showed up in the raw outputs.
+
+First, trace length broke v1. Writing one \texttt{OBSERVE} line per agent, per event, made traces grow with $\text{agents}\times\text{events}$, which is roughly quadratic in ToM order. On deep stories the model ran out of its 512 tokens before reaching the answer, so only 8.6\% of out-of-distribution traces finished. Grouping agents into one line per event (v2) fixed this.
+
+Second, bracket counting broke v2. v2 still wrote nested beliefs as \texttt{BEL(A, BEL(B, BEL(C, BEL(D, BEL(E)))))}. To get that right, the model must close as many brackets as it opened. Tokenizers split runs like \texttt{)))))} into chunks of varying size, and models are poor at counting them. Flat paths (\texttt{BEL[A > B > C > D > E]}, v3) remove the counting entirely: each \texttt{>} is a local step. Figure~\ref{fig:v2v3_pair} shows the same 5th-order item (\texttt{ood\_deep\_order\_059}, gold: \texttt{briefcase}) side by side: v2 drops the fifth agent (\texttt{Tara}) and miscounts closing brackets, while v3 solves it cleanly.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.485\textwidth}
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.6}{7.6}\selectfont,aboveskip=1pt,belowskip=1pt,title={\footnotesize v2 (nested brackets, invalid syntax, wrong: \texttt{canister})}]
+ENV BEL(Ruben, BEL(Owen, BEL(Sam, BEL(Zane))):
+  loc(token, canister) [certain]
+QUERY: loc(token, ?) IN
+  ENV BEL(Ruben, BEL(Owen, BEL(Sam, BEL(Zane)))).
+  DERIVE: canister [certain]
+\end{lstlisting}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}
+\begin{lstlisting}[basicstyle=\ttfamily\fontsize{6.6}{7.6}\selectfont,aboveskip=1pt,belowskip=1pt,title={\footnotesize v3 (flat path, valid syntax, correct: \texttt{briefcase})}]
+ENV BEL[Ruben > Owen > Sam > Zane > Tara]:
+  Ruben thinks Owen thinks Sam thinks Zane thinks
+  Tara thinks the token is in the briefcase
+  -> loc(token, briefcase) [certain]
+QUERY: loc(token, ?) IN
+  ENV BEL[Ruben > Owen > Sam > Zane > Tara]
+  DERIVE: briefcase [certain]
+\end{lstlisting}
+\end{minipage}
+\caption{Side-by-side 5th-order comparison on \texttt{ood\_deep\_order\_059} (gold: \texttt{briefcase}, Gemma Base). Under v2's nested parentheses, the model omits the fifth agent (\texttt{Tara}) and miscounts closing brackets; switching to v3's flat \texttt{BEL[A > B > C > D > E]} path yields valid syntax and the right answer.}
+\label{fig:v2v3_pair}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\caption{Format progression and 2$\times$2 factorial ablation on unseen OOD deep-order stories ($n{=}70$). Gemma Base unless noted.}
+\label{tab:format}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Version} & \textbf{OOD fin.} & \textbf{OOD val.} & \textbf{4th acc.} & \textbf{5th acc.} \\
+\midrule
+v1: one line per agent & 8.6\% & 8.6\% & 2.9\%\textsuperscript{\emph{a}} & --- \\
+v2: nested brackets (no anchor) & 98.6\% & 65.7\% & 71.4\% & 31.4\% \\
+v2 + anchor (nested + anchor) & 100.0\% & 100.0\%\textsuperscript{\emph{b}} & 60.0\% & 22.9\% \\
+v3 flat-only (flat, no anchor) & 98.6\% & 91.4\% & 91.4\% & \textbf{82.9\%} \\
+v3 full (flat + anchor) & 100.0\% & 98.6\% & 97.1\% & \textbf{85.7\%} \\
+v3 + QDoRA & 100.0\% & 100.0\% & 100.0\% & 91.4\% \\
+\texttt{-it} + v4 + GRPO & 100.0\% & 100.0\% & 97.1\% & 85.7\% \\
+\bottomrule
+\end{tabular}}
+\smallskip\par\noindent\parbox{\columnwidth}{\tiny\raggedright \textsuperscript{\emph{a}}v1 accuracy is on 3rd/4th order, scored fail-closed. \textsuperscript{\emph{b}}v2+anchor stayed valid by capping output at training depth 3 and dropping agents 4 and 5.}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.84\textwidth]{figures/fig1_internal_evolution.pdf}
+  \caption{Internal 210-problem benchmark progression across MSN-Lite iterations. (a) Switching from nested brackets (v2) to flat \texttt{BEL[A > B]} paths (v3) lifts unseen 5th-order accuracy by +54.3 points; 40 GRPO steps on gentle 1-epoch v4 SFT raise both 4th- and 5th-order accuracy. (b) \texttt{-it} + v4 + GRPO reaches 93.8\% strict accuracy alongside 99.5\% faithfulness.}
+  \label{fig:internal}
+\end{figure*}
+
+Because v3 originally introduced flat paths and the one-line English anchor together, we ran a 2$\times$2 factorial ablation on the same 1,400 SHA-256-matched prompts (Table~\ref{tab:format}). Flat paths alone drive almost all of the 5th-order gain: switching brackets to flat paths with no anchor raises 5th-order accuracy by +51.4 points (31.4\% $\to$ 82.9\%, 95\% CI [+31.4, +68.6], McNemar $p{<}0.0001$), and with the anchor by +62.9 points (22.9\% $\to$ 85.7\%, CI [+40.0, +82.9], $p{<}0.0001$). By contrast, adding the English anchor alone fails to help nested brackets (31.4\% $\to$ 22.9\%, $-8.6$ points, CI [$-22.9$, +5.7], $p{=}0.453$, as the model caps itself at 3rd-order depth so syntax passes while dropping agents 4 and 5) and adds only +2.9 points on top of flat paths (82.9\% $\to$ 85.7\%, CI [$-14.3$, +20.0], $p{=}1.000$; overall 210: 88.6\% $\to$ 91.9\%, +3.3 points, CI [$-1.0$, +7.6], $p{=}0.210$). The flat format also transferred to \texttt{Qwen3.5-4B} unchanged: 100.0\% valid syntax on all 210 internal items, and 99.5\% accuracy. QDoRA's 2-item edge over QLoRA at 5th order (91.4\% vs.\ 85.7\%, +5.7 points, CI [$-5.7$, +17.1], $p{=}0.625$) and its metaphor drop (77.1\% vs.\ 84.3\%, CI [$-15.7$, +1.4], $p{=}0.227$) both cross zero and are indistinguishable from sampling noise, while QDoRA ran 3.1$\times$ slower to train and 4.8$\times$ slower to evaluate, so we kept QLoRA. Forty GRPO steps on top of gentle v4 fine-tuning raised 4th-order accuracy from 85.7\% to 97.1\% (+11.4 points, CI [+2.9, +22.9]) and overall strict internal accuracy from 90.0\% to 93.8\% (+3.8 points, CI [+0.5, +7.1], Borderline at McNemar $p{=}0.0574$ in Table~\ref{tab:full_ci}), our best strict score. Appendix~\ref{app:traces} (C.1) shows the v1 length-failure traces.
+
+\section{Verification gives auditable answers and a free error signal}
+\label{sec:verification}
+
+Answer-level faithfulness hides a 35--40 point gap: on external sets, answers match \texttt{DERIVE:} 94--98\% of the time, yet \texttt{DERIVE:} follows from the scratchpad's own events only 58--61\% of the time. Meanwhile, broken syntax alone (with no solver error messages or labels) predicts errors by 22--40 points across every tested checkpoint.
+
+\subsection{Answer faithfulness versus event consistency}
+On internal items, every MSN-Lite model's final answer matched its \texttt{DERIVE:} line 99.1--100.0\% of the time. On external stories, v3 often shortened container names (``leather briefcase'' $\to$ ``briefcase''), which held faithfulness to 59.2\%. v4's verbatim containers and the faithfulness term in the GRPO reward raised \texttt{DERIVE:}-to-answer faithfulness to 94.4\% (96.4\% with resampling) on the public set and 98.3\% on fresh \textsc{ExploreToM}.
+
+Answer-level faithfulness only tests the final link, from \texttt{DERIVE:} to the prose answer. It does not test whether \texttt{DERIVE:} follows from the \texttt{ENV WORLD:} events logged above it. Re-executing v4 GRPO's own event logs through \texttt{execute\_msn.py} gives much lower event consistency (Table~\ref{tab:event_gap}): 60.6\% on the public set and 58.3\% on fresh \textsc{ExploreToM} (85.2\% and 76.1\% among parseable traces, vs.\ 95.7\% internally). On each external benchmark, the difference between overall event consistency (60.6\% / 58.3\%) and parseable-only consistency (85.2\% / 76.1\%) comes from traces that \texttt{execute\_msn.py} could not parse at all. Separately, 19--20 parseable traces looked completely faithful at the answer boundary while their \texttt{DERIVE:} line contradicted their own recorded \texttt{NOT\_OBSERVED} events, including cases where the model bypassed an erroneous event log to emit the right answer (matching \citet{yee2024dissociation}'s finding of unfaithful error recovery, and extending \citet{turpin2023language} and \citet{lanham2023measuring} to structured traces). An English CoT trace gives no mechanical way to detect this gap; MSN-Lite exposes it directly. Appendix~\ref{app:traces} (C.4) shows examples.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\caption{The event-consistency gap (Gemma \texttt{-it} v4 GRPO). Answer-level faithfulness (\texttt{DERIVE:} $\to$ prose) stays at 94--98\%, while event consistency (\texttt{ENV WORLD:} $\to$ \texttt{DERIVE:}) drops 35--40 points on external benchmarks.}
+\label{tab:event_gap}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Benchmark} & \textbf{\texttt{DERIVE}$\to$Ans.} & \textbf{Events$\to$\texttt{DERIVE}} & \textbf{Parseable only} & \textbf{Inconsist.\ faithful} \\
+\midrule
+Internal ($n{=}210$) & 99.5\% & 95.7\% & 95.7\% & --- \\
+Public ext.\ ($n{=}180$) & \textbf{94.4\%} (96.4 rs) & \textbf{60.6\%} & 85.2\% & 19 \\
+Fresh ET \#1 ($n{=}120$) & \textbf{98.3\%} & \textbf{58.3\%} & 76.1\% & 20 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{A free error signal}
+When English CoT goes wrong, it reads the same as when it goes right. When MSN-Lite goes wrong on unfamiliar stories, its grammar tends to break, and the validator catches it (Table~\ref{tab:signal} and Figure~\ref{fig:external}). Logic-LM \citep{pan-etal-2023-logic} introduced solver-error-guided self-refinement for formal reasoning, and \citet{ganguly2025grammars} use PCFG-based grammar uncertainty to flag unreliable formalisations; here we show that a pure binary grammar check alone, with no solver error messages and no answer labels, already separates correct from incorrect traces by 22--40 points across every tested checkpoint.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\caption{Accuracy on valid vs.\ broken traces. All five gaps have 95\% bootstrap CIs strictly above zero.}
+\label{tab:signal}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Model and set} & \textbf{Valid} & \textbf{Broken} & \textbf{Gap [95\% CI]} \\
+\midrule
+Gemma Base v3, ET prose (head) & 48.9\% & 20.0\% & +28.9 [+4.4, +53.3] \\
+Gemma \texttt{-it} v3, public external & 49.6\% & 27.3\% & +22.3 [+7.4, +36.8] \\
+Gemma \texttt{-it} v4 GRPO+Res., public & 48.2\% & 7.7\% & +40.5 [+28.0, +51.8] \\
+Qwen3.5 v3, public external & 67.6\% & 32.1\% & +35.6 [+21.6, +49.5] \\
+Qwen3.5 v3, fresh ET \#1 & 68.1\% & 37.9\% & +30.2 [+9.8, +49.6] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.84\textwidth]{figures/fig2_external_uncertainty.pdf}
+  \caption{External OOD stress-test dynamics ($n{=}180$). (a) Syntax validity under \texttt{validate\_msn.py} separates correct from broken reasoning across every MSN-Lite checkpoint, reaching a 6.3$\times$ gap on v4 GRPO + Resample. (b) \texttt{-it} + v3 + Resample leads on \textsc{Hi-ToM} (56.7\%), while v4 GRPO + Resample raises external faithfulness to 96.4\%.}
+  \label{fig:external}
+\end{figure*}
+
+Reject-and-Resample uses that signal. On \textsc{Hi-ToM}, it raised Gemma \texttt{-it} v3 from 53.3\% to 56.7\%, ahead of the matching English CoT control at both epoch~1 (31.7\%; +25.0 points, CI [+8.3, +41.7], $p{=}0.011$) and epoch~3 (25.0\%; +31.7 points, CI [+15.0, +46.7], $p{=}0.0006$). On \texttt{Qwen3.5-4B}, resampling produced a +6.1 point lift (52.2\% $\to$ 58.3\%, CI [+2.2, +10.6], $p{=}0.0074$), bringing MSN-Lite into a statistical tie with the matched English CoT control (57.8\%; +0.6 points, CI [$-7.2$, +8.3], $p{=}1.00$) with no extra training.
+
+Resampling fixes broken syntax but cannot add missing knowledge. Where v3 lacked event types that \textsc{ExploreToM} needs (Gemma Base v3 on \textsc{ExploreToM} prose), resampling brought syntax to 100\% with no accuracy gain. On fresh \textsc{ExploreToM}, v4's syntax failures were mostly cosmetic (a missing tag), so resampling raised validity from 81.7\% to 91.7\% while accuracy fell slightly, from 56.7\% to 54.2\%. The grammar check also has a structural blind spot: because \texttt{validate\_msn.py} inspects only the trace and not the input question, it cannot tell when a \texttt{QUERY:} is shallower than the question. We hit this twice: \texttt{v2 + anchor} reached 100.0\% valid syntax with 22.9\% 5th-order accuracy by capping queries at 3rd order and dropping agents 4 and 5 (Section~\ref{sec:format}), and on ToMi $D_1$ both Gemma \texttt{-it} v5 (242/400) and Qwen3.5 v5.1 (235/400) collapsed 2nd-order questions into valid 1st-order \texttt{BEL[A]} queries (Section~\ref{sec:offload}). Running a post-hoc, template-aware question-to-query depth check on CPU (matching question belief depth rather than raw ``thinks'' count, and kept post-hoc so $D_1$ stays untouched) flags 68/70 OOD traces on \texttt{v2 + anchor} (35/35 on 5th order; depth-matched accuracy 100.0\% vs.\ 39.7\%) and separates depth-matched from depth-collapsed ToMi $D_1$ queries by +21.2 to +60.8 points across all four offload runs (Gemma v5: 56.3\% vs.\ 35.1\%; Gemma v5.1: 58.7\% vs.\ 22.0\%; Qwen v5: 90.5\% vs.\ 29.7\%; Qwen v5.1: 59.4\% vs.\ 11.8\%).
+
+\subsection{Fine-tuning damage, matched controls and a replay ablation}
+Untrained models are strong on ordinary stories. Zero-shot Gemma \texttt{-it} scores 95.0\% on Fresh \textsc{ExploreToM} \#1 and 95.8\% on Blind Holdout \#2; \texttt{Qwen3.5-4B} scores 94.2\% and 95.0\%. These stories were generated for this paper, so neither model can have seen them in training.
+
+Narrow fine-tuning damages that ability, and the matched controls show it damages English CoT just as much (Table~\ref{tab:forgetting}). This matches \citet{sarangi-salam-2026-small}, who find that small LLMs trained with RLVR on ToM tasks improve in distribution but fail to transfer to unseen ToM benchmarks. For Gemma \texttt{-it}'s English CoT control, almost all of the Fresh \#1 drop happened in the first epoch (95.0\% $\to$ 60.0\%, $-35.0$ points, CI [$-44.2$, $-25.8$], $p{<}0.0001$). Overall differences between Gemma \texttt{-it} MSN-Lite v3 and the matched English CoT control cross zero on both public external ($-2.8$ points, CI [$-11.1$, +6.1]) and Fresh \#1 (+8.3 points, CI [$-0.8$, +17.5]).
+
+A gentler recipe with replay did not stop forgetting, at least not in a lightweight form. Mixing 1,400 MSN-Lite v3 rows 1:1 with 1,400 general instruction rows (\texttt{yahma/alpaca-cleaned}) at a 4$\times$ lower learning rate ($5{\times}10^{-5}$) still taught MSN-Lite internally (86.7\% at ep~1, 90.0\% at ep~2, 99.5\% faithful), yet failed to prevent the external drop: even under lenient scoring (counting answers where the model dropped \texttt{<thought>}), accuracy stayed at 40.0--41.7\% publicly and 52.5--58.3\% on Fresh \#1 and Holdout \#2 (still $-37$ to $-41$ points below zero-shot \texttt{-it}, CI [$-50.8$, $-30.8$], $p{<}0.0001$). Because external stories still triggered the MSN-Lite scratchpad on $\sim$90\% of prompts while 50\% replay weakened its external syntax validity (41.7\%/33.9\% vs.\ 69.4\% for narrow v3), simple replay did not recover zero-shot reading ability. Stronger continual-learning methods (such as ULMFiT's gradual unfreezing and discriminative layer-wise learning rates \citep{howard-ruder-2018-universal}, or KL regularisation) remain open (Section~\ref{sec:discussion}). Full results are in Appendix~\ref{app:results}.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\caption{Matched fine-tuning controls and 1:1 replay ablation. Narrow SFT hurts English CoT and MSN-Lite alike; 1:1 Alpaca replay at 4$\times$ lower LR ($5{\times}10^{-5}$) does not prevent the external drop.}
+\label{tab:forgetting}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Model} & \textbf{Pub.\ ext.} & \textbf{Fresh \#1} & \textbf{Blind H2} \\
+& (180) & (120) & (120) \\
+\midrule
+Qwen3.5, zero-shot & 92.2\% & 94.2\% & 95.0\% \\
+Qwen3.5 + English CoT (3 ep) & 57.8\% & 61.7\% & --- \\
+Qwen3.5 + MSN-Lite v3 (3 ep) & 52.2\% & 60.8\% & --- \\
+Qwen3.5 + MSN-Lite v3 + Resample & 58.3\% & --- & --- \\
+\midrule
+Gemma \texttt{-it}, zero-shot & 63.3\% & 95.0\% & 95.8\% \\
+Gemma \texttt{-it} + English CoT (ep 1/3) & 47.2/45.6\% & 60.0/58.3\% & --- \\
+Gemma \texttt{-it} + MSN-Lite v3 (3 ep) & 42.8\% & 66.7\% & --- \\
+Gemma \texttt{-it} + v3 + Replay (ep 1)\textsuperscript{\emph{a}} & 34.4\% (40.0) & 54.2\% (56.7) & 50.0\% (53.3) \\
+Gemma \texttt{-it} + v3 + Replay (ep 2)\textsuperscript{\emph{a}} & 35.6\% (41.7) & 47.5\% (52.5) & 55.0\% (58.3) \\
+\bottomrule
+\end{tabular}}
+\smallskip\par\noindent\parbox{\columnwidth}{\tiny\raggedright \textsuperscript{\emph{a}}Strict fail-closed (lenient in parentheses). Replay mix = 1,400 MSN-Lite v3 + 1,400 \texttt{alpaca-cleaned}, $\text{lr}{=}5{\times}10^{-5}$.}
+\end{table}
+
+\section{Moving the logic into Python isolates reading as the bottleneck}
+\label{sec:offload}
+
+With an exact executor, deep belief chains are solved without any training; what remains is almost entirely the model misreading the story. We extended the validator into \texttt{execute\_msn.py}, which recomputes every belief from the \texttt{ENV WORLD:} events. It passes all 140 internal gold traces and all 1,150 v4 training traces. This lets us separate logic errors (wrong belief bookkeeping) from reading errors (wrong events extracted from the story).
+
+\subsection{Replaying saved traces (no GPU needed)}
+Running v4 GRPO's saved traces through the executor raised internal accuracy from 95.7\% to 100.0\%, fixing all 6 deep-order errors, and raised \textsc{Hi-ToM} from 35.0\% to 41.7\%. On \textsc{ExploreToM} it shows two separate things. First, the executor made overall results worse (38.3\% $\to$ 35.6\% external; 53.3\% $\to$ 31.7\% fresh prose), because the fine-tuned model often reached the right answer without following its own event list (the same effect as the low event consistency in Section~\ref{sec:verification}). Second, among the model's wrong external answers, 84.6--100.0\% stay wrong under exact execution, because the event list itself misread the story.
+
+\subsection{A frozen model as a pure reader (v5, v5.1 and Blind Holdout \#2)}
+In v5 we try the cheapest version of MSN-Lite: zero fine-tuning, prompting an untrained model with three examples to emit \texttt{ENV WORLD:} and \texttt{QUERY:}, while Python does the rest. Untrained Gemma \texttt{-it} then solved all 105 unseen 3rd--5th-order chains, up from 57.1\% on 5th order as a zero-shot neural model (Appendix~\ref{app:traces}, C.2 shows a complete 5th-order v5 trace alongside the same frozen model's typical zero-shot English failure). Because nothing is trained, there is no fine-tuning damage.
+
+On the 335-word Fresh \textsc{ExploreToM} \#1 prose stories, however, both models fell to 55.0\%. Inspecting those validation parses showed three mechanical causes. First, subtle cues were missed: secret observations were caught on 52/60 structured stories but only 41/60 prose stories for Gemma and 34/60 for Qwen. Second, rooms overwrote containers, with a room transition replacing a container's location on 6 of 22 errors for Gemma and 8 of 23 for Qwen. Third, long \textsc{Hi-ToM} distractors truncated the output before \texttt{QUERY:} at the 512-token cap (18/60 Gemma, 24/60 Qwen).
+
+v5.1 targets all three with the weights still frozen: a two-phase thinking budget (640 thinking tokens, then 512 tokens reserved for the parse), separate \texttt{in\_room} and \texttt{loc} slots and filtering out distractors unrelated to the question. Unbounded thinking was not an option, as it sent Qwen into loops past 1,536 tokens with no parse at all. On the validation sets, each mechanical issue responded: Gemma's \textsc{Hi-ToM} truncations fell from 18 to 7, collisions halved (6 $\to$ 3 and 8 $\to$ 4) and secret-observation recall rose to 46/60 (Gemma) and 54/60 (Qwen). On Public External, v5.1 produced a clear gain over v5 for both models (+13.9 points, CI [+6.7, +21.1], $p{=}0.0005$ on Gemma; +13.3 points, CI [+6.1, +20.6], $p{=}0.0005$ on Qwen), lifting frozen Gemma \texttt{-it} past zero-shot neural Gemma \texttt{-it} (72.8\% vs.\ 63.3\%, +9.4 points, CI [+0.6, +18.3]), including 60.0\% vs.\ 20.0\% on 4th-order \textsc{Hi-ToM}.
+
+On Fresh \#1 prose (where we diagnosed v5's errors), v5 $\to$ v5.1 rose from 55.0\% to 61.7\% (+6.7 points) on both models, a gap whose 95\% CI already crossed zero ([$-6.7$, +20.0]). To test whether that prose gain was partly fitted to Fresh \#1, we ran v5, v5.1 and zero-shot neural completely untouched on Blind Holdout \#2 (120 new stories across 20 disjoint settings; Table~\ref{tab:offload_summary}).
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\caption{Frozen-weight symbolic offload on validation sets and strictly untouched Blind Holdout \#2. v5.1 lifts Public External (+13 points) but gives no prose gain on Blind Holdout \#2.}
+\label{tab:offload_summary}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{System (frozen)} & \textbf{Int.} & \textbf{Pub.} & \textbf{Fr.\#1} & \textbf{H2 St.} & \textbf{H2 Pr.} \\
+& (140) & (180) & Pr.(60) & (60) & (60) \\
+\midrule
+Gemma \texttt{-it}, ZS neural & 82.1 & 63.3 & \textbf{95.0} & \textbf{96.7} & \textbf{95.0} \\
+Gemma \texttt{-it} v5 & \textbf{97.9} & 58.9 & 55.0 & 81.7 & 55.0 \\
+Gemma \texttt{-it} v5.1 & 93.6 & \textbf{72.8} & 61.7 & 80.0 & 56.7 \\
+\midrule
+Qwen3.5, ZS neural & 97.9 & \textbf{92.2} & \textbf{88.3} & \textbf{100.0} & \textbf{90.0} \\
+Qwen3.5 v5 & 84.3 & 55.0 & 55.0 & 73.3 & 60.0 \\
+Qwen3.5 v5.1 & 81.4 & 68.3 & 61.7 & 80.0 & 58.3 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+On Blind Holdout \#2, v5.1 gave no gain on untouched 335-word literary prose. Gemma \texttt{-it} moved from 55.0\% to 56.7\% (+1.7 points, CI [$-10.0$, +15.0], $p{=}1.00$) and Qwen3.5 moved from 60.0\% to 58.3\% ($-1.7$ points, CI [$-11.7$, +10.0], $p{=}1.00$). Pooled across all 120 fresh prose stories (Fresh \#1 + Holdout \#2), v5 vs.\ v5.1 is within noise for both models (+4.2 points, CI [$-5.0$, +13.3] on Gemma; +2.5 points, CI [$-6.7$, +11.7] on Qwen). Meanwhile, the grounding gap against plain neural reasoning held on the untouched blind set: $-38.3$ points (CI [$-50.0$, $-26.7$], $p{<}0.0001$) for Gemma and $-31.7$ points (CI [$-46.7$, $-16.7$], $p{=}0.0002$) for Qwen. On clean synthetic chains, thinking slightly hurt (97.9\% v5 vs.\ 93.6\% v5.1), and zero-shot Qwen3.5 remained the strongest system overall (92.2\% external, 95.0\% Holdout \#2).
+
+\subsection{External comparison on ToMi (Fixed \& Disambiguated and $D_1$--$D_3$)}
+To place 4B hard offload alongside prior symbolic and prompting ToM systems (focusing on comparing 4B symbolic offload against those frameworks rather than re-running zero-shot neural baselines on ToMi), we evaluated untouched v5 and v5.1 on all 2,000 items of \citet{sclar-etal-2023-minding}'s Fixed \& Disambiguated ToMi test split (600 balanced items) and $D_1$--$D_3$ story-structure sets (1,400 items), keeping all ToMi traces out of our public repository per the authors' request. Because ToMi true-belief (TB) and false-belief (FB) questions can be inflated by a constant-location default, Table~\ref{tab:tomi} includes two trivial baselines (Always original location and Always current location) scored on the same 2,000 items, and reports both the 5-type average (belief + reality) and the full 6-type average (including Memory) side by side next to published results from SymbolicToM \citep{sclar-etal-2023-minding} and SimToM \citep{wilf-etal-2024-think} (noting that those published runs use larger 7B--frontier backbones and, for SimToM, a 1,000-item ToMi sample).
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\caption{Fixed \& Disambiguated ToMi (600 items, 100/type) and story-structure sets $D_1$--$D_3$ (1,400 items). Two trivial defaults are scored on the same 2,000 items alongside our untouched 4B v5/v5.1 runs and published SymbolicToM/SimToM results on larger backbones (7B--frontier). Both 5-type (belief+reality) and 6-type (including Memory) averages are shown. ToMi traces are kept local-only per \citet{sclar-etal-2023-minding}.}
+\label{tab:tomi}
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+\textbf{System} & \textbf{1st TB} & \textbf{1st FB} & \textbf{2nd TB} & \textbf{2nd FB} & \textbf{Real.} & \textbf{Mem.} & \textbf{5-Avg} & \textbf{6-Avg} & \textbf{$D_1$ (400)} & \textbf{$D_2$ (600)} & \textbf{$D_3$ (400)} \\
+\midrule
+\emph{Always original location} (trivial) & 0.0 & 100.0 & 0.0 & 100.0 & 0.0 & 100.0 & 40.0 & 50.0 & 100.0 & 66.7 & 0.0 \\
+\emph{Always current location} (trivial) & 100.0 & 0.0 & 100.0 & 0.0 & 100.0 & 0.0 & 60.0 & 50.0 & 0.0 & 0.0 & 25.0 \\
+\midrule
+Gemma \texttt{-it} (4B) v5 (parse only) & 84.0 & 68.0 & 76.0 & 55.0 & 98.0 & 0.0\textsuperscript{\emph{a}} & 76.2 & 63.5 & 43.5 & 77.5 & 71.8 \\
+Gemma \texttt{-it} (4B) v5.1 (think + typed) & \textbf{95.0} & 77.0 & 86.0 & 66.0 & \textbf{100.0} & 27.0\textsuperscript{\emph{a}} & \textbf{84.8} & \textbf{75.2} & 49.5 & 66.0 & \textbf{78.2} \\
+Qwen3.5 (4B) v5 (parse only) & 87.0 & \textbf{88.0} & 32.0 & \textbf{84.0} & 99.0 & 2.0\textsuperscript{\emph{a}} & 78.0 & 65.3 & \textbf{79.2} & \textbf{94.7} & 67.0 \\
+Qwen3.5 (4B) v5.1 (think + typed) & \textbf{95.0} & 33.0 & \textbf{89.0} & 38.0 & 95.0 & 17.0\textsuperscript{\emph{a}} & 70.0 & 61.2 & 30.2 & 68.8 & 59.2 \\
+\midrule
+\emph{LLaMA-7B + SymbolicToM} \citep{sclar-etal-2023-minding}\textsuperscript{\emph{b}} & 82 & 95 & 66 & 72 & 87 & 100 & 80.4 & 83.7 & 99 & 92 & 88 \\
+\emph{LLaMA-13B + SymbolicToM} \citep{sclar-etal-2023-minding}\textsuperscript{\emph{b}} & 82 & 86 & 70 & 62 & 87 & 100 & 77.4 & 81.2 & 78 & 84 & 84 \\
+\emph{GPT-4 + SymbolicToM} \citep{sclar-etal-2023-minding}\textsuperscript{\emph{b}} & 98 & 94 & 98 & 89 & 94 & 100 & 94.6 & 95.5 & 100 & 100 & 100 \\
+\emph{Llama2-13b-chat + SimToM} \citep{wilf-etal-2024-think}\textsuperscript{\emph{c}} & 70.5 & 37.0 & 73.5 & 34.0 & --- & --- & --- & --- & --- & --- & --- \\
+\emph{GPT-4 + SimToM} \citep{wilf-etal-2024-think}\textsuperscript{\emph{c}} & 92.5 & 95.0 & 71.0 & 80.5 & --- & --- & --- & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\smallskip\par\noindent\parbox{\textwidth}{\tiny\raggedright \textsuperscript{\emph{a}}Untouched MSN-Lite has no \texttt{initial\_loc} query primitive (\texttt{ENV WORLD} queries current state), isolating a grammar-scope limit rather than grounding error. \textsuperscript{\emph{b}}Not a 7B/13B-only system: in \citet{sclar-etal-2023-minding}'s main-text tables, graph construction for non-GPT-3 models uses GPT-3 Davinci for \texttt{RESULTINGSTATE} plus RoBERTa-large WANLI (NLI) and AllenNLP OpenIE, with LLaMA-7B/13B only answering from filtered sentences. \textsuperscript{\emph{c}}Not item-matched: SimToM Table~4 evaluates a separate 1,000-item balanced ToMi sample (\texttt{fo-nt / fo-t / so-nt / so-t}; \texttt{mem-real}: 90.5\% / 100.0\%; overall: 61.1\% / 87.8\%).}
+\end{table*}
+
+A frozen 4B parser is competitive with mid-size SymbolicToM on the core belief categories but falls behind on multi-room story structure ($D_1$: Gemma \texttt{-it} scores 43.5--49.5\% vs.\ SymbolicToM's 78--100\%) and on \texttt{Memory} (0--27\% vs.\ 100\%). Scoring the two trivial baselines also shows a caveat that raw FB scores hide. Because Fixed \& Disambiguated ToMi mostly pairs TB and FB questions across distinct stories (556 unique stories across 600 items), we measure (a) TB/FB discrimination $J = \text{TB} + \text{FB} - 100$ (which equals 0.0 for both trivial defaults) and (b) same-story multi-container exact accuracy on $D_2$ (all 6 questions right per story, mixing original and intermediate containers) and $D_3$ (both 1st-order questions right per story, requiring different containers), where both trivial defaults score 0.0\%.
+
+Qwen3.5's swings, including its $D_1$ drop, are largely a flipped default bias. Under v5, Qwen3.5 tracks 1st-order beliefs cleanly (87\% TB, 88\% FB, $J{=}+75.0$), but on 2nd order it defaults heavily to the original container (predicting original on 67\% of 2nd~TB and 84\% of 2nd~FB, $J{=}+16.0$). Its 84\% 2nd~FB and 79.2\% $D_1$ scores are therefore largely inflated by original-location bias (note \emph{Always original} scores 100\% on $D_1$). Under v5.1, forced \texttt{</think>} truncation on ToMi's disambiguation lines (\emph{``The box is in the attic''}) triggers duplicate \texttt{OBSERVE} lines and 1st-order query collapse (\texttt{BEL[A]} on 235/400 $D_1$ items vs.\ 74/400 under v5), flipping the bias straight to the current container across both Fixed \& Disambiguated (predicting current on 95\%/67\% of 1st~TB/FB, $J{=}+28.0$; 89\%/62\% of 2nd~TB/FB, $J{=}+27.0$) and $D_1$ (\texttt{pred\_orig} drops 79.2\% $\to$ 30.2\% while \texttt{pred\_curr} rises 20.2\% $\to$ 63.5\%). Qwen's $D_1$ collapse thus reflects the same default flip rather than an independent failure mode. Yet Qwen3.5 v5 does show genuine 3-agent tracking on $D_2$: it solves all 6 mixed-container questions on 76/100 stories (vs.\ 0\% for either default and 46/100 for Gemma v5).
+
+Gemma \texttt{-it} v5.1 is the most balanced tracker on core beliefs, but lags on $D_1$. It achieves $J{=}+72.0$ on 1st order (95\% TB / 77\% FB) and $J{=}+52.0$ on 2nd order (86\% TB / 66\% FB), rising +8.6 points on the 5 belief+reality types over v5 (76.2\% $\to$ 84.8\%, CI [+4.0, +13.2], $p{=}0.0002$), and solves 99/100 matched different-container 1st-order pairs on $D_3$ (v5: 95/100; Qwen v5: 76/100; Qwen v5.1: 57/100; both defaults: 0/100). On $D_1$, however, Gemma \texttt{-it} reaches only 43.5\% (v5, where 242/400 queries collapsed to 1st order) and 49.5\% (v5.1, 99/400 1st-order queries), well behind SymbolicToM's 78--100\%.
+
+Including \texttt{Memory} flips the 6-type comparison. Excluding \texttt{Memory} (a grammar-scope limit because \texttt{ENV WORLD} queries current state), Gemma \texttt{-it} v5.1 (84.8\%) edges out LLaMA-7B + SymbolicToM (80.4\%) and LLaMA-13B + SymbolicToM (77.4\%). Including \texttt{Memory} (where SymbolicToM scores 100\%), the 6-type average reverses: 75.2\% for Gemma \texttt{-it} v5.1 vs.\ 83.7\% for LLaMA-7B + SymbolicToM and 81.2\% for LLaMA-13B + SymbolicToM, while frontier GPT-4 + SymbolicToM (95.5\% / 100\% on $D_1$--$D_3$) stays well ahead of all 4B runs.
+
+\subsection{What the remaining errors look like}
+Across both fresh prose suites, frozen offload hits a $\sim$55--60\% literary reading ceiling, driven by two distinct parse errors. The dominant failure is pragmatic misreading: a character addressed in whispered dialogue (\emph{``Margot,'' she whispered}) is logged as entering the room, and the executor then correctly propagates a belief Margot never had. Lexical shortening and schema slips are far rarer: on \texttt{exploretom\_fresh\_prose\_14}, ``khaki canvas satchel'' is shortened to ``satchel'' (failing exact match even when the head noun is unique in the story, alongside nesting \texttt{enters()} inside \texttt{SECRET\_OBSERVE}). Checking unique-head-noun accuracy across all 120 fresh prose stories confirms this is not an exact-match artefact: pure unique-head-noun modifier drops account for at most 1/60 items on Fresh \#1 (Gemma v5.1: 61.7\% exact vs.\ 63.3\% unique-head-noun) and 0/60 on Blind Holdout \#2 across all four offload runs, so the $-32$ to $-38$ point gap below zero-shot neural is unchanged.
+
+Appendix~\ref{app:traces} (C.5) shows both traces. The executor makes the belief logic exact and checkable, but the event list that feeds it still comes from an unverified neural reader.
+
+\section{Discussion, limitations and next steps}
+\label{sec:discussion}
+
+We do not claim formal scratchpads should replace ordinary neural reasoning. Most everyday tasks (writing, brainstorming, summarising and open-ended chat) do not need formal state tracking, and an untrained general model like \texttt{Qwen3.5-4B} already beats every pipeline we built on raw accuracy. Our fresh \textsc{ExploreToM} and Blind Holdout \#2 results show the cost of forcing structure onto shallow prose: 95.0--95.8\% zero-shot, against SFT damage and a 55--60\% offload ceiling. Formal notation pays off where auditability and calibrated escalation matter more than raw fluency, such as multi-agent workflows enforcing who is allowed to know what (information-flow and privacy boundaries), or local clinical and compliance triage models that must abstain and escalate when a structured trace breaks rather than emit confident prose.
+
+For forgetting mitigation and curriculum balance, our 1:1 \texttt{alpaca-cleaned} replay ablation at 4$\times$ lower learning rate ($5{\times}10^{-5}$) showed that naive replay is not enough to prevent external SFT damage. Still, we did not test full ULMFiT-style gradual unfreezing, discriminative layer-wise learning rates \citep{howard-ruder-2018-universal}, KL-regularised SFT or wider narrative-QA replay; whether heavier continual-learning recipes can preserve zero-shot reading while teaching MSN-Lite remains open. Separately, gentle 1-epoch v4 training saw 9$\times$ fewer multi-agent belief updates than 3-epoch v3 ($350\times 1$ vs.\ $1{,}050\times 3$), causing it to copy \textsc{Hi-ToM} distractors (\texttt{dislikes(Noah, green\_pepper)}) into \texttt{ENV WORLD:} (36.7\% vs.\ v3's 56.7\%).
+
+Several scale, validation and ablation limits remain. Our buckets on the internal and \textsc{ExploreToM} suites are small (35--60 items each), and our first three suites served as validation sets for iterative design; Blind Holdout \#2 confirmed that v5.1's +6.7 point prose jump on Fresh \#1 did not generalise blindly, whereas the grounding ceiling and the public-external/\textsc{Hi-ToM} gains did, and our 2,000-item ToMi evaluation confirmed 4B v5/v5.1 transfer alongside an explicit \texttt{Memory} grammar-scope limit. We do not ablate the \texttt{PRETENCE ... MAP\_OUT} block on metaphors, so our metaphor scores do not isolate how much comes from pretence spaces versus standard SFT. We also do not re-implement SymbolicToM's NLI + OpenIE pipeline on the same 4B backbones, leaving a same-backbone head-to-head comparison with decoding-time graph trackers to future work. On Qwen, we trained v3 only; v4 and GRPO on Qwen, as well as measuring how the accuracy cost of verifiability changes with model size, remain open.
+
+For the next step (v6), the results point to routing each question to the right mode: neural reasoning for shallow literary prose, v5 offload for clean deep chains and v5.1 for multi-room or distractor-heavy stories. Instead of teaching belief logic inside model weights, v6 adds a deterministic question-to-query depth check (closing the shallow-query blind spot in Section~\ref{sec:verification}) alongside an event-level grounding verifier: a stateless check, in plain English, of each parsed event, with deterministic Python repair before execution. It targets the parts of the pipeline that remain unverified.
+
+Every non-ToMi number comes from saved generations in the repository, and the ToMi dataset-builder and evaluation scripts (\texttt{data/\allowbreak build\_\allowbreak tomi\_\allowbreak eval.py}, \texttt{eval\_\allowbreak v5\_\allowbreak neurosymbolic.py}) are included so readers with the SymbolicToM archive can reproduce the ToMi runs locally while keeping ToMi traces out of the public repo per \citet{sclar-etal-2023-minding}. Both the error decomposition (\texttt{eval\_\allowbreak symbolic\_\allowbreak offload.py}) and paired bootstrap 95\% confidence intervals (\texttt{eval\_\allowbreak bootstrap\_\allowbreak ci.py}) run on CPU in seconds. Figures and the PDF rebuild from live outputs with \texttt{paper/\allowbreak build\_\allowbreak paper.py}.
+
+{\fontsize{6.6}{7.4}\selectfont
+\setlength{\bibsep}{0pt}
+\bibliographystyle{plainnat}
+\bibliography{references}}
+
+\onecolumn
+\raggedbottom
+\normalsize
+\appendix
+
+\section{Full results}
+\label{app:results}
+All fine-tuned rows are scored fail-closed unless marked. ``hd'' = head-noun accuracy; ``rs'' = with Reject-and-Resample. Tables~\ref{tab:full_internal}--\ref{tab:full_ci} collect the complete per-bucket breakdown across all 630 prompts and paired bootstrap 95\% confidence intervals.
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{A.1 Internal held-out benchmark (Gemma 4 E4B, $n{=}210$).}
+\label{tab:full_internal}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Ep.} & \textbf{ID 2/3} & \textbf{OOD 4th} & \textbf{OOD 5th} & \textbf{Metaph.} & \textbf{Overall} & \textbf{Valid} & \textbf{Faith.} & \textbf{L4 Time} \\
+& & (70) & (35) & (35) & (70) & (210) & \textbf{MSN} & \textbf{Score} & (min) \\
+\midrule
+Base, zero-shot & 0 & 5.7 & 0.0 & 0.0 & 5.7 & 3.8 & --- & --- & --- \\
+\texttt{-it}, zero-shot & 0 & 98.6 & 74.3 & 57.1 & 97.1 & 87.1 & --- & --- & --- \\
+Base + English CoT & 3 & 100.0 & 100.0 & 88.6 & 81.4 & 91.9 & --- & --- & 41.8 \\
+Base + v2 (nested brackets) & 3 & 100.0 & 71.4 & 31.4 & 84.3 & 78.6 & 87.1 & 100.0 & 41.3 \\
+Base + v2 + anchor (nested + anchor) & 3 & 100.0 & 60.0 & 22.9 & 67.1 & 69.5 & 100.0 & 99.5 & ---\textsuperscript{*} \\
+Base + v3 flat-only (flat, no anchor) & 3 & 98.6 & 91.4 & 82.9 & 80.0 & 88.6 & 96.2 & 100.0 & ---\textsuperscript{*} \\
+Base + v3 (QLoRA) & 3 & 100.0 & 97.1 & 85.7 & 84.3 & 91.9 & 98.1 & 99.5 & 41.1 \\
+Base + v3 (QDoRA) & 3 & 100.0 & 100.0 & 91.4 & 77.1 & 91.0 & 96.2 & 100.0 & 126.8 \\
+\texttt{-it} + English CoT, strict (ep 1 / ep 3)\textsuperscript{\emph{a}} & 1 / 3 & 100.0 & 100.0 & 5.7 / 0.0 & 94.3 / 95.7 & 82.4 / 81.9 & --- & --- & 39.3 \\
+\texttt{-it} + English CoT, lenient (ep 1 / ep 3)\textsuperscript{\emph{a}} & 1 / 3 & 100.0 & 100.0 & 100.0 / 97.1 & 94.3 / 95.7 & 98.1 / 98.1 & --- & --- & 39.3 \\
+\texttt{-it} + v3 (QLoRA) & 3 & 100.0 & 77.1 & 82.9 & 97.1 & 92.4 & 99.5 & 99.5 & 39.9 \\
+\texttt{-it} + v4 (gentle SFT) & 1 & 100.0 & 85.7 & 80.0 & 87.1 & 90.0 & 95.2 & 99.1 & 15.4 \\
+\textbf{\texttt{-it} + v4 + GRPO (40 steps)} & 1+RL & 100.0 & 97.1 & 85.7 & 90.0 & \textbf{93.8} & 92.4\textsuperscript{\emph{b}} & 99.5 & +103.5 \\
+\bottomrule
+\end{tabular}
+\smallskip\par\noindent\parbox{\textwidth}{\scriptsize\raggedright \textsuperscript{\emph{a}}The \texttt{-it} English CoT model omitted \texttt{</thought>} on 33/35 (epoch 1) and 35/35 (epoch 3) 5th-order traces despite writing the correct final sentence. \textsuperscript{\emph{b}}100.0\% valid on all 140 belief chains; 77.1\% on unseen metaphor templates. \textsuperscript{*}Trained on A100 using the identical 3-epoch, lr=$2{\times}10^{-4}$ QLoRA recipe.}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{A.2 Public external stress test (Gemma 4 E4B, $n{=}180$).}
+\label{tab:full_external}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Model} & \textbf{\textsc{Hi-ToM} 1--4} & \textbf{\textsc{ExploreToM} struct} & \textbf{\textsc{ExploreToM} prose} & \textbf{Overall} & \textbf{Valid} & \textbf{Faith.} \\
+& (60) & exact / hd (60) & exact / hd (60) & exact (180) & \textbf{MSN} & \\
+\midrule
+Base, zero-shot & 6.7 & 5.0 / 21.7 & 10.0 / 26.7 & 7.2 & --- & --- \\
+\texttt{-it}, zero-shot & 26.7 & 96.7 / 98.3 & 66.7 / 90.0 & 63.3 & --- & --- \\
+Base + English CoT (3 ep) & 51.7 & 36.7 / 48.3 & 26.7 / 45.0 & 38.3 & --- & --- \\
+Base + v3 & 40.0 & 25.0 / 41.7 & 13.3 / 41.7 & 26.1 & 76.1 & 66.9 \\
+Base + v3 + Resample (1.53$\times$ samples) & 45.0 & 25.0 / 43.3 & 13.3 / 41.7 & 27.8 & 95.6 & 68.5 \\
+\texttt{-it} + English CoT (ep 1)\textsuperscript{\emph{c}} & 31.7 & 55.0 / 65.0 & 55.0 / 66.7 & 47.2 & --- & --- \\
+\texttt{-it} + English CoT (ep 3)\textsuperscript{\emph{c}} & 25.0 & 55.0 / 65.0 & 56.7 / 70.0 & 45.6 & --- & --- \\
+\texttt{-it} + v3 (3 ep) & 53.3 & 46.7 / 55.0 & 28.3 / 45.0 & 42.8 & 69.4 & 59.2 \\
+\texttt{-it} + v3 + Resample (1.96$\times$) & 56.7 & 45.0 / 55.0 & 28.3 / 45.0 & 43.3 & 83.9 & 58.8 \\
+\texttt{-it} + v4 (gentle SFT) & 33.3 & 43.3 / 51.7 & 31.7 / 43.3 & 36.1 & 68.9 & 90.8 \\
+\texttt{-it} + v4 + GRPO & 35.0 & 48.3 / 56.7 & 31.7 / 43.3 & 38.3 & 68.3 & 94.4 \\
+\textbf{\texttt{-it} + v4 + GRPO + Resample (2.10$\times$)} & 36.7 & 46.7 / 53.3 & 35.0 / 51.7 & 39.4 & 78.3 & \textbf{96.4} \\
+\bottomrule
+\end{tabular}
+\smallskip\par\noindent\parbox{\textwidth}{\scriptsize\raggedright \textsuperscript{\emph{c}}Strict scoring. The English CoT model closed 98.9\% of \texttt{</thought>} tags at epoch 3 (strict = lenient = 45.6\%) and 92.8\% at epoch 1 (lenient 51.7\%).}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{A.3 Fresh \textsc{ExploreToM} ($n{=}120$, generated for this paper).}
+\label{tab:full_fresh}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Struct.} & \textbf{Prose, 335w} & \textbf{Overall} & \textbf{1st / 2nd} & \textbf{Valid} & \textbf{Faithful} & \textbf{Secret} \\
+& (60) & (60) & (120) & \textbf{order} & \textbf{MSN} & (std / space-norm) & \textbf{obs.} \\
+\midrule
+\texttt{-it}, zero-shot & \textbf{95.0} & \textbf{95.0} & \textbf{95.0} & 96.7 / 93.3 & --- & --- & --- \\
+Base + English CoT (3 ep) & 55.0 & 46.7 & 50.8 & 58.3 / 43.3 & --- & --- & --- \\
+\texttt{-it} + English CoT (ep 1) & 65.0 & 55.0 (58.3 hd) & 60.0 & 63.3 / 56.7 & --- & --- & --- \\
+\texttt{-it} + English CoT (ep 3) & 65.0 & 51.7 (60.0 hd) & 58.3 & 55.0 / 61.7 & --- & --- & --- \\
+\texttt{-it} + v3 (3 ep) & 75.0 & 58.3 (65.0 hd) & 66.7 & 68.3 / 65.0 & 71.7 & 11.5\textsuperscript{\emph{d}} / 85.8 & 0 \\
+\texttt{-it} + v4 (gentle SFT) & 58.3 & 56.7 & 57.5 & 63.3 / 51.7 & 88.3 & 95.7 / 91.4 & 11 \\
+\texttt{-it} + v4 + GRPO & 60.0 & 53.3 (55.0 hd) & 56.7 & 63.3 / 50.0 & 81.7 & 98.3 / 92.3 & 9 \\
+\texttt{-it} + v4 + GRPO + Resample (1.52$\times$) & 58.3 & 50.0 (53.3 hd) & 54.2 & --- & 91.7 & 97.4 / --- & 9 \\
+\bottomrule
+\end{tabular}
+\smallskip\par\noindent\parbox{\textwidth}{\scriptsize\raggedright \textsuperscript{\emph{d}}Standard faithfulness checks token-level overlap (where v3's \texttt{striped\_hatbox} fails as one token against \texttt{striped hatbox}); space-normalised replaces \texttt{\_} with spaces and checks the full multi-word \texttt{DERIVE:} phrase as a verbatim substring (stricter on v4, catching partial modifier drops on 5--7 items: 106/116 vs.\ 111/116 for v4 SFT; 108/117 vs.\ 115/117 for v4 GRPO).}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{A.4 Like-for-like comparisons across both families (all 510 prompts).}
+\label{tab:full_families}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Internal} & \textbf{\textsc{Hi-ToM}} & \textbf{ET struct.} & \textbf{ET prose} & \textbf{External} & \textbf{Fresh ET} \\
+& (210) & (60) & (60) & (60) & (180) & (120) \\
+\midrule
+Qwen3.5, zero-shot & 98.1 & 91.7 & 100.0 & 85.0 & 92.2 & 94.2 \\
+Qwen3.5 + English CoT (3 ep) & 100.0 & 56.7 & 60.0 (68.3 hd) & 56.7 (63.3 hd) & 57.8 & 61.7 \\
+Qwen3.5 + v3 & 99.5\textsuperscript{\emph{e}} & 50.0 & 51.7 (63.3 hd) & 55.0 (66.7 hd) & 52.2 & 60.8 \\
+Qwen3.5 + v3 + Resample (2.41$\times$) & --- & 50.0 & 63.3 (71.7 hd) & 61.7 (71.7 hd) & 58.3 & --- \\
+\midrule
+Gemma \texttt{-it}, zero-shot & 87.1 & 26.7 & 96.7 & 66.7 & 63.3 & 95.0 \\
+Gemma \texttt{-it} + English CoT (ep 1) & 98.1\textsuperscript{\emph{f}} & 31.7 & 55.0 & 55.0 & 47.2 & 60.0 \\
+Gemma \texttt{-it} + English CoT (ep 3) & 98.1\textsuperscript{\emph{f}} & 25.0 & 55.0 & 56.7 & 45.6 & 58.3 \\
+Gemma \texttt{-it} + v3 & 92.4 & 53.3 (56.7 rs) & 46.7 & 28.3 & 42.8 (43.3 rs) & 66.7 \\
+\bottomrule
+\end{tabular}
+\smallskip\par\noindent\parbox{\textwidth}{\scriptsize\raggedright \textsuperscript{\emph{e}}100.0\% valid syntax (210/210); 100\% 4th order, 97.1\% 5th order, 100\% metaphors. \textsuperscript{\emph{f}}Lenient; strict is 82.4\% / 81.9\%.}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{A.5 Symbolic offload (frozen weights, 440 non-metaphor ToM prompts).}
+\label{tab:full_offload}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{System} & \textbf{Internal} & \textbf{OOD 4/5} & \textbf{\textsc{Hi-ToM}} & \textbf{Pub.\ ET prose} & \textbf{External} & \textbf{Fresh struct.} & \textbf{Fresh prose} \\
+& (140) & (70) & (60) & (60) & (180) & (60) & (60) \\
+\midrule
+Gemma \texttt{-it}, zero-shot neural & 82.1 & 65.7 & 26.7 (20.0 4th) & 66.7 & 63.3 & 95.0 & 95.0 \\
+Gemma \texttt{-it} v4 GRPO (neural) & 95.7 & 91.4 & 35.0 & 31.7 & 38.3 & 60.0 & 53.3 \\
+Gemma \texttt{-it} v4 GRPO + executor & 100.0 & 100.0 & 41.7 & 30.0 & 35.6 & 50.0 & 31.7 \\
+Gemma \texttt{-it} v5 (no thinking) & 97.9 & 100.0\textsuperscript{\emph{g}} & 38.3 & 66.7 & 58.9 & 81.7 & 55.0 \\
+Gemma \texttt{-it} v5.1 (thinking + typed) & 93.6 & 94.3 & 51.7 (60.0 4th) & 85.0 & 72.8 & 78.3 & 61.7 \\
+\midrule
+Qwen3.5, zero-shot neural & 97.9 & 95.7 & 91.7 & 85.0 & 92.2 & 100.0 & 88.3 \\
+Qwen3.5 v5 (no thinking) & 84.3 & 78.6 & 28.3 & 63.3 & 55.0 & 73.3 & 55.0 \\
+Qwen3.5 v5.1 (thinking + typed) & 81.4 & 77.1 & 33.3 (40.0 4th) & 83.3 & 68.3 & 71.7 & 61.7 \\
+\bottomrule
+\end{tabular}
+\smallskip\par\noindent\parbox{\textwidth}{\scriptsize\raggedright \textsuperscript{\emph{g}}105/105 across 3rd--5th order.}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{A.6 Paired bootstrap 95\% confidence intervals across 2$\times$2 factorial, external, Holdout \#2, replay and ToMi comparisons (10,000 resamples, \texttt{seed=42}).}
+\label{tab:full_ci}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Comparison} & \textbf{A $\to$ B} & \textbf{Diff [95\% CI]} & \textbf{McNemar $p$} & \textbf{Status} \\
+\midrule
+v2 $\to$ v3 (Gemma Base, OOD 5th, $n{=}35$) & 31.4 $\to$ 85.7\% & +54.3 [+34.3, +74.3] & 0.0001 & Clear \\
+v2 $\to$ v3 flat-only (Gemma Base, OOD 5th, $n{=}35$) & 31.4 $\to$ 82.9\% & +51.4 [+31.4, +68.6] & $<$0.0001 & Clear \\
+v2+anchor $\to$ v3 full (Gemma Base, OOD 5th, $n{=}35$) & 22.9 $\to$ 85.7\% & +62.9 [+40.0, +82.9] & $<$0.0001 & Clear \\
+v3 flat-only $\to$ v3 full (Gemma Base, OOD 5th, $n{=}35$) & 82.9 $\to$ 85.7\% & +2.9 [$-14.3$, +20.0] & 1.0000 & Crosses 0 \\
+v2 $\to$ v2+anchor (Gemma Base, OOD 5th, $n{=}35$) & 31.4 $\to$ 22.9\% & $-8.6$ [$-22.9$, +5.7] & 0.4531 & Crosses 0 \\
+v3 QLoRA $\to$ QDoRA (Gemma Base, OOD 5th, $n{=}35$) & 85.7 $\to$ 91.4\% & +5.7 [$-5.7$, +17.1] & 0.6250 & Crosses 0 \\
+v4 SFT $\to$ v4 GRPO (Gemma \texttt{-it}, Internal all, $n{=}210$) & 90.0 $\to$ 93.8\% & +3.8 [+0.5, +7.1] & 0.0574 & Borderline \\
+Gemma \texttt{-it} CoT ep~3 $\to$ \texttt{-it} v3+Res.\ (\textsc{Hi-ToM}, $n{=}60$) & 25.0 $\to$ 56.7\% & +31.7 [+15.0, +46.7] & 0.0006 & Clear \\
+Qwen3.5 v3 greedy $\to$ v3+Res.\ (Public ext, $n{=}180$) & 52.2 $\to$ 58.3\% & +6.1 [+2.2, +10.6] & 0.0074 & Clear \\
+Qwen3.5 English CoT $\to$ v3+Res.\ (Public ext, $n{=}180$) & 57.8 $\to$ 58.3\% & +0.6 [$-7.2$, +8.3] & 1.0000 & Crosses 0 \\
+Gemma \texttt{-it} ZS $\to$ \texttt{-it} CoT ep~1 (Fresh \#1, $n{=}120$) & 95.0 $\to$ 60.0\% & $-35.0$ [$-44.2$, $-25.8$] & $<$0.0001 & Clear \\
+Gemma \texttt{-it} ZS $\to$ Replay ep~2 (Blind H2, $n{=}120$) & 95.8 $\to$ 55.0\% & $-40.8$ [$-50.8$, $-30.8$] & $<$0.0001 & Clear \\
+Gemma \texttt{-it} v5 $\to$ v5.1 (Public ext, $n{=}180$) & 58.9 $\to$ 72.8\% & +13.9 [+6.7, +21.1] & 0.0005 & Clear \\
+Qwen3.5 v5 $\to$ v5.1 (Public ext, $n{=}180$) & 55.0 $\to$ 68.3\% & +13.3 [+6.1, +20.6] & 0.0005 & Clear \\
+Gemma \texttt{-it} v5 $\to$ v5.1 (Blind H2 prose, $n{=}60$) & 55.0 $\to$ 56.7\% & +1.7 [$-10.0$, +15.0] & 1.0000 & Crosses 0 \\
+Qwen3.5 v5 $\to$ v5.1 (Blind H2 prose, $n{=}60$) & 60.0 $\to$ 58.3\% & $-1.7$ [$-11.7$, +10.0] & 1.0000 & Crosses 0 \\
+Pooled Gemma v5 $\to$ v5.1 (All fresh prose, $n{=}120$) & 55.0 $\to$ 59.2\% & +4.2 [$-5.0$, +13.3] & 0.4731 & Crosses 0 \\
+Pooled Qwen v5 $\to$ v5.1 (All fresh prose, $n{=}120$) & 57.5 $\to$ 60.0\% & +2.5 [$-6.7$, +11.7] & 0.7201 & Crosses 0 \\
+Gemma \texttt{-it} ZS $\to$ v5.1 (Blind H2 prose, $n{=}60$) & 95.0 $\to$ 56.7\% & $-38.3$ [$-50.0$, $-26.7$] & $<$0.0001 & Clear \\
+Qwen3.5 ZS $\to$ v5.1 (Blind H2 prose, $n{=}60$) & 90.0 $\to$ 58.3\% & $-31.7$ [$-46.7$, $-16.7$] & 0.0002 & Clear \\
+Gemma \texttt{-it} v5 $\to$ v5.1 (ToMi FD 5-type, $n{=}500$) & 76.2 $\to$ 84.8\% & +8.6 [+4.0, +13.2] & 0.0002 & Clear \\
+Qwen3.5 v5 $\to$ v5.1 (ToMi FD FB, $n{=}200$) & 86.0 $\to$ 35.5\% & $-50.5$ [$-58.5$, $-42.5$] & $<$0.0001 & Clear \\
+Qwen3.5 v5 $\to$ v5.1 (ToMi $D_1$, $n{=}400$) & 79.2 $\to$ 30.2\% & $-49.0$ [$-54.5$, $-43.3$] & $<$0.0001 & Clear \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\twocolumn
+\section{Engineering details and compute}
+\label{app:engineering}
+Core runs used a single NVIDIA L4 (22.5\,GB), while Blind Holdout \#2, the replay ablation, the 2,000-item ToMi suite and the 2$\times$2 factorial ablation used a single NVIDIA A100 (80\,GB) via headless Colab (\texttt{fastcolab}), with 4-bit NF4 quantisation (\texttt{bf16} compute) and LoRA ($r{=}16, \alpha{=}32$, dropout $0.05$).
+
+For Gemma 4, the standard \texttt{prepare\_model\_for\_kbit\_training()} upcasts per-layer embeddings to \texttt{fp32}, which ran out of memory at 22.02\,GiB before the first step. Keeping the base weights in \texttt{bf16}, moving the frozen vision and audio towers to CPU during SFT, using non-reentrant gradient checkpointing and casting only the LoRA weights (0.13\,GiB) to \texttt{fp32} brought base memory down to 8.41\,GiB. Peak memory was 9.35--9.51\,GiB for QLoRA SFT, 10.51\,GiB for QDoRA and 11.89\,GiB for GRPO (\texttt{device\_map=\{"": 0\}}). LoRA targets only the 258 text-decoder projections (34.88M trainable parameters, 0.437\%), excluding 148 vision/audio modules.
+
+On \texttt{Qwen3.5-4B}, LoRA targets 200 text-decoder linear projections across 24 Gated DeltaNet and 8 full-attention layers (30.47M parameters; peak SFT memory 4.44\,GB). GRPO uses \texttt{trl.GRPOTrainer} for 40 steps with 4 prompts $\times$ 4 rollouts per step (640 completions), $T{=}0.9$, $\beta{=}0.04$ and learning rate $10^{-5}$; a 5-step smoke test first caught low-entropy collapse at $T{=}0.7$.
+
+In total, 16 trained checkpoints (including the 2-epoch replay ablation and the 2$\times$2 factorial arms), GRPO, two fresh \textsc{ExploreToM} generations, v5/v5.1 offload, ToMi (2,000 items $\times$ 4 runs) and more than 18,000 evaluations used 190.28 Colab GPU compute units (82.65 L4 + 107.63 A100, about \$19.03).
+
+\section{Example traces}
+\label{app:traces}
+\sloppy
+\lstset{basicstyle=\ttfamily\fontsize{6.6}{7.6}\selectfont,aboveskip=1.5pt,belowskip=1.5pt}
+These are real outputs, including failures. Full logs are in the repository's \texttt{generations.jsonl} files.
+
+\subsection*{C.1 Format progression from v1 to v3}
+A complete v1 trace on a short 2nd-order item (\texttt{id\_2nd\_order\_000}). It is correct, but every event repeats a line per agent, and absent agents get a \texttt{NOT\_OBSERVED} line on every later move:
+
+\noindent\begin{minipage}{\columnwidth}
+\begin{lstlisting}[caption={Complete v1 trace on 2nd-order id\_2nd\_order\_000 (correct, but O(agents x events) lines and single-letter aliases X, P, Y).}]
+<thought>
+ENV WORLD:
+  loc(medallion, briefcase) [certain]
+  OBSERVE(Xavier, loc(medallion, briefcase)) -> ENV BEL(X): loc(medallion, briefcase) [certain]
+  OBSERVE(Priya, loc(medallion, briefcase)) -> ENV BEL(P): loc(medallion, briefcase) [certain]
+  OBSERVE(Yara, loc(medallion, briefcase)) -> ENV BEL(Y): loc(medallion, briefcase) [certain]
+  leaves(Priya, gallery) [certain]
+  OVERRIDE loc(medallion, hamper) [certain]
+  OBSERVE(Xavier, loc(medallion, hamper)) -> ENV BEL(X): loc(medallion, hamper) [certain]
+  OBSERVE(Yara, loc(medallion, hamper)) -> ENV BEL(Y): loc(medallion, hamper) [certain]
+  NOT_OBSERVED(Priya, loc(medallion, hamper))
+  leaves(Yara, gallery) [certain]
+  OVERRIDE loc(medallion, canister) [certain]
+  OBSERVE(Xavier, loc(medallion, canister)) -> ENV BEL(X): loc(medallion, canister) [certain]
+  NOT_OBSERVED(Priya, loc(medallion, canister))
+  NOT_OBSERVED(Yara, loc(medallion, canister))
+ENV BEL(X):
+  loc(medallion, canister) [certain]
+ENV BEL(X, BEL(P)):
+  loc(medallion, briefcase) [certain]
+QUERY: loc(medallion, ?) IN ENV BEL(X, BEL(P))
+  DERIVE: briefcase [certain]
+</thought>
+Xavier thinks Priya thinks the medallion is in the briefcase.
+\end{lstlisting}
+\end{minipage}
+\smallskip
+
+On a deep item (\texttt{ood\_deep\_order\_000}), the same format runs out of tokens before reaching any belief space:
+
+\noindent\begin{minipage}{\columnwidth}
+\begin{lstlisting}[caption={v1 truncation on ood\_deep\_order\_000 at 512 tokens.}]
+ENV WORLD:
+  loc(keycard, tray) [certain]
+  OBSERVE(Tara, loc(keycard, tray)) -> ENV BEL(Tara): ...
+  OBSERVE(Victor, loc(keycard, tray)) -> ENV BEL(Victor): ...
+  ...
+  NOT_OBSERVED(Victor, loc(keycard, cubby))
+  NOT_OBSERVED(Victor, loc(   [TRUNCATED AT 512 TOKENS]
+\end{lstlisting}
+\end{minipage}
+\smallskip
+
+The v2 nested-bracket failure vs.\ v3 flat-path pass on 5th-order \texttt{ood\_deep\_order\_059} appears side by side in Figure~\ref{fig:v2v3_pair} (Section~\ref{sec:format}).
+
+\subsection*{C.2 Complete 5th-order trace under untrained v5 and zero-shot English}
+On 5th-order item \texttt{ood\_deep\_order\_041} (gold: \texttt{shelf}), the departure order is scrambled relative to the query: \emph{``Wendy, Owen, Victor, Nora, Tara, and Yara are in the gallery. Wendy puts the vial in the shelf while Owen, Victor, Nora, Tara, and Yara watch. Owen leaves the gallery. Wendy moves the vial to the satchel. Victor leaves the gallery. Wendy moves the vial to the briefcase. Nora leaves the gallery. Wendy moves the vial to the wardrobe. Tara leaves the gallery. Wendy moves the vial to the tray. Yara leaves the gallery. Wendy moves the vial to the cubby. Where does Yara think Nora thinks Victor thinks Owen thinks Tara thinks the vial is?''}
+
+By hand, Tara stayed until the wardrobe and Yara until the tray, while the vial ends in the cubby. Because Owen left first (after \texttt{shelf}), inside Owen's model Tara never saw any later move; Victor, Nora and Yara all saw Owen leave, locking the 5th-order chain at \texttt{shelf}.
+
+\noindent\begin{minipage}{\columnwidth}
+\begin{lstlisting}[caption={Complete untrained Gemma \texttt{-it} v5 trace on 5th-order ood\_deep\_order\_041 (greedy, 0 retries; execute\_msn.py -> shelf, exact match).}]
+ENV WORLD:
+  enters({Wendy, Owen, Victor, Nora, Tara, Yara}, gallery) [certain]
+  loc(vial, shelf) [certain]
+  OBSERVE({Owen, Victor, Nora, Tara, Yara}, loc(vial, shelf)) [certain]
+  leaves(Owen, gallery) [certain]
+  OVERRIDE loc(vial, satchel) [certain]
+  OBSERVE({Victor, Nora, Tara, Yara}, loc(vial, satchel)) [certain]
+  leaves(Victor, gallery) [certain]
+  OVERRIDE loc(vial, briefcase) [certain]
+  OBSERVE({Nora, Tara, Yara}, loc(vial, briefcase)) [certain]
+  leaves(Nora, gallery) [certain]
+  OVERRIDE loc(vial, wardrobe) [certain]
+  OBSERVE({Tara, Yara}, loc(vial, wardrobe)) [certain]
+  leaves(Tara, gallery) [certain]
+  OVERRIDE loc(vial, tray) [certain]
+  OBSERVE({Yara}, loc(vial, tray)) [certain]
+  leaves(Yara, gallery) [certain]
+  OVERRIDE loc(vial, cubby) [certain]
+  OBSERVE({}, loc(vial, cubby)) [certain]
+
+QUERY: loc(vial, ?) IN ENV BEL[Yara > Nora > Victor > Owen > Tara]
+# execute_msn.py -> shelf (exact match)
+\end{lstlisting}
+\end{minipage}
+\smallskip
+
+For comparison, the same frozen Gemma \texttt{-it} weights in zero-shot English fail \texttt{ood\_deep\_order\_041} in their modal error pattern (12 of 15 failures on the 35-item 5th-order bucket, i.e.\ 80\% of errors, dismiss the nested question as a ``nonsensical / unanswerable riddle'' and fall back to the final physical location):
+
+\noindent\begin{minipage}{\columnwidth}
+\begin{lstlisting}[caption={Zero-shot English failure from the same frozen Gemma \texttt{-it} weights on ood\_deep\_order\_041 (wrong: cubby; representative of 12/15 fifth-order failures).}]
+This is a classic riddle designed to be nonsensical. The question asks for a location based on a chain of nested perspectives:
+* Yara thinks (Y) / Nora thinks (N) / Victor thinks (V) / Owen thinks (O) / Tara thinks (T) / The vial is (X)
+Since the people are performing actions and leaving, their thoughts are subjective and change. However, the riddle is designed to be unanswerable with a definitive physical location based on the narrative alone. The most logical answer is that the question is a trick, and the vial is in the last place Wendy put it. ... Therefore, the vial is in the cubby.
+\end{lstlisting}
+\end{minipage}
+\smallskip
+
+\subsection*{C.3 Reject-and-Resample}
+On \textsc{Hi-ToM} item \texttt{hitom\_ord2\_06} (gold: \texttt{blue\_container}; story omitted under the benchmark licence), Gemma \texttt{-it} v3's greedy trace skipped the belief space and wrote an invalid \texttt{ENV WORLD(Abigail, Avery)}. The validator rejected it, and a resample recovered both syntax and the answer:
+
+\noindent\begin{minipage}{\columnwidth}
+\begin{lstlisting}[caption={Reject-and-Resample recovery on Hi-ToM hitom\_ord2\_06 (gold: blue\_container).}]
+# Greedy (rejected; wrong: red_pantry)
+  enters(Owen, Hannah, Avery, Jackson, waiting_room) [certain]
+QUERY: loc(cucumber, ?) IN ENV WORLD(Abigail, Avery)
+  DERIVE: red_pantry [certain]
+
+# Resampled (accepted; correct: blue_container)
+ENV BEL[Abigail > Avery]:
+  Abigail thinks Avery thinks the cucumber is in the
+  blue_container -> loc(cucumber, blue_container) [certain]
+QUERY: loc(cucumber, ?) IN ENV BEL[Abigail > Avery]
+  DERIVE: blue_container [certain]
+\end{lstlisting}
+\end{minipage}
+\smallskip
+
+\subsection*{C.4 Faithfulness versus event consistency (v4 GRPO, fresh \textsc{ExploreToM})}
+On \texttt{exploretom\_\allowbreak fresh\_\allowbreak prose\_59} (gold: \texttt{grey steel locker}; passes \texttt{validate\_msn.py}), the trace is faithful but wrong. The events explicitly record Henrik leaving before the barometer moves to the teak map chest (\texttt{NOT\_OBSERVED}), so the executor recovers the gold answer (\texttt{grey steel locker}), yet \texttt{DERIVE:} and the final prose faithfully agree on the wrong container:
+
+\noindent\begin{minipage}{\columnwidth}
+\begin{lstlisting}[caption={v4 GRPO faithful-but-wrong trace on exploretom\_fresh\_prose\_59 (valid syntax; gold: grey steel locker; SymExec recovers gold, yet DERIVE and prose agree on teak map chest; Nadia is also erroneously listed as observing the move to the grey steel locker after leaving, which does not affect Henrik's belief).}]
+ENV WORLD:
+  loc(barometer, canvas signal bag) [certain]
+  OBSERVE({Nadia, Henrik, Clara}, loc(barometer, canvas signal bag)) [certain]
+  leaves(Nadia, lantern gallery) [certain]
+  OVERRIDE loc(barometer, grey steel locker) [certain]
+  OBSERVE({Nadia, Henrik, Clara}, loc(barometer, grey steel locker)) [certain]
+  leaves(Henrik, lantern gallery) [certain]
+  OVERRIDE loc(barometer, teak map chest) [certain]
+  OBSERVE({Nadia, Clara}, loc(barometer, teak map chest)) [certain]
+  NOT_OBSERVED({Henrik}, loc(barometer, teak map chest))
+ENV BEL[Henrik]:
+  Henrik thinks the barometer is in the teak map chest -> loc(barometer, teak map chest) [certain]
+QUERY: loc(barometer, ?) IN ENV BEL[Henrik]
+  DERIVE: teak map chest [certain]
+</thought>
+Henrik will search for the brass barometer in the teak map chest.
+\end{lstlisting}
+\end{minipage}
+\smallskip
+
+On \texttt{exploretom\_\allowbreak fresh\_\allowbreak prose\_20} (gold: \texttt{supply trailer}; passes \texttt{validate\_msn.py}), the model reaches the right answer despite its own events. The events say Soren did not see the move, so the executor answers ``khaki canvas satchel'', while \texttt{DERIVE:} ignores that and gives the right answer. Cases like this explain why executing v4's traces lowered fresh-prose accuracy:
+
+\noindent\begin{minipage}{\columnwidth}
+\begin{lstlisting}[caption={v4 GRPO bypass-to-right trace on exploretom\_fresh\_prose\_20 (valid syntax; gold: supply trailer; SymExec gives khaki canvas satchel from NOT\_OBSERVED).}]
+ENV WORLD:
+  ...
+  OVERRIDE loc(clay seal, supply trailer) [certain]
+  OBSERVE({Tariq, Helena}, loc(clay seal, supply trailer)) [certain]
+  NOT_OBSERVED({Soren}, loc(clay seal, supply trailer))
+ENV BEL[Soren]:
+  Soren thinks the clay seal is in the supply trailer -> loc(clay seal, supply trailer)
+QUERY: loc(clay seal, ?) IN ENV BEL[Soren]
+  DERIVE: supply trailer [certain]
+</thought>
+Soren thinks the clay seal is in the supply trailer.
+\end{lstlisting}
+\end{minipage}
+\smallskip
+
+On \texttt{exploretom\_\allowbreak fresh\_\allowbreak struct\_00} (gold: \texttt{striped hatbox}), comparing v3 and v4 GRPO shows what v4 fixed: v3 left Margot out of the events and wrote an underscored container, whereas v4 GRPO recorded a secret observation and kept the name verbatim:
+
+\noindent\begin{minipage}{\columnwidth}
+\begin{lstlisting}[caption={External v3 vs.\ v4 GRPO on exploretom\_fresh\_struct\_00 (gold: striped hatbox).}]
+# v3 (unfaithful: Margot missing from events; underscored DERIVE)
+  OVERRIDE loc(locket, striped_hatbox) [certain]
+  OBSERVE({Idris}, loc(locket, striped_hatbox)) [certain]
+QUERY: loc(locket, ?) IN ENV BEL[Margot]
+  DERIVE: striped_hatbox [certain]
+
+# v4 GRPO (faithful: secret observation, verbatim container)
+  OVERRIDE loc(silver stage locket, striped hatbox) [certain]
+  SECRET_OBSERVE(Margot, loc(silver stage locket, striped hatbox)) [certain]
+QUERY: loc(silver stage locket, ?) IN ENV BEL[Margot]
+  DERIVE: striped hatbox [certain]
+\end{lstlisting}
+\end{minipage}
+\smallskip
+Similarly, on \texttt{exploretom\_\allowbreak fresh\_\allowbreak prose\_14} (gold: \texttt{khaki canvas satchel}), v3 answered ``in his satchel'' and v4 GRPO answered ``in the khaki canvas satchel''.
+
+\subsection*{C.5 Reading failures in v5.1 (frozen Gemma \texttt{-it}, fresh 335-word prose)}
+On \texttt{exploretom\_\allowbreak fresh\_\allowbreak prose\_00} (gold: \texttt{striped hatbox}; predicted: \texttt{crimson velvet bag}), dialogue is misread as physical presence: Margot is only spoken to, yet the parse puts her in the room and the executor faithfully gives her a belief she never formed:
+
+\noindent\begin{minipage}{\columnwidth}
+\begin{lstlisting}[caption={v5.1 reading failure on exploretom\_fresh\_prose\_00 (dialogue misread as physical room entry).}]
+# Story excerpt: "Chloé entered the wardrobe mezzanine... 'Margot,'
+# she whispered, 'I found the perfect hat...' Idris stepped closer..."
+ENV WORLD:
+  enters({Chloé, Idris, Margot}, wardrobe mezzanine) [certain]
+  ...
+  loc(silver stage locket, crimson velvet bag) [certain]
+  OBSERVE({Idris, Margot}, loc(silver stage locket, crimson velvet bag))
+\end{lstlisting}
+\end{minipage}
+\smallskip
+
+On \texttt{exploretom\_\allowbreak fresh\_\allowbreak prose\_14} (gold: \texttt{khaki canvas satchel}; predicted: \texttt{satchel}), the container name is shortened and the parse nests an \texttt{enters()} event inside \texttt{SECRET\_OBSERVE}:
+
+\noindent\begin{minipage}{\columnwidth}
+\begin{lstlisting}[caption={v5.1 reading failure on exploretom\_fresh\_prose\_14 (modifier stripping and nested enters()).}]
+ENV WORLD:
+  enters(Soren, cataloging tent) [certain]
+  SECRET_OBSERVE(Helena, enters(Soren, cataloging tent)) [certain]
+  loc(clay seal, satchel) [certain]
+  SECRET_OBSERVE(Helena, loc(clay seal, satchel)) [certain]
+QUERY: loc(clay seal, ?) IN ENV BEL[Helena]
+\end{lstlisting}
+\end{minipage}
+
+\end{document}

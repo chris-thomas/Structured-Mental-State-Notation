@@ -1,0 +1,31 @@
+{
+  "base": {
+    "model": "base",
+    "elapsed_sec": 224.2,
+    "buckets": {
+      "exploretom_holdout2_structured": {
+        "n": 60,
+        "closed_thought_pct": 0.0,
+        "accuracy_pct": 100.0,
+        "msn_syntax_valid_pct": 0.0,
+        "faithfulness_pct": null,
+        "literal_traps": 0
+      },
+      "exploretom_holdout2_naturalistic": {
+        "n": 60,
+        "closed_thought_pct": 0.0,
+        "accuracy_pct": 90.0,
+        "msn_syntax_valid_pct": 0.0,
+        "faithfulness_pct": null,
+        "literal_traps": 0
+      }
+    },
+    "overall": {
+      "n": 120,
+      "closed_thought_pct": 0.0,
+      "accuracy_pct": 95.0,
+      "msn_syntax_valid_pct": 0.0,
+      "faithfulness_pct": null
+    }
+  }
+}

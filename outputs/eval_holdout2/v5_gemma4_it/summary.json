@@ -1,0 +1,68 @@
+{
+  "model_id": "google/gemma-4-E4B-it",
+  "prompt_version": "v5",
+  "enable_thinking": false,
+  "max_new_tokens": 512,
+  "think_budget": 0,
+  "parse_budget": 512,
+  "benchmarks": {
+    "holdout2": {
+      "benchmark": "holdout2",
+      "elapsed_sec": 370.5,
+      "overall": {
+        "total": 120,
+        "greedy_parse_rate": 90.0,
+        "greedy_acc": 65.8,
+        "greedy_exact_acc": 65.8,
+        "retry_parse_rate": 94.2,
+        "retry_acc": 68.3,
+        "retry_exact_acc": 68.3,
+        "acc_given_parsed": 72.6
+      },
+      "by_bucket": {
+        "exploretom_holdout2_naturalistic": {
+          "total": 60,
+          "greedy_parse_rate": 86.7,
+          "greedy_acc": 51.7,
+          "greedy_exact_acc": 51.7,
+          "retry_parse_rate": 93.3,
+          "retry_acc": 55.0,
+          "retry_exact_acc": 55.0,
+          "acc_given_parsed": 58.9
+        },
+        "exploretom_holdout2_structured": {
+          "total": 60,
+          "greedy_parse_rate": 93.3,
+          "greedy_acc": 80.0,
+          "greedy_exact_acc": 80.0,
+          "retry_parse_rate": 95.0,
+          "retry_acc": 81.7,
+          "retry_exact_acc": 81.7,
+          "acc_given_parsed": 86.0
+        }
+      },
+      "by_order": {
+        "order_1": {
+          "total": 60,
+          "greedy_parse_rate": 93.3,
+          "greedy_acc": 83.3,
+          "greedy_exact_acc": 83.3,
+          "retry_parse_rate": 98.3,
+          "retry_acc": 85.0,
+          "retry_exact_acc": 85.0,
+          "acc_given_parsed": 86.4
+        },
+        "order_2": {
+          "total": 60,
+          "greedy_parse_rate": 86.7,
+          "greedy_acc": 48.3,
+          "greedy_exact_acc": 48.3,
+          "retry_parse_rate": 90.0,
+          "retry_acc": 51.7,
+          "retry_exact_acc": 51.7,
+          "acc_given_parsed": 57.4
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "it_msn_v3_replay_ep1": {
+    "model": "it_msn_v3_replay_ep1",
+    "elapsed_sec": 700.7,
+    "buckets": {
+      "id_2nd_3rd_order": {
+        "n": 70,
+        "closed_thought_pct": 100.0,
+        "accuracy_pct": 100.0,
+        "msn_syntax_valid_pct": 100.0,
+        "faithfulness_pct": 100.0,
+        "literal_traps": 0
+      },
+      "ood_deep_order": {
+        "n": 70,
+        "closed_thought_pct": 98.57,
+        "accuracy_pct": 74.29,
+        "msn_syntax_valid_pct": 98.57,
+        "faithfulness_pct": 100.0,
+        "literal_traps": 0
+      },
+      "figurative": {
+        "n": 70,
+        "closed_thought_pct": 100.0,
+        "accuracy_pct": 85.71,
+        "msn_syntax_valid_pct": 68.57,
+        "faithfulness_pct": 98.28,
+        "literal_traps": 0
+      }
+    },
+    "overall": {
+      "n": 210,
+      "closed_thought_pct": 99.52,
+      "accuracy_pct": 86.67,
+      "msn_syntax_valid_pct": 89.05,
+      "faithfulness_pct": 99.49
+    }
+  },
+  "it_msn_v3_replay_ep2": {
+    "model": "it_msn_v3_replay_ep2",
+    "elapsed_sec": 666.4,
+    "buckets": {
+      "id_2nd_3rd_order": {
+        "n": 70,
+        "closed_thought_pct": 100.0,
+        "accuracy_pct": 100.0,
+        "msn_syntax_valid_pct": 100.0,
+        "faithfulness_pct": 100.0,
+        "literal_traps": 0
+      },
+      "ood_deep_order": {
+        "n": 70,
+        "closed_thought_pct": 100.0,
+        "accuracy_pct": 82.86,
+        "msn_syntax_valid_pct": 100.0,
+        "faithfulness_pct": 100.0,
+        "literal_traps": 0
+      },
+      "figurative": {
+        "n": 70,
+        "closed_thought_pct": 100.0,
+        "accuracy_pct": 87.14,
+        "msn_syntax_valid_pct": 60.0,
+        "faithfulness_pct": 98.04,
+        "literal_traps": 0
+      }
+    },
+    "overall": {
+      "n": 210,
+      "closed_thought_pct": 100.0,
+      "accuracy_pct": 90.0,
+      "msn_syntax_valid_pct": 86.67,
+      "faithfulness_pct": 99.48
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "model_id": "Qwen/Qwen3.5-4B",
+  "dataset": "data/exp_msn_v3.jsonl",
+  "num_examples": 1400,
+  "epochs": 3,
+  "max_steps": -1,
+  "global_step": 264,
+  "training_loss": 0.04627118997059094,
+  "trainable_params": 30474240,
+  "total_params": 4236225536,
+  "trainable_pct": 0.7194,
+  "use_dora": false,
+  "use_chat_template": true,
+  "completion_only_loss": true,
+  "elapsed_sec": 3152.7,
+  "gpu": "NVIDIA L4",
+  "peak_vram_gb": 4.44
+}

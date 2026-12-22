@@ -1,0 +1,638 @@
+{
+  "paired": {
+    "F1: v2 vs v3 (Gemma Base, OOD 5th-order, n=35)": {
+      "n": 35,
+      "acc_a": 31.4,
+      "ci_a": [
+        17.1,
+        45.7
+      ],
+      "acc_b": 85.7,
+      "ci_b": [
+        74.3,
+        97.1
+      ],
+      "diff_b_minus_a": 54.3,
+      "ci_diff": [
+        34.3,
+        74.3
+      ],
+      "crosses_zero": false,
+      "b_wins": 21,
+      "a_wins": 2,
+      "mcnemar_p": 7e-05
+    },
+    "F1: v3 QLoRA vs QDoRA (Gemma Base, OOD 5th-order, n=35)": {
+      "n": 35,
+      "acc_a": 85.7,
+      "ci_a": [
+        74.3,
+        97.1
+      ],
+      "acc_b": 91.4,
+      "ci_b": [
+        80.0,
+        100.0
+      ],
+      "diff_b_minus_a": 5.7,
+      "ci_diff": [
+        -5.7,
+        17.1
+      ],
+      "crosses_zero": true,
+      "b_wins": 3,
+      "a_wins": 1,
+      "mcnemar_p": 0.625
+    },
+    "F1: v3 QLoRA vs QDoRA (Gemma Base, Metaphors, n=70)": {
+      "n": 70,
+      "acc_a": 84.3,
+      "ci_a": [
+        75.7,
+        92.9
+      ],
+      "acc_b": 77.1,
+      "ci_b": [
+        67.1,
+        87.1
+      ],
+      "diff_b_minus_a": -7.1,
+      "ci_diff": [
+        -15.7,
+        1.4
+      ],
+      "crosses_zero": true,
+      "b_wins": 3,
+      "a_wins": 8,
+      "mcnemar_p": 0.22656
+    },
+    "F1: v4 SFT vs v4 GRPO (Gemma -it, OOD 4th-order, n=35)": {
+      "n": 35,
+      "acc_a": 85.7,
+      "ci_a": [
+        74.3,
+        97.1
+      ],
+      "acc_b": 97.1,
+      "ci_b": [
+        91.4,
+        100.0
+      ],
+      "diff_b_minus_a": 11.4,
+      "ci_diff": [
+        2.9,
+        22.9
+      ],
+      "crosses_zero": false,
+      "b_wins": 4,
+      "a_wins": 0,
+      "mcnemar_p": 0.125
+    },
+    "F1: v4 SFT vs v4 GRPO (Gemma -it, Internal All, n=210)": {
+      "n": 210,
+      "acc_a": 90.0,
+      "ci_a": [
+        85.7,
+        93.8
+      ],
+      "acc_b": 93.8,
+      "ci_b": [
+        90.5,
+        96.7
+      ],
+      "diff_b_minus_a": 3.8,
+      "ci_diff": [
+        0.5,
+        7.1
+      ],
+      "crosses_zero": false,
+      "b_wins": 11,
+      "a_wins": 3,
+      "mcnemar_p": 0.05737
+    },
+    "F2: Gemma -it English CoT (ep3) vs -it v3+Resample (Hi-ToM, n=60)": {
+      "n": 60,
+      "acc_a": 25.0,
+      "ci_a": [
+        15.0,
+        36.7
+      ],
+      "acc_b": 56.7,
+      "ci_b": [
+        43.3,
+        70.0
+      ],
+      "diff_b_minus_a": 31.7,
+      "ci_diff": [
+        15.0,
+        46.7
+      ],
+      "crosses_zero": false,
+      "b_wins": 24,
+      "a_wins": 5,
+      "mcnemar_p": 0.00055
+    },
+    "F2: Gemma -it English CoT (ep1) vs -it v3+Resample (Hi-ToM, n=60)": {
+      "n": 60,
+      "acc_a": 31.7,
+      "ci_a": [
+        20.0,
+        43.3
+      ],
+      "acc_b": 56.7,
+      "ci_b": [
+        43.3,
+        70.0
+      ],
+      "diff_b_minus_a": 25.0,
+      "ci_diff": [
+        8.3,
+        41.7
+      ],
+      "crosses_zero": false,
+      "b_wins": 23,
+      "a_wins": 8,
+      "mcnemar_p": 0.01067
+    },
+    "F2: Gemma -it English CoT (ep3) vs -it v3 (Public External, n=180)": {
+      "n": 180,
+      "acc_a": 45.6,
+      "ci_a": [
+        38.3,
+        52.8
+      ],
+      "acc_b": 42.8,
+      "ci_b": [
+        35.6,
+        50.0
+      ],
+      "diff_b_minus_a": -2.8,
+      "ci_diff": [
+        -11.1,
+        6.1
+      ],
+      "crosses_zero": true,
+      "b_wins": 29,
+      "a_wins": 34,
+      "mcnemar_p": 0.61466
+    },
+    "F2: Gemma -it English CoT (ep3) vs -it v3 (Fresh ExploreToM, n=120)": {
+      "n": 120,
+      "acc_a": 58.3,
+      "ci_a": [
+        49.2,
+        67.5
+      ],
+      "acc_b": 66.7,
+      "ci_b": [
+        58.3,
+        75.0
+      ],
+      "diff_b_minus_a": 8.3,
+      "ci_diff": [
+        -0.8,
+        17.5
+      ],
+      "crosses_zero": true,
+      "b_wins": 22,
+      "a_wins": 12,
+      "mcnemar_p": 0.12145
+    },
+    "F2: Qwen3.5 v3 greedy vs v3+Resample (Public External, n=180)": {
+      "n": 180,
+      "acc_a": 52.2,
+      "ci_a": [
+        45.0,
+        59.4
+      ],
+      "acc_b": 58.3,
+      "ci_b": [
+        51.1,
+        65.6
+      ],
+      "diff_b_minus_a": 6.1,
+      "ci_diff": [
+        2.2,
+        10.6
+      ],
+      "crosses_zero": false,
+      "b_wins": 13,
+      "a_wins": 2,
+      "mcnemar_p": 0.00739
+    },
+    "F2: Qwen3.5 English CoT vs Qwen3.5 v3+Resample (Public External, n=180)": {
+      "n": 180,
+      "acc_a": 57.8,
+      "ci_a": [
+        50.6,
+        65.0
+      ],
+      "acc_b": 58.3,
+      "ci_b": [
+        51.1,
+        65.6
+      ],
+      "diff_b_minus_a": 0.6,
+      "ci_diff": [
+        -7.2,
+        8.3
+      ],
+      "crosses_zero": true,
+      "b_wins": 27,
+      "a_wins": 26,
+      "mcnemar_p": 1.0
+    },
+    "F2: Gemma -it Zero-Shot vs -it English CoT ep1 (Fresh ET, n=120)": {
+      "n": 120,
+      "acc_a": 95.0,
+      "ci_a": [
+        90.8,
+        98.3
+      ],
+      "acc_b": 60.0,
+      "ci_b": [
+        51.7,
+        69.2
+      ],
+      "diff_b_minus_a": -35.0,
+      "ci_diff": [
+        -44.2,
+        -25.8
+      ],
+      "crosses_zero": false,
+      "b_wins": 2,
+      "a_wins": 44,
+      "mcnemar_p": 0.0
+    },
+    "F3: Gemma -it Zero-Shot vs v5.1 (Public External, n=180)": {
+      "n": 180,
+      "acc_a": 63.3,
+      "ci_a": [
+        56.1,
+        70.0
+      ],
+      "acc_b": 72.8,
+      "ci_b": [
+        66.1,
+        79.4
+      ],
+      "diff_b_minus_a": 9.4,
+      "ci_diff": [
+        0.6,
+        18.3
+      ],
+      "crosses_zero": false,
+      "b_wins": 44,
+      "a_wins": 27,
+      "mcnemar_p": 0.05681
+    },
+    "F3: Gemma -it v5 vs v5.1 (Public External, n=180)": {
+      "n": 180,
+      "acc_a": 58.9,
+      "ci_a": [
+        51.7,
+        66.1
+      ],
+      "acc_b": 72.8,
+      "ci_b": [
+        66.1,
+        79.4
+      ],
+      "diff_b_minus_a": 13.9,
+      "ci_diff": [
+        6.7,
+        21.1
+      ],
+      "crosses_zero": false,
+      "b_wins": 37,
+      "a_wins": 12,
+      "mcnemar_p": 0.00047
+    },
+    "F3: Gemma -it v5 vs v5.1 (Fresh Prose #1, n=60)": {
+      "n": 60,
+      "acc_a": 55.0,
+      "ci_a": [
+        41.7,
+        68.3
+      ],
+      "acc_b": 61.7,
+      "ci_b": [
+        50.0,
+        73.3
+      ],
+      "diff_b_minus_a": 6.7,
+      "ci_diff": [
+        -6.7,
+        20.0
+      ],
+      "crosses_zero": true,
+      "b_wins": 10,
+      "a_wins": 6,
+      "mcnemar_p": 0.4545
+    },
+    "F3: Qwen3.5 v5 vs v5.1 (Public External, n=180)": {
+      "n": 180,
+      "acc_a": 55.0,
+      "ci_a": [
+        47.8,
+        62.2
+      ],
+      "acc_b": 68.3,
+      "ci_b": [
+        61.7,
+        75.0
+      ],
+      "diff_b_minus_a": 13.3,
+      "ci_diff": [
+        6.1,
+        20.6
+      ],
+      "crosses_zero": false,
+      "b_wins": 35,
+      "a_wins": 11,
+      "mcnemar_p": 0.00054
+    },
+    "F3: Qwen3.5 v5 vs v5.1 (Fresh Prose #1, n=60)": {
+      "n": 60,
+      "acc_a": 55.0,
+      "ci_a": [
+        41.7,
+        66.7
+      ],
+      "acc_b": 61.7,
+      "ci_b": [
+        50.0,
+        73.3
+      ],
+      "diff_b_minus_a": 6.7,
+      "ci_diff": [
+        -6.7,
+        21.7
+      ],
+      "crosses_zero": true,
+      "b_wins": 12,
+      "a_wins": 8,
+      "mcnemar_p": 0.50344
+    },
+    "F3: Gemma -it Zero-Shot vs v5.1 (Fresh Prose #1, n=60)": {
+      "n": 60,
+      "acc_a": 95.0,
+      "ci_a": [
+        88.3,
+        100.0
+      ],
+      "acc_b": 61.7,
+      "ci_b": [
+        50.0,
+        73.3
+      ],
+      "diff_b_minus_a": -33.3,
+      "ci_diff": [
+        -46.7,
+        -20.0
+      ],
+      "crosses_zero": false,
+      "b_wins": 1,
+      "a_wins": 21,
+      "mcnemar_p": 1e-05
+    },
+    "H2: Gemma -it v5 vs v5.1 (Blind Holdout #2 Prose, n=60)": {
+      "n": 60,
+      "acc_a": 55.0,
+      "ci_a": [
+        41.7,
+        68.3
+      ],
+      "acc_b": 56.7,
+      "ci_b": [
+        43.3,
+        68.3
+      ],
+      "diff_b_minus_a": 1.7,
+      "ci_diff": [
+        -10.0,
+        15.0
+      ],
+      "crosses_zero": true,
+      "b_wins": 8,
+      "a_wins": 7,
+      "mcnemar_p": 1.0
+    },
+    "H2: Qwen3.5 v5 vs v5.1 (Blind Holdout #2 Prose, n=60)": {
+      "n": 60,
+      "acc_a": 60.0,
+      "ci_a": [
+        46.7,
+        71.7
+      ],
+      "acc_b": 58.3,
+      "ci_b": [
+        45.0,
+        70.0
+      ],
+      "diff_b_minus_a": -1.7,
+      "ci_diff": [
+        -11.7,
+        10.0
+      ],
+      "crosses_zero": true,
+      "b_wins": 5,
+      "a_wins": 6,
+      "mcnemar_p": 1.0
+    },
+    "H2: Gemma -it Zero-Shot vs v5.1 (Blind Holdout #2 Prose, n=60)": {
+      "n": 60,
+      "acc_a": 95.0,
+      "ci_a": [
+        88.3,
+        100.0
+      ],
+      "acc_b": 56.7,
+      "ci_b": [
+        43.3,
+        68.3
+      ],
+      "diff_b_minus_a": -38.3,
+      "ci_diff": [
+        -50.0,
+        -26.7
+      ],
+      "crosses_zero": false,
+      "b_wins": 0,
+      "a_wins": 23,
+      "mcnemar_p": 0.0
+    },
+    "H2: Qwen3.5 Zero-Shot vs v5.1 (Blind Holdout #2 Prose, n=60)": {
+      "n": 60,
+      "acc_a": 90.0,
+      "ci_a": [
+        81.7,
+        96.7
+      ],
+      "acc_b": 58.3,
+      "ci_b": [
+        45.0,
+        70.0
+      ],
+      "diff_b_minus_a": -31.7,
+      "ci_diff": [
+        -46.7,
+        -16.7
+      ],
+      "crosses_zero": false,
+      "b_wins": 3,
+      "a_wins": 22,
+      "mcnemar_p": 0.00016
+    },
+    "Pooled: Gemma -it v5 vs v5.1 (All Fresh Prose, n=120)": {
+      "n": 120,
+      "acc_a": 55.0,
+      "ci_a": [
+        45.8,
+        64.2
+      ],
+      "acc_b": 59.2,
+      "ci_b": [
+        50.0,
+        67.5
+      ],
+      "diff_b_minus_a": 4.2,
+      "ci_diff": [
+        -5.0,
+        13.3
+      ],
+      "crosses_zero": true,
+      "b_wins": 18,
+      "a_wins": 13,
+      "mcnemar_p": 0.47313
+    },
+    "Pooled: Qwen3.5 v5 vs v5.1 (All Fresh Prose, n=120)": {
+      "n": 120,
+      "acc_a": 57.5,
+      "ci_a": [
+        48.3,
+        65.8
+      ],
+      "acc_b": 60.0,
+      "ci_b": [
+        50.8,
+        68.3
+      ],
+      "diff_b_minus_a": 2.5,
+      "ci_diff": [
+        -6.7,
+        11.7
+      ],
+      "crosses_zero": true,
+      "b_wins": 17,
+      "a_wins": 14,
+      "mcnemar_p": 0.7201
+    },
+    "Replay: Gemma -it Zero-Shot vs Replay Ep1 (Fresh ET #1, n=120)": {
+      "n": 120,
+      "acc_a": 95.0,
+      "ci_a": [
+        90.8,
+        98.3
+      ],
+      "acc_b": 54.2,
+      "ci_b": [
+        45.0,
+        63.3
+      ],
+      "diff_b_minus_a": -40.8,
+      "ci_diff": [
+        -50.0,
+        -31.7
+      ],
+      "crosses_zero": false,
+      "b_wins": 2,
+      "a_wins": 51,
+      "mcnemar_p": 0.0
+    },
+    "Replay: Gemma -it Zero-Shot vs Replay Ep2 (Blind Holdout #2, n=120)": {
+      "n": 120,
+      "acc_a": 95.8,
+      "ci_a": [
+        91.7,
+        99.2
+      ],
+      "acc_b": 55.0,
+      "ci_b": [
+        45.8,
+        64.2
+      ],
+      "diff_b_minus_a": -40.8,
+      "ci_diff": [
+        -50.8,
+        -30.8
+      ],
+      "crosses_zero": false,
+      "b_wins": 3,
+      "a_wins": 52,
+      "mcnemar_p": 0.0
+    }
+  },
+  "unpaired_syntax_signal": {
+    "Signal: Gemma Base v3, ET prose (head-noun, n=60)": {
+      "n_valid": 45,
+      "n_broken": 15,
+      "acc_valid": 48.9,
+      "acc_broken": 20.0,
+      "gap": 28.9,
+      "ci_gap": [
+        4.4,
+        53.3
+      ],
+      "crosses_zero": false
+    },
+    "Signal: Gemma -it v3, Public External (n=180)": {
+      "n_valid": 125,
+      "n_broken": 55,
+      "acc_valid": 49.6,
+      "acc_broken": 27.3,
+      "gap": 22.3,
+      "ci_gap": [
+        7.4,
+        36.8
+      ],
+      "crosses_zero": false
+    },
+    "Signal: Gemma -it v4 GRPO + Resample, Public External (n=180)": {
+      "n_valid": 141,
+      "n_broken": 39,
+      "acc_valid": 48.2,
+      "acc_broken": 7.7,
+      "gap": 40.5,
+      "ci_gap": [
+        28.0,
+        51.8
+      ],
+      "crosses_zero": false
+    },
+    "Signal: Qwen3.5 v3, Public External (n=180)": {
+      "n_valid": 102,
+      "n_broken": 78,
+      "acc_valid": 67.6,
+      "acc_broken": 32.1,
+      "gap": 35.6,
+      "ci_gap": [
+        21.6,
+        49.5
+      ],
+      "crosses_zero": false
+    },
+    "Signal: Qwen3.5 v3, Fresh ExploreToM (n=120)": {
+      "n_valid": 91,
+      "n_broken": 29,
+      "acc_valid": 68.1,
+      "acc_broken": 37.9,
+      "gap": 30.2,
+      "ci_gap": [
+        9.8,
+        49.6
+      ],
+      "crosses_zero": false
+    }
+  }
+}
